@@ -1,4 +1,4 @@
-[Services](#services)[Clara](#clara)[News](#news)[Team](#team)[About](#about) [Let’s talk](#contact)
+[Services](#services)[Clara](#clara)[News](#news)[About](#about) [Let’s talk](#contact)
 
 # The right team for your IT solutions
 
@@ -204,28 +204,6 @@ News
 Projects, launches and updates from the studio, published through Clara.
 
 [All news →](/nieuws/)
-
-Meet us
-
-## Meet our *small team.*
-
-Two people, no call centre. Whoever you contact, you’ll always get one of us.
-
-Chiel van Gansewinkel
-
-### Chiel van Gansewinkel
-
-IT Consultancy Remote and on site, Microsoft 365 and OpenAI Specialist
-
-****Microsoft 365**Mail, Teams and files for your business******Proxmox**Runs virtual servers on your own hardware******Unraid**Server for storage, backups and apps******Ubiquiti UniFi**Business Wi-Fi, switches and cameras******TP-Link**Routers, switches and access points******TP-Link Omada**Manages Wi-Fi and network from one place******OpenAI**The AI behind ChatGPT, used in our automations**
-
-Yannick Gijbels
-
-### Yannick Gijbels
-
-Web Development, Xink Signatures for E-mails, Claude AI Specialist
-
-****Microsoft 365**Mail, Teams and files for your business******Xink**Manages e-mail signatures for the whole team******Google Workspace**Gmail, Drive and Docs for teams******Cloudflare**Domains, DNS and website protection******Claude**AI assistant by Anthropic, for writing and code******OpenAI**The AI behind ChatGPT, used in our automations******ZeroTier**Private networks and security**
 
 About Koodh
 
