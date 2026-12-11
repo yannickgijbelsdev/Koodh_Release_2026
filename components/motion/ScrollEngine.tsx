@@ -72,7 +72,8 @@ export default function ScrollEngine() {
       (es) => es.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
       }),
-      { threshold: 0.2, rootMargin: "0px 0px -6% 0px" }
+      // low threshold: clipped elements (mask reveal) only count their visible part
+      { threshold: 0.04, rootMargin: "0px 0px -8% 0px" }
     );
     document.querySelectorAll("[data-reveal]").forEach((el) => (still ? el.classList.add("is-in") : io.observe(el)));
 
