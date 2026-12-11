@@ -12,14 +12,12 @@ export const site = {
   founders: ["Chiel van Gansewinkel", "Yannick Gijbels"],
 };
 
-export type Diagram = "websites" | "m365" | "network" | "support";
-
 export type Service = {
   slug: string;
   kicker: string;
   what: string;
-  diagram: Diagram;
-  number: string;
+  /** Clara news item whose photo opens the service page */
+  photo: string;
   name: string;
   short: string;
   summary: string;
@@ -35,8 +33,7 @@ export const services: Service[] = [
     slug: "websites",
     kicker: "Websites & web apps",
     what: "Websites and web apps, designed and built from scratch.",
-    diagram: "websites",
-    number: "01",
+    photo: "studio-wonderland-brings-the-magic-of-sinterklaas-and-christmas-together-on-one-digital-platform",
     name: "Websites & web apps",
     short: "Designed and built from scratch, then kept up to date.",
     summary: "Your website or web app, designed around your brand and built by us. After launch we handle hosting, updates and backups.",
@@ -60,8 +57,7 @@ export const services: Service[] = [
     slug: "microsoft-365",
     kicker: "Cloud workplace",
     what: "Your mail, Teams, files and signatures, set up properly.",
-    diagram: "m365",
-    number: "02",
+    photo: "grk-fm-radio-website",
     name: "Microsoft 365",
     short: "Mail, Teams, files and signatures, set up properly.",
     summary: "We move your mail and files, set up Teams and SharePoint, roll out Xink signatures and keep every account and device secure.",
@@ -85,8 +81,7 @@ export const services: Service[] = [
     slug: "networks",
     kicker: "IT infrastructure",
     what: "Wi-Fi that reaches every room.",
-    diagram: "network",
-    number: "03",
+    photo: "127-be-free-it-tools-platform",
     name: "Wi-Fi & networks",
     short: "Fast, stable Wi-Fi in every corner of the office.",
     summary: "We visit, measure and install a network that simply works, with separate networks for staff and guests. Then we keep an eye on it.",
@@ -110,8 +105,7 @@ export const services: Service[] = [
     slug: "it-support",
     kicker: "One point of contact",
     what: "Someone who knows your whole setup, and comes by when something breaks.",
-    diagram: "support",
-    number: "04",
+    photo: "dbnt-studio-portfolio-website-branding",
     name: "IT management & support",
     short: "One point of contact for your whole setup.",
     summary: "Accounts, licences, domains and devices in one overview. When something breaks we help remotely first, and come by when needed.",
@@ -154,19 +148,6 @@ export const claraProducts = [
   },
 ];
 
-export const clients = [
-  { name: "Studio Wonderland", kind: "Creative studio", logo: "/img/clients/studio-wonderland.png", h: 40 },
-  { name: "Radiogroep", kind: "Radio & broadcast", logo: "/img/clients/radiogroep.png", h: 30 },
-  { name: "Thomas More", kind: "University college", logo: "/img/clients/thomas-more.png", h: 46 },
-];
 
 export const demoMail = (product: string) =>
   `mailto:${site.email}?subject=${encodeURIComponent(`Demo request: ${product}`)}`;
-
-export const brands = [
-  { name: "Microsoft 365", src: "/img/brand/microsoft.png" },
-  { name: "Google", src: "/img/brand/google.png" },
-  { name: "Cloudflare", src: "/img/brand/cloudflare.png" },
-  { name: "Ubiquiti UniFi", src: "/img/brand/ubiquiti.png" },
-  { name: "Xink", src: "/img/brand/xink.png" },
-];

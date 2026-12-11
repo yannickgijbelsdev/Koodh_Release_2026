@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import Words from "@/components/Words";
 import JsonLd from "@/components/JsonLd";
 import { getArticle, getNews, isSafeImage, plainText } from "@/lib/clara";
 import { cleanArticleHtml } from "@/lib/sanitize";
@@ -58,22 +57,23 @@ export default async function ArticlePage({ params }: Props) {
           author: { "@type": "Organization", name: "Koodh", url: site.url },
         }}
       />
-      <span className="read-bar" aria-hidden="true" />
-      <article className="article">
-        <header className="art-head wrap">
-          <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/nieuws">News</Link></nav>
-          <h1><Words text={a.title} /></h1>
-          {a.published_at ? <time dateTime={a.published_at}>{fmtDate(a.published_at)}</time> : null}
+      <article>
+        <header className="phead">
+          <div className="wrap">
+            <p className="crumbs"><Link href="/">Home</Link> / <Link href="/nieuws">Work</Link></p>
+            <h1 style={{ fontSize: "clamp(38px, 5.4vw, 84px)", maxWidth: "20ch" }}>{a.title}</h1>
+            {a.published_at ? <p className="lead" style={{ fontSize: 16 }}><time dateTime={a.published_at}>{fmtDate(a.published_at)}</time></p> : null}
+          </div>
         </header>
         {isSafeImage(a.image_url) && (
           <figure className="art-figure">
-            <Image src={a.image_url} alt={a.title} width={1600} height={1000} priority sizes="(max-width: 1100px) 100vw, 1100px" />
+            <Image src={a.image_url} alt={a.title} width={1600} height={1000} priority sizes="(max-width: 1200px) 100vw, 1200px" />
             {caption && <figcaption dangerouslySetInnerHTML={{ __html: caption }} />}
           </figure>
         )}
         <div className="art-body">
           <div dangerouslySetInnerHTML={{ __html: body }} />
-          <p className="art-foot"><Link className="ul" href="/nieuws">More news</Link></p>
+          <p className="art-foot"><Link href="/nieuws">More work and news</Link></p>
         </div>
       </article>
     </>
