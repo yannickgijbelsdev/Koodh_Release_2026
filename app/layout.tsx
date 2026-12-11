@@ -2,12 +2,11 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/outfit";
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/jetbrains-mono";
-import "./legacy.css";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
-import MotionRuntime from "@/components/motion/MotionRuntime";
+import ScrollEngine from "@/components/motion/ScrollEngine";
 import { services, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -29,7 +28,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#070B24", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#F2F4FA", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -63,12 +62,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <Header />
-        <div className="frame">
-          <main id="main">{children}</main>
-          <Footer />
-        </div>
-        <p className="legal">© {new Date().getFullYear()} Koodh · {site.tagline} · KVK {site.kvk}</p>
-        <MotionRuntime />
+        <main id="main">{children}</main>
+        <Footer />
+        <ScrollEngine />
       </body>
     </html>
   );

@@ -1,13 +1,18 @@
 import Link from "next/link";
-import { Arrow, PageHead } from "@/components/Blocks";
+import Words from "@/components/Words";
 
 export default function NotFound() {
   return (
-    <PageHead crumbs={[{ href: "/", label: "Home" }, { label: "404" }]} title="This page doesn’t exist." lead="The link may be old or mistyped. Start from the homepage or browse our news." seed={404}>
-      <div className="actions">
-        <Link className="btn white" href="/">Go to the homepage <Arrow /></Link>
-        <Link className="btn glass" href="/nieuws">Browse news</Link>
+    <section className="phero" style={{ minHeight: "70vh" }}>
+      <div className="wrap">
+        <p className="kick">404</p>
+        <h1 style={{ marginTop: 14 }}><Words text="This page isn’t connected." /></h1>
+        <p className="lead">The link may be old or mistyped. Start from the homepage or browse our news.</p>
+        <div className="actions">
+          <Link className="pill pill-ink" href="/">Go to the homepage</Link>
+          <Link className="pill pill-line" href="/nieuws">Browse news</Link>
+        </div>
       </div>
-    </PageHead>
+    </section>
   );
 }

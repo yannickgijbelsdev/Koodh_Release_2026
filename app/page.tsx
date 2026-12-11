@@ -1,128 +1,168 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Arrow, ClaraStack, Eyebrow, NewsStack, ServiceBanner } from "@/components/Blocks";
-import HeroStory from "@/components/motion/HeroStory";
-import Tunnel from "@/components/motion/Tunnel";
+import ClaraShowcase from "@/components/ClaraShowcase";
+import Diagram from "@/components/Diagram";
+import NewsCard from "@/components/NewsCard";
+import Odometer from "@/components/Odometer";
+import NodeField from "@/components/motion/NodeField";
 import { getNews } from "@/lib/clara";
-import { heroPills } from "@/lib/visuals";
-import { clients, services, site } from "@/lib/site";
+import { brands, clients, services, site } from "@/lib/site";
 
 export const revalidate = 60;
 
-const STORY =
-  "Most clients come to us with one question: a new website, a mailbox that won’t sync, Wi-Fi that keeps dropping. Many of them stay, because it helps to have one team that already knows how everything fits together.";
+const steps = [
+  { t: "You send a short e-mail", d: "A new website, a mailbox that won’t sync, Wi-Fi that keeps dropping. A few lines are enough." },
+  { t: "We look and advise", d: "Remotely or on site. You hear in plain language what you need, and what you don’t." },
+  { t: "We build and set it up", d: "We do the work and explain what changed, so nothing is a mystery afterwards." },
+  { t: "We stay on", d: "Updates, monitoring and a quick answer when something changes. One team that knows your setup." },
+];
 
 export default async function Home() {
-  const news = (await getNews()).slice(0, 4);
-  const words = STORY.split(/\s+/);
+  const news = (await getNews()).slice(0, 3);
 
   return (
     <>
-      <HeroStory words={words.length}>
-        <header className="hero">
-          <Tunnel n={34} seed={11} id="hero" />
-          <div className="layer a">
-            <div>
-              <h1>The right team<br />for your IT solutions</h1>
-              <p className="sub">
-                We’re Chiel and Yannick. We build websites, set up and look after Microsoft 365 and keep office
-                networks running for businesses.
-              </p>
-              <div dangerouslySetInnerHTML={{ __html: heroPills }} />
-              <div className="actions">
-                <a className="btn white" href="#contact">Let’s talk <Arrow /></a>
-                <a className="btn glass" href="#services">What we do</a>
+      {/* 1. Hero: scattered IT pulls together into the koodh beak while you scroll */}
+      <section className="hero" data-progress="pin" aria-labelledby="hero-h">
+        <div className="hero-stick">
+          <NodeField />
+          <div className="wrap hero-copy">
+            <h1 id="hero-h">
+              <span className="l1">Websites, Microsoft 365</span>
+              <span className="l2">and networks.</span>
+              <span className="l3">Looked after by one team.</span>
+            </h1>
+            <p className="hero-sub">
+              We’re Chiel and Yannick. Everything your business runs on, built properly and kept running, by two people who know how it all fits together.
+            </p>
+            <div className="hero-cta">
+              <a className="pill pill-ink" href={`mailto:${site.email}`}>Email us</a>
+              <a className="pill pill-line" href="#services">See what we do</a>
+            </div>
+          </div>
+          <p className="hero-end" aria-hidden="true">Everything connected.<br /><b>That’s koodh.</b></p>
+          <span className="hero-cue" aria-hidden="true">Scroll</span>
+        </div>
+      </section>
+
+      {/* 2. Two marquees moving in opposite directions */}
+      <section className="strip" aria-label="Clients and platforms">
+        <div className="marquee" style={{ ["--dur" as string]: "38s" }}>
+          <div className="marquee-track">
+            {[0, 1].map((k) => (
+              <div className="marquee-set" key={k} aria-hidden={k === 1}>
+                {clients.map((c) => (
+                  <span className="mq-item" key={c.name}><img src={c.logo} alt={k ? "" : c.name} style={{ height: c.h * 0.8 }} /><small>{c.kind}</small></span>
+                ))}
+                <span className="mq-text">Trusted by studios, broadcasters and schools</span>
               </div>
+            ))}
+          </div>
+        </div>
+        <div className="marquee rev" style={{ ["--dur" as string]: "30s" }}>
+          <div className="marquee-track">
+            {[0, 1].map((k) => (
+              <div className="marquee-set" key={k} aria-hidden={k === 1}>
+                <span className="mq-text">We work with</span>
+                {brands.map((b) => (
+                  <span className="mq-brand" key={b.name}><img src={b.src} alt="" />{b.name}</span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Services on a horizontal track; each diagram draws itself */}
+      <section className="track" id="services" data-progress="pin" data-steps={services.length} data-align="center" data-flat="860" aria-labelledby="services-h">
+        <div className="track-stick">
+          <div className="wrap track-head">
+            <h2 id="services-h">What we do</h2>
+            <div className="track-meter" aria-hidden="true">
+              <span className="track-count">
+                {services.map((s, i) => <b key={s.slug} data-n={i}>{s.number}</b>)}
+              </span>
+              <span>/ 0{services.length}</span>
+              <i className="track-bar" />
             </div>
           </div>
-          <div className="layer b">
-            <p className="say">
-              {words.map((w, i) => (
-                <span key={i} style={{ ["--i" as string]: i }}>{w} </span>
+          <div className="track-rail">
+            {services.map((s) => (
+              <article className="panel" key={s.slug} data-step data-reveal="panel">
+                <div className="panel-art"><Diagram kind={s.diagram} /></div>
+                <div className="panel-txt">
+                  <p className="panel-k">{s.number} · {s.kicker}</p>
+                  <h3>{s.name}</h3>
+                  <p className="panel-what">{s.summary}</p>
+                  <ul>{s.includes.slice(0, 4).map((x) => <li key={x.title}>{x.title}</li>)}</ul>
+                  <Link className="pill pill-ink" href={`/services/${s.slug}`} aria-label={`More about ${s.name}`}>Learn more</Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. How we work: a line draws itself through the steps */}
+      <section className="process" data-progress="view" aria-labelledby="how-h">
+        <div className="wrap">
+          <h2 id="how-h" data-reveal="mask">How we work</h2>
+          <div className="process-body">
+            <svg className="process-line" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M50 0 C 90 120, 10 250, 50 370 S 90 620, 50 740 S 10 900, 50 1000" pathLength={1} />
+            </svg>
+            <ol className="process-steps">
+              {steps.map((s, i) => (
+                <li key={s.t} data-reveal={i % 2 ? "from-right" : "from-left"}>
+                  <span className="step-n">{i + 1}</span>
+                  <h3>{s.t}</h3>
+                  <p>{s.d}</p>
+                </li>
               ))}
-            </p>
-            <div className="tag">
-              <Eyebrow>How we work</Eyebrow>
-              <div className="big">We stay on<br />after launch.</div>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Clara: the screen changes as you scroll through the products */}
+      <ClaraShowcase />
+
+      {/* 6. News: the cards fan out from a deck */}
+      {news.length > 0 && (
+        <section className="news" aria-labelledby="news-h">
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 id="news-h" data-reveal="mask">Recent work and news</h2>
+              <Link className="ul" href="/nieuws">All news</Link>
+            </div>
+            <div className="deck" data-reveal="deck">
+              {news.map((n, i) => <NewsCard key={n.id} item={n} i={i} />)}
             </div>
           </div>
-          <div className="hero-foot">
-            <span />
-            <span className="scrollhint"><i />Scroll</span>
+        </section>
+      )}
+
+      {/* 7. About: portraits with parallax, numbers that roll in */}
+      <section className="about" id="about" data-progress="view" aria-labelledby="about-h">
+        <div className="wrap about-grid">
+          <div className="about-faces" aria-hidden="true">
+            <Image className="face f1" src="/img/team/chiel.jpg" alt="" width={420} height={520} />
+            <Image className="face f2" src="/img/team/yannick.jpg" alt="" width={420} height={520} />
           </div>
-        </header>
-      </HeroStory>
-
-      <section className="trust" aria-labelledby="trust-h">
-        <div className="wrap">
-          <div className="trust-in" data-reveal="tilt">
-            <div className="trust-t">
-              <Eyebrow>Trusted by</Eyebrow>
-              <h2 id="trust-h" className="h3">Studios, broadcasters and schools that rely on us</h2>
-              <p>From a creative studio to a radio group and a university college: they trust us with their websites, Microsoft 365 and networks.</p>
-            </div>
-            <div className="trust-l" data-stagger="up">
-              {clients.map((c) => (
-                <figure key={c.name}>
-                  <img src={c.logo} alt={c.name} style={{ height: c.h }} loading="lazy" />
-                  <figcaption>{c.name}<small>{c.kind}</small></figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="services" aria-labelledby="services-h">
-        <div className="wrap">
-          <div className="head">
-            <div data-reveal="left"><Eyebrow>What we do</Eyebrow><h2 id="services-h">What we can <em>do for you.</em></h2></div>
-            <p className="lead" data-reveal="right">
-              Four things, done properly. Most clients start with one and add a second later. Scroll through what each one covers.
-            </p>
-          </div>
-        </div>
-        <div className="svstack">
-          {services.map((s, i) => <ServiceBanner key={s.slug} s={s} i={i} />)}
-        </div>
-      </section>
-
-      <section id="clara" style={{ paddingTop: 0 }} aria-labelledby="clara-h">
-        <div className="wrap head">
-          <div data-reveal="clip"><Eyebrow>Our platforms</Eyebrow><h2 id="clara-h">Meet <em>Clara.</em></h2></div>
-          <p className="lead" data-reveal="blur">
-            Next to client work we build our own software. Clara is a set of three tools for websites, broadcasts and newsletters.{" "}
-            <Link className="news-all" href="/clara">More about Clara →</Link>
-          </p>
-        </div>
-        <ClaraStack />
-      </section>
-
-      <section id="news" style={{ paddingTop: 0 }} aria-labelledby="news-h">
-        <div className="wrap head">
-          <div data-reveal="scale"><Eyebrow>News</Eyebrow><h2 id="news-h">Latest <em>news.</em></h2></div>
-          <p className="lead" data-reveal="up">
-            Projects, launches and updates from the studio, published through Clara. <Link className="news-all" href="/nieuws">All news →</Link>
-          </p>
-        </div>
-        <NewsStack items={news} />
-      </section>
-
-      <section className="about" id="about" aria-labelledby="about-h">
-        <div className="wrap">
-          <div className="head">
-            <div data-reveal="left"><Eyebrow>About Koodh</Eyebrow><h2 id="about-h">We make technology <em>simple.</em></h2></div>
-            <p className="lead" data-reveal="right">
+          <div>
+            <h2 id="about-h" data-reveal="mask">Two people. No call centre.</h2>
+            <p className="about-lead" data-reveal="rise">
               Koodh is Chiel van Gansewinkel and Yannick Gijbels. We work with companies, studios and schools, explain things in plain language and only recommend what you actually need.
             </p>
-          </div>
-          <div className="stats" data-stagger="scale">
-            <div><strong data-count="15" data-suffix="+">15+</strong><span>Projects delivered</span></div>
-            <div><strong data-count="10" data-suffix="+">10+</strong><span>Years of experience</span></div>
-            <div><strong data-count="1" data-suffix="M+">1M+</strong><span>Lines of code</span></div>
-          </div>
-          <div className="vals" data-stagger="up">
-            <div><h3 className="h4">Done properly</h3><span>We’d rather take an extra day than hand over something half-finished.</span></div>
-            <div><h3 className="h4">Here to stay</h3><span>We stay involved after launch, not just until the project is delivered.</span></div>
+            <dl className="facts">
+              <div><dt>Projects delivered</dt><dd><Odometer value="15" suffix="+" /></dd></div>
+              <div><dt>Years of experience</dt><dd><Odometer value="10" suffix="+" /></dd></div>
+              <div><dt>Lines of code</dt><dd><Odometer value="1" suffix="M+" /></dd></div>
+            </dl>
+            <ul className="values" data-stagger="rise">
+              <li><b>Done properly.</b> We’d rather take an extra day than hand over something half-finished.</li>
+              <li><b>Here to stay.</b> We stay involved after launch, not just until the project is delivered.</li>
+            </ul>
           </div>
         </div>
       </section>

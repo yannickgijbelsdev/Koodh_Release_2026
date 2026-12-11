@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Arrow, ClaraStack, PageHead } from "@/components/Blocks";
+import ClaraShowcase from "@/components/ClaraShowcase";
 import { demoMail, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,19 +12,16 @@ export const metadata: Metadata = {
 export default function ClaraPage() {
   return (
     <>
-      <PageHead
-        crumbs={[{ href: "/", label: "Home" }, { label: "Our platforms" }]}
-        title="Meet Clara."
-        lead="Our own platform, built next to our client work. Our clients use it to publish news, plan radio programmes, put graphics on their livestreams and send newsletters."
-        seed={23}
-      >
-        <div className="actions" data-reveal="scale">
-          <a className="btn white" href={demoMail("Clara")}>Request a demo <Arrow /></a>
-          <a className="btn glass" href={site.claraUrl}>Sign in to Clara</a>
+      <div style={{ height: 90 }} />
+      <ClaraShowcase heading="Clara, our own platform" level="h1" link={false} />
+      <section className="clara-cta">
+        <div className="wrap">
+          <h2 data-reveal="mask">Want to see it with your own content?</h2>
+          <div className="actions">
+            <a className="pill pill-ink" href={demoMail("Clara")}>Request a demo</a>
+            <a className="pill pill-line" href={site.claraUrl}>Sign in to Clara</a>
+          </div>
         </div>
-      </PageHead>
-      <section aria-label="Clara products">
-        <ClaraStack headingLevel="h2" />
       </section>
     </>
   );

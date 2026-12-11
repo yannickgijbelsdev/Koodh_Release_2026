@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Arrow, Eyebrow, PageHead, Visual } from "@/components/Blocks";
+import Diagram from "@/components/Diagram";
 import JsonLd from "@/components/JsonLd";
+import Words from "@/components/Words";
 import { services, site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -22,26 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// Extra banner for services that cover two things
-const second: Record<string, { kicker: string; title: string; text: string }> = {
-  "microsoft-365": {
-    kicker: "Signatures",
-    title: "Xink e-mail signatures",
-    text: "We design the signature in your house style and roll it out through Xink. When a phone number or a banner changes, we update it once and it changes for everyone.",
-  },
-  "it-support": {
-    kicker: "One overview",
-    title: "Everything in one place",
-    text: "Microsoft, Google, Cloudflare, UniFi, Xink: we keep track of every account, licence and domain, so you have one place to go when something needs changing.",
-  },
-};
-
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
   const others = services.filter((x) => x.slug !== s.slug);
-  const extra = second[s.slug];
   const mail = `mailto:${site.email}?subject=${encodeURIComponent(s.name)}`;
 
   return (
@@ -61,68 +47,49 @@ export default async function ServicePage({ params }: Props) {
           ],
         }}
       />
-      <PageHead crumbs={[{ href: "/", label: "Home" }, { href: "/#services", label: "Services" }]} title={s.name} lead={s.summary} seed={s.slug.length * 7}>
-        <div className="actions" data-reveal="scale">
-          <a className="btn white" href={mail}>Let’s talk <Arrow /></a>
-          <a className="btn glass" href="#included">What’s included</a>
-        </div>
-      </PageHead>
-
-      <section aria-label={`${s.name} in practice`}>
-        <div className="svstack">
-          <article className="sv" style={{ ["--i" as string]: 0 }}>
-            <div className="sv-t intro">
-              <span className="k">{s.kicker}</span>
-              <h2>{s.what}</h2>
-              {s.intro.map((p) => <p key={p}>{p}</p>)}
-              <p className="chipline"><span>We work with</span>{s.tools.map((t) => <span key={t}>{t}</span>)}</p>
+      <section className="phero">
+        <div className="wrap phero-grid">
+          <div>
+            <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/#services">Services</Link></nav>
+            <h1><Words text={s.name} /></h1>
+            <p className="lead">{s.summary}</p>
+            <div className="actions">
+              <a className="pill pill-ink" href={mail}>Email us about this</a>
+              <a className="pill pill-line" href="#included">What’s included</a>
             </div>
-            <Visual name={s.visuals[0]} />
-          </article>
-          {extra && s.visuals[1] && (
-            <article className="sv" style={{ ["--i" as string]: 1 }}>
-              <div className="sv-t intro">
-                <span className="k">{extra.kicker}</span>
-                <h2>{extra.title}</h2>
-                <p>{extra.text}</p>
-                <div className="sv-actions"><a className="btn white" href={mail}>Ask about it <Arrow /></a></div>
-              </div>
-              <Visual name={s.visuals[1]} />
-            </article>
-          )}
+          </div>
+          <div className="svc-art"><Diagram kind={s.diagram} /></div>
         </div>
       </section>
 
-      <section id="included" style={{ paddingTop: 0 }} aria-labelledby="incl-h">
-        <div className="wrap">
-          <div className="head">
-            <div data-reveal="clip"><Eyebrow>What’s included</Eyebrow><h2 id="incl-h">Everything you get <em>with {s.name}.</em></h2></div>
-            <p className="lead" data-reveal="right">You choose what you need. We set it up, explain what changed and keep looking after it.</p>
+      <section className="incl" id="included" aria-labelledby="incl-h">
+        <div className="wrap incl-grid">
+          <div>
+            <h2 id="incl-h" data-reveal="mask">{s.what}</h2>
+            {s.intro.map((p) => <p key={p} className="lead" style={{ marginTop: 20, color: "var(--ink-2)" }}>{p}</p>)}
+            <p className="tools">{s.tools.map((t) => <span key={t}>{t}</span>)}</p>
           </div>
-          <div className="incl-grid" data-stagger="tilt">
+          <ul className="incl-list">
             {s.includes.map((x) => (
-              <div className="icard" key={x.title}>
-                <span className="dot" aria-hidden="true" />
+              <li key={x.title} data-reveal="rise">
+                <span className="chk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
                 <div><h3>{x.title}</h3><p>{x.text}</p></div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }} aria-labelledby="rel-h">
+      <section className="rel" aria-labelledby="rel-h">
         <div className="wrap">
-          <div className="head">
-            <div data-reveal="left"><Eyebrow>Often combined</Eyebrow><h2 id="rel-h">One team for <em>the rest too.</em></h2></div>
-          </div>
-          <div className="related" data-stagger="scale">
+          <h2 id="rel-h" data-reveal="mask">Often combined with</h2>
+          <ul className="rel-list">
             {others.map((o) => (
-              <Link key={o.slug} href={`/services/${o.slug}`}>
-                <strong>{o.name}</strong>
-                <span>{o.short}</span>
-              </Link>
+              <li key={o.slug} data-reveal="rise">
+                <Link href={`/services/${o.slug}`}><small>{o.number}</small><strong>{o.name}</strong><span>{o.short}</span></Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
     </>
