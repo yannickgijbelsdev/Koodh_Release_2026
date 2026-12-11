@@ -12,6 +12,7 @@
     "node": ">=20.9"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/outfit": "^5.2.6",
     "@fontsource-variable/plus-jakarta-sans": "^5.2.6",
     "next": "16.5.1",

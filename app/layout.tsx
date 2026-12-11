@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/outfit";
 import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/jetbrains-mono";
+import "./legacy.css";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
+import MotionRuntime from "@/components/motion/MotionRuntime";
 import { services, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -60,8 +63,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <div className="frame">
+          <main id="main">{children}</main>
+          <Footer />
+        </div>
+        <p className="legal">© {new Date().getFullYear()} Koodh · {site.tagline} · KVK {site.kvk}</p>
+        <MotionRuntime />
       </body>
     </html>
   );

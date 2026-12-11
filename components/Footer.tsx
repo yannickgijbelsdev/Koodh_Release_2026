@@ -1,56 +1,44 @@
 import Image from "next/image";
 import Link from "next/link";
+import Tunnel from "./motion/Tunnel";
+import { arrow, beak, pattern } from "@/lib/visuals";
 import { services, site } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="ftr" id="contact">
-      <div className="wrap">
-        <div className="ftr-cta">
-          <div className="faces" aria-hidden="true">
-            <Image src="/img/team/chiel.jpg" alt="" width={72} height={72} loading="eager" />
-            <Image src="/img/team/yannick.jpg" alt="" width={72} height={72} loading="eager" />
+    <>
+      <footer className="foot" id="contact">
+        <Tunnel n={22} seed={29} speed={90} />
+        <div className="wrap center">
+          <span className="eyebrow" dangerouslySetInnerHTML={{ __html: `${beak} Contact` }} />
+          <h2 data-reveal="blur">Drop us<br />an email.</h2>
+          <div className="who" data-reveal="up">
+            <span className="av">
+              <Image src="/img/team/chiel.jpg" alt="Chiel" width={76} height={76} />
+              <Image src="/img/team/yannick.jpg" alt="Yannick" width={76} height={76} />
+            </span>
+            You’ll hear back from Chiel or Yannick
           </div>
-          <h2>Tell us what you need. Chiel or Yannick will reply.</h2>
-          <p>A short e-mail about your website, Microsoft 365 or network is enough to get started.</p>
-          <a className="ftr-mail" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
-        </div>
-
-        <div className="ftr-grid">
-          <div>
-            <p className="ftr-h">Services</p>
-            <ul>
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`}>{s.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="ftr-h">Koodh</p>
-            <ul>
-              <li><Link href="/clara">Clara platforms</Link></li>
-              <li><Link href="/nieuws">News</Link></li>
-              <li><a href={site.mediaGroupUrl}>Koodh Media Group</a></li>
-            </ul>
-          </div>
-          <div>
-            <p className="ftr-h">Contact</p>
-            <ul>
-              <li><a href={`mailto:${site.email}`}>General enquiries</a></li>
-              <li><a href={`mailto:${site.paymentsEmail}`}>Payments</a></li>
-              <li><a href={site.claraUrl}>Clara sign-in</a></li>
-            </ul>
+          <div className="actions" data-reveal="scale">
+            <a className="btn white" href={`mailto:${site.email}`}>
+              {site.email} <span className="go" dangerouslySetInnerHTML={{ __html: arrow }} />
+            </a>
           </div>
         </div>
-
-        <p className="ftr-legal">
-          © {new Date().getFullYear()} Koodh. {site.tagline}. KVK {site.kvk}
-        </p>
-      </div>
-    </footer>
+        <div dangerouslySetInnerHTML={{ __html: pattern }} />
+        <div className="linkbar">
+          <a href={`mailto:${site.email}`}><span>General enquiries</span><span aria-hidden="true">↗</span></a>
+          <a href={`mailto:${site.paymentsEmail}`}><span>Payments</span><span aria-hidden="true">↗</span></a>
+          <a href={site.claraUrl}><span>Clara</span><span aria-hidden="true">↗</span></a>
+          <span><span>KVK {site.kvk}</span></span>
+        </div>
+      </footer>
+      <nav className="sitemap" aria-label="Footer">
+        {services.map((s) => <Link key={s.slug} href={`/services/${s.slug}`}>{s.name}</Link>)}
+        <Link href="/clara">Clara</Link>
+        <Link href="/nieuws">News</Link>
+        <a href={site.mediaGroupUrl}>Koodh Media Group</a>
+      </nav>
+    </>
   );
 }

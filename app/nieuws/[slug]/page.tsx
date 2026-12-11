@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { PageHead } from "@/components/Blocks";
 import JsonLd from "@/components/JsonLd";
-import { fmtDate } from "@/components/NewsCard";
 import { getArticle, getNews, isSafeImage, plainText } from "@/lib/clara";
 import { cleanArticleHtml } from "@/lib/sanitize";
 import { site } from "@/lib/site";
 
 export const revalidate = 60;
+
+const fmtDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
@@ -56,29 +59,23 @@ export default async function ArticlePage({ params }: Props) {
         }}
       />
       <article className="article">
-        <header className="page-hero dark">
-          <div className="wrap narrow">
-            <nav className="crumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/nieuws">News</Link>
-            </nav>
-            <h1>{a.title}</h1>
-            {a.published_at ? <time dateTime={a.published_at}>{fmtDate(a.published_at)}</time> : null}
-          </div>
-        </header>
-        <div className="sec white">
-          <div className="wrap narrow">
+        <PageHead crumbs={[{ href: "/", label: "Home" }, { href: "/nieuws", label: "News" }]} title={a.title} small seed={a.title.length}>
+          {a.published_at ? <time dateTime={a.published_at} data-reveal="up">{fmtDate(a.published_at)}</time> : null}
+        </PageHead>
+        <section>
+          <div className="wrap art">
             {isSafeImage(a.image_url) && (
-              <figure className="art-hero">
-                <Image src={a.image_url} alt={a.title} width={1600} height={1000} priority sizes="(max-width: 860px) 100vw, 800px" />
+              <figure data-reveal="tilt">
+                <Image src={a.image_url} alt={a.title} width={1600} height={1000} priority sizes="(max-width: 860px) 100vw, 820px" />
                 {caption && <figcaption dangerouslySetInnerHTML={{ __html: caption }} />}
               </figure>
             )}
-            <div className="prose art-body" dangerouslySetInnerHTML={{ __html: body }} />
+            <div className="body" data-reveal="up" dangerouslySetInnerHTML={{ __html: body }} />
             <p className="art-foot">
-              <Link className="link" href="/nieuws">More news</Link>
+              <Link className="news-all" href="/nieuws">More news →</Link>
             </p>
           </div>
-        </div>
+        </section>
       </article>
     </>
   );
