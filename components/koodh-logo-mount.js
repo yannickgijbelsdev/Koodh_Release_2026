@@ -6,25 +6,25 @@ function mountKoodhLogo(el,opts){
   var TIP=[74.6,47.94],TOP=[[91.95,30.476],[98.589,30.476],[77.733,47.939],[71.467,47.939]],BOT=[[71.467,47.939],[77.733,47.939],[102.696,72.502],[96.441,72.502]];
   var ARC="M305.624 43.916C312.235 26.254 339.171 26.927 336.88 47.037V72.5";
   var items=[
-    ["kt",'<polygon class="kt" fill="#fff"/>','<path class="mkt" d="M78.2 44.9L101.5 25.3" stroke-width="12"/>',0,.6,-1],
-    ["kb",'<polygon class="kb" fill="#fff"/>','<path class="mkb" d="M78.2 51L105.5 78.8" stroke-width="12"/>',.03,.63,-1],
-    ["o1",'<ellipse cx="141.254" cy="51.644" rx="20.821" ry="20.381" stroke="#fff" stroke-width="4.437" fill="none"/>','<ellipse cx="141.254" cy="51.644" rx="20.821" ry="20.381" transform="rotate(180 141.254 51.644)" stroke-width="10"/>',1.75,2.4,0],
-    ["o2",'<ellipse cx="201.225" cy="51.644" rx="20.818" ry="20.385" stroke="#fff" stroke-width="4.43" fill="none"/>','<ellipse cx="201.225" cy="51.644" rx="20.818" ry="20.385" transform="rotate(180 201.225 51.644)" stroke-width="10"/>',1.86,2.51,1],
-    ["d1",'<ellipse cx="259.309" cy="51.64" rx="19.846" ry="20.341" stroke="#fff" stroke-width="4.272" fill="none"/>','<ellipse cx="259.309" cy="51.64" rx="19.846" ry="20.341" transform="rotate(180 259.309 51.64)" stroke-width="10"/>',1.97,2.62,2],
-    ["d2",'<rect x="277.236" y="11.745" width="4.257" height="60.772" fill="#fff"/>','<path d="M279.364 6V78" stroke-width="10"/>',2.12,2.6,2],
-    ["h1",'<rect x="303.504" y="11.748" width="4.241" height="60.752" fill="#fff"/>','<path d="M305.624 6V78" stroke-width="10"/>',2.2,2.62,3],
-    ["h2",'<path d="'+ARC+'" stroke="#fff" stroke-width="4.291" fill="none"/>','<path d="'+ARC+'V78" stroke-width="10"/>',2.32,2.85,3]
+    ["kt",'<polygon class="kt" fill="currentColor"/>','<path class="mkt" d="M78.2 44.9L101.5 25.3" stroke-width="12"/>',0,.6,-1],
+    ["kb",'<polygon class="kb" fill="currentColor"/>','<path class="mkb" d="M78.2 51L105.5 78.8" stroke-width="12"/>',.03,.63,-1],
+    ["o1",'<ellipse cx="141.254" cy="51.644" rx="20.821" ry="20.381" stroke="currentColor" stroke-width="4.437" fill="none"/>','<ellipse cx="141.254" cy="51.644" rx="20.821" ry="20.381" transform="rotate(180 141.254 51.644)" stroke-width="10"/>',1.75,2.4,0],
+    ["o2",'<ellipse cx="201.225" cy="51.644" rx="20.818" ry="20.385" stroke="currentColor" stroke-width="4.43" fill="none"/>','<ellipse cx="201.225" cy="51.644" rx="20.818" ry="20.385" transform="rotate(180 201.225 51.644)" stroke-width="10"/>',1.86,2.51,1],
+    ["d1",'<ellipse cx="259.309" cy="51.64" rx="19.846" ry="20.341" stroke="currentColor" stroke-width="4.272" fill="none"/>','<ellipse cx="259.309" cy="51.64" rx="19.846" ry="20.341" transform="rotate(180 259.309 51.64)" stroke-width="10"/>',1.97,2.62,2],
+    ["d2",'<rect x="277.236" y="11.745" width="4.257" height="60.772" fill="currentColor"/>','<path d="M279.364 6V78" stroke-width="10"/>',2.12,2.6,2],
+    ["h1",'<rect x="303.504" y="11.748" width="4.241" height="60.752" fill="currentColor"/>','<path d="M305.624 6V78" stroke-width="10"/>',2.2,2.62,3],
+    ["h2",'<path d="'+ARC+'" stroke="currentColor" stroke-width="4.291" fill="none"/>','<path d="'+ARC+'V78" stroke-width="10"/>',2.32,2.85,3]
   ];
   /* Code-laag: getypte tekens die zich oplossen in de letters */
   var SLOT=[141.25,201.2,259.3,320.6],TGT="oodh",GLY="</>{}[];=*#01x$&%",SA=[1.05,1.16,1.27,1.38],SS=[1.45,1.55,1.65,1.75],SF=[1.75,1.86,1.97,2.2];
-  var code=SLOT.map(function(x,i){return'<text class="c'+i+'" x="'+x+'" y="72.5" text-anchor="middle" fill="#fff" style="font:500 62px \'JetBrains Mono\',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"></text>'}).join("");
+  var code=SLOT.map(function(x,i){return'<text class="c'+i+'" x="'+x+'" y="72.5" text-anchor="middle" fill="currentColor" style="font:500 62px \'JetBrains Mono\',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"></text>'}).join("");
   var defs="",body="";
   items.forEach(function(it){
-    var m=it[2].replace(/ class="\w+"/,"").replace(/^<(\w+)/,'<$1 class="m" pathLength="1" fill="none" stroke="#fff"');
+    var m=it[2].replace(/ class="\w+"/,"").replace(/^<(\w+)/,'<$1 class="m" pathLength="1" fill="none" stroke="currentColor"');
     defs+='<mask id="'+u+it[0]+'" maskUnits="userSpaceOnUse" x="40" y="-20" width="340" height="130">'+m+'</mask>';
     body+='<g class="g'+it[0]+'" mask="url(#'+u+it[0]+')">'+it[1]+'</g>';
   });
-  el.innerHTML='<svg viewBox="64 4 282 76" width="100%" role="img" aria-label="koodh" style="display:block;overflow:visible"><defs>'+defs+'</defs>'+body+code+'<rect class="cur" x="0" y="19" width="3.4" height="57" fill="#fff"/></svg>';
+  el.innerHTML='<svg viewBox="64 4 282 76" width="100%" role="img" aria-label="koodh" style="display:block;overflow:visible"><defs>'+defs+'</defs>'+body+code+'<rect class="cur" x="0" y="19" width="3.4" height="57" fill="currentColor"/></svg>';
   var parts=items.map(function(it){var g=el.querySelector(".g"+it[0]);return{g:g,m:el.querySelector("#"+u+it[0]+" .m"),id:"url(#"+u+it[0]+")",a:it[3],b:it[4],i:it[5]}});
   var cs=SLOT.map(function(x,i){return el.querySelector(".c"+i)}),cur=el.querySelector(".cur");
   var kt=el.querySelector(".kt"),kb=el.querySelector(".kb");

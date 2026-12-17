@@ -17,6 +17,7 @@ Every text is written as `{ en: "...", nl: "..." }`, and the build fails if one 
 | Short interface texts | `lib/ui.ts` |
 | Homepage and other page texts | top of each `app/[lang]/.../page.tsx` |
 | Colours and type | top of `app/globals.css` |
+| Map of NL and BE | `lib/map.ts` (generated once from Natural Earth) |
 
 News comes from Clara (`lib/clara.ts`, refreshed every 60 seconds) and is cleaned on the server (`lib/sanitize.ts`).
 

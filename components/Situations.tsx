@@ -15,7 +15,7 @@ export default function Situations({ rows }: { rows: { href: string; h: string; 
   };
   return (
     <div className="situ-list" ref={ref} onPointerMove={move} onPointerLeave={() => setOn(-1)}>
-      <ul>{rows.map((s, n) => <li key={s.href} data-in><Link href={s.href} onPointerEnter={() => setOn(n)}><h3><span>{s.h}</span></h3><p>{s.p}</p></Link></li>)}</ul>
+      <ul>{rows.map((s, n) => <li key={s.href} data-in><Link href={s.href} onPointerEnter={(e) => { move(e); setOn(n); }}><h3><span>{s.h}</span></h3><p>{s.p}</p></Link></li>)}</ul>
       <div className={on >= 0 ? "peek on" : "peek"} aria-hidden="true">{rows.map((s, n) => <Image key={s.href} src={s.img} alt="" fill sizes="340px" className={n === on ? "on" : undefined} />)}</div>
     </div>
   );

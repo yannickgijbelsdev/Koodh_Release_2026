@@ -41,6 +41,7 @@ export default function Hour({ lang }: { lang: Lang }) {
   return (
     <section className="hour" ref={ref} data-p="pin" aria-labelledby="hour-h">
       <div className="hour-stick">
+        <p className="ghost" aria-hidden="true">clara</p>
         <div className="wrap hour-in">
           <div className="hour-text">
             <h2 id="hour-h">{tx.h[lang]}</h2>
@@ -48,9 +49,9 @@ export default function Hour({ lang }: { lang: Lang }) {
             <ol className="hour-steps">
               {tx.steps.map((x, n) => <li key={x.at} className={n === s ? "is" : n < s ? "gone" : undefined}><h3>{x.h[lang]}</h3><p>{x.p[lang]}</p></li>)}
             </ol>
-            <div className="hour-bar" aria-hidden="true"><i /></div>
+            <div className="ruler" aria-hidden="true"><i /><span>16:00</span><span>16:30</span><span>17:00</span></div>
           </div>
-          <div className="screens" data-tilt aria-hidden="true">
+          <div className="screens marks" data-tilt aria-hidden="true">
             <div className={cls(0)}>
               <div className="sc-img"><Image src="/img/work/sinterklaas-genk.jpg" alt="" fill sizes="600px" /></div>
               <p className="sc-live"><span className="dot" />{tx.live[lang]}</p>

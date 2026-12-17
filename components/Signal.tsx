@@ -26,7 +26,7 @@ export default function Signal() {
           const y = h * 0.6 + (k - 0.5) * h * 0.2 + Math.sin(u * 9 + s * 0.8 + k * 2.6) * amp * 0.7 + Math.sin(u * 23 - s * 1.5 + k * 4) * amp * 0.34;
           if (x) g.lineTo(x, y); else g.moveTo(x, y);
         }
-        g.strokeStyle = `rgba(${Math.round(80 + k * 115)},${Math.round(110 + k * 99)},${Math.round(215 + k * 36)},${0.12 + k * 0.42})`;
+        g.strokeStyle = `rgba(${Math.round(40 + k * 22)},${Math.round(60 + k * 31)},${Math.round(130 + k * 54)},${0.06 + k * 0.2})`;
         g.lineWidth = 1.4;
         g.stroke();
       }

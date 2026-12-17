@@ -1,23 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import Hour from "@/components/Hour";
 import ServiceStack from "@/components/ServiceStack";
 import Situations from "@/components/Situations";
 import Split from "@/components/Split";
-import StationDemo from "@/components/StationDemo";
+import HomeHero from "@/components/HomeHero";
+import WhereMap from "@/components/WhereMap";
 import { href } from "@/lib/i18n";
 import { getLang, meta, type LangProps } from "@/lib/page";
 import { prices } from "@/lib/prices";
-import { cases, services, site } from "@/lib/site";
-import { ui } from "@/lib/ui";
+import { services, site } from "@/lib/site";
 
 const tx = {
   sub: { en: "Koodh makes websites and its own software, Clara. We’re two people who also work with it ourselves, on the radio and behind the scenes at events.", nl: "Koodh maakt websites en eigen software, Clara. We zijn met z’n tweeën en werken er zelf ook mee, op de radio en achter de schermen bij evenementen." },
-  made: { en: "Made by us", nl: "Door ons gemaakt" },
   situ: { en: "What are you working on?", nl: "Waar ben je mee bezig?" },
-  grk: { en: "GRK publishes with Clara.", nl: "GRK publiceert met Clara." },
   serv: { en: "The rest of your workday", nl: "De rest van je werkdag" },
   servP: { en: "Mail, files and a website that keep working. You know what it costs before we start.", nl: "Mail, bestanden en een website die blijven werken. Je weet wat het kost voordat we beginnen." },
   who: { en: "You’ll talk to Chiel or Yannick", nl: "Je spreekt Chiel of Yannick" },
@@ -36,37 +33,21 @@ export async function generateMetadata({ params }: LangProps): Promise<Metadata>
 
 export default async function Home({ params }: LangProps) {
   const lang = await getLang(params);
-  const grk = cases[0];
   return (
     <>
-      <section className="hero hero-home" data-p="out">
-        <StationDemo lang={lang}><Split as="h1" now text={`${site.tagline[lang]}.`} /><p className="lead">{tx.sub[lang]}</p></StationDemo>
-      </section>
-      <section className="names" data-p="view" aria-label={tx.made[lang]}>
-        <ul>{cases.map((c) => (
-          <li key={c.slug}><Link href={href(lang, "/work") + `#${c.slug}`}><span className="names-img"><Image src={c.image} alt="" fill sizes="260px" /></span><strong>{c.name}</strong><span className="names-what">{c.made[lang]}</span></Link></li>
-        ))}</ul>
-      </section>
+      <HomeHero lang={lang} />
       <Hour lang={lang} />
       <section className="situ wrap">
         <Split text={tx.situ[lang]} />
         <Situations rows={situations.map((s) => ({ href: href(lang, s.to), h: s.h[lang], p: s.p[lang], img: s.img }))} />
       </section>
-      <section className="story" data-p="pin">
-        <div className="story-stick">
-          <div className="story-img"><Image src={grk.image} alt={grk.alt[lang]} fill sizes="100vw" /></div>
-          <div className="wrap story-txt">
-            <h2>{tx.grk[lang]}</h2>
-            <p>{grk.text[lang]}</p>
-            <p className="links"><Link href={href(lang, `/nieuws/${grk.article}`)}>{ui.readStory[lang]}</Link><a href={grk.url}>{ui.visit[lang]}</a></p>
-          </div>
-        </div>
-      </section>
+      <WhereMap lang={lang} />
       <section className="wrap serv">
         <div className="serv-h"><Split text={tx.serv[lang]} /><p className="aside">{tx.servP[lang]}</p></div>
         <ServiceStack items={services} lang={lang} />
       </section>
       <section className="people" data-p="view">
+        <p className="ghost" aria-hidden="true">team</p>
         <div className="wrap people-in" data-tilt>
           <div className="faces">
             <figure><Image src="/img/team/chiel.jpg" alt="" width={800} height={800} sizes="300px" /><figcaption>Chiel van Gansewinkel</figcaption></figure>
