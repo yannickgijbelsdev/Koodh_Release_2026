@@ -1,68 +1,52 @@
 "use client";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import mountKoodhLogo from "./koodh-logo-mount";
-import { services, site } from "@/lib/site";
+import { useEffect, useState } from "react";
+import Logo from "./Logo";
+import { href, type Lang } from "@/lib/i18n";
+import { ui } from "@/lib/ui";
 
-const nav = [
-  { href: "/#services", label: "Services" },
-  { href: "/nieuws", label: "Work" },
-  { href: "/clara", label: "Clara" },
-  { href: "/#about", label: "About" },
-];
+/** Same page in the other language. Plain links, because the language of the whole document changes. */
+const bare = (path: string) => path.replace(/^\/(nl|en)(?=\/|$)/, "") || "/";
 
-/** Plain header that steps aside while you scroll down. */
-export default function Header() {
-  const logoRef = useRef<HTMLSpanElement>(null);
+export function LangSwitch({ lang }: { lang: Lang }) {
+  const path = bare(usePathname());
+  return (
+    <div className="lang" role="group" aria-label={ui.langLabel[lang]}>
+      <a href={href("en", path)} hrefLang="en" lang="en" aria-label="English" aria-current={lang === "en" ? "true" : undefined}>EN</a>
+      <a href={href("nl", path)} hrefLang="nl" lang="nl" aria-label="Nederlands" aria-current={lang === "nl" ? "true" : undefined}>NL</a>
+    </div>
+  );
+}
+
+export default function Header({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
-  const [state, setState] = useState("");
-  const pathname = usePathname();
-
-  useEffect(() => setOpen(false), [pathname]);
+  const path = usePathname();
+  const here = bare(path);
+  useEffect(() => setOpen(false), [path]);
   useEffect(() => {
-    document.documentElement.classList.toggle("menu-open", open);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [open]);
-  useEffect(() => {
-    const el = logoRef.current;
-    if (el && !el.firstChild) mountKoodhLogo(el, { autoplay: true });
-    // Out of the way while you scroll down, back with a solid background when you scroll up
-    let last = scrollY;
-    const on = () => {
-      const y = scrollY;
-      setState(y < 60 ? "" : y > last ? "is-hidden" : "is-solid");
-      last = y;
-    };
-    addEventListener("scroll", on, { passive: true });
-    return () => removeEventListener("scroll", on);
   }, []);
-
+  const nav = [
+    { to: "/clara", label: "Clara" },
+    { to: "/services", label: ui.services[lang] },
+    { to: "/work", label: ui.work[lang] },
+    { to: "/pricing", label: ui.pricing[lang] },
+    { to: "/nieuws", label: ui.news[lang] },
+  ];
   return (
-    <>
-      <header className={`hdr ${open ? "" : state}`}>
-        <Link href="/" className="hdr-logo" aria-label="Koodh, back to the homepage">
-          <span ref={logoRef} className="logo" aria-hidden="true" />
-        </Link>
-        <nav className="hdr-nav" aria-label="Main">
-          {nav.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
-          <a href="#contact">Contact</a>
+    <header className="hdr">
+      <div className="wrap hdr-in">
+        <Link href={href(lang)} className="hdr-logo" aria-label={ui.home[lang]}><Logo /></Link>
+        <button className="hdr-menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? ui.close[lang] : ui.menu[lang]}</button>
+        <nav id="nav" className={open ? "hdr-nav is-open" : "hdr-nav"} aria-label={ui.menu[lang]}>
+          {nav.map((n) => <Link key={n.to} href={href(lang, n.to)} aria-current={here.startsWith(n.to) ? "page" : undefined}>{n.label}</Link>)}
+          <Link href={href(lang, "/contact")} className="btn btn-small">{ui.contact[lang]}</Link>
         </nav>
-        <button className="hdr-menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>
-          {open ? "Close" : "Menu"}
-        </button>
-      </header>
-      <div id="menu" className="menu" hidden={!open}>
-        <nav aria-label="Menu">
-          {services.map((s) => <Link key={s.slug} href={`/services/${s.slug}`}>{s.name}</Link>)}
-          <Link href="/nieuws">Work</Link>
-          <Link href="/clara">Clara</Link>
-        </nav>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <LangSwitch lang={lang} />
       </div>
-    </>
+    </header>
   );
 }

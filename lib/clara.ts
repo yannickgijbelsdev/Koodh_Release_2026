@@ -66,6 +66,7 @@ export function isSafeImage(url?: string | null): url is string {
 
 export function plainText(html: string, max = 160) {
   const t = html
+    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")

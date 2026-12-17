@@ -41,8 +41,21 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // English pages have no prefix: /pricing is served by app/[lang]/pricing with lang = en.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/en" },
+        { source: "/:path((?!nl$|nl/|en$|en/|api/|_next/|img/)(?!.*\\.[a-z0-9]+$).*)", destination: "/en/:path" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
       // Old anchors and pages from the previous site
       { source: "/news", destination: "/nieuws", permanent: true },
       { source: "/Koodh.html", destination: "/", permanent: true },

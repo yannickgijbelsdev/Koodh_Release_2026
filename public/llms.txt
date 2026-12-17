@@ -1,24 +1,25 @@
 # Koodh
 
-Koodh is a two-person IT team: Chiel van Gansewinkel and Yannick Gijbels. They build websites and web apps, set up and manage Microsoft 365 (including Xink e-mail signatures), install and monitor office Wi-Fi and networks, and provide IT management and on-site support.
+Koodh is Chiel van Gansewinkel and Yannick Gijbels. They build websites and their own software, Clara, for radio stations, live events and businesses in the Netherlands and Belgium. They also set up Microsoft 365, e-mail signatures (Xink) and Claude.
+
+English pages are at https://koodh.com/, Dutch pages at https://koodh.com/nl.
+
+## Clara
+
+- https://koodh.com/clara/radio: website, news, schedule and rundowns for radio stations
+- https://koodh.com/clara/frames: livestream graphics, lower thirds and a live ticker
+- https://koodh.com/clara/campaigns: newsletters and marketing mail
 
 ## Services
 
-- [Websites & web apps](https://koodh.com/services/websites): designed and built from scratch, with hosting, domains, SSL, updates and backups
-- [Microsoft 365](https://koodh.com/services/microsoft-365): mail and file migrations, Teams, SharePoint, OneDrive, users, licences, devices, Xink signatures
-- [Wi-Fi & networks](https://koodh.com/services/networks): site visits, Ubiquiti UniFi and TP-Link Omada, staff and guest networks, monitoring
-- [IT management & support](https://koodh.com/services/it-support): accounts, licences, domains, DNS and hosting, remote help, on-site visits
+- https://koodh.com/services/websites
+- https://koodh.com/services/microsoft-365
+- https://koodh.com/services/email-signatures
+- https://koodh.com/services/claude
 
-## Own platforms
+## More
 
-- [Clara](https://koodh.com/clara): news, radio schedules and ZeroTier monitoring; Clara Frames for livestream graphics; Clara Campaigns for newsletters
-
-## Pages
-
-- [News and projects](https://koodh.com/nieuws)
-
-## Contact
-
-- General enquiries: info@koodh.com
-- Payments: payments@koodh.com
-- KVK: 42066318
+- https://koodh.com/pricing
+- https://koodh.com/work
+- https://koodh.com/nieuws
+- info@koodh.com

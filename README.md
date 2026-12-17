@@ -1,20 +1,30 @@
 # koodh.com
 
-Website of Koodh, built with Next.js (App Router). Pages are rendered on the server, so search engines get finished HTML with titles, descriptions and structured data.
+Website of Koodh, built with Next.js (App Router). Pages are rendered on the server in English and Dutch.
 
-## Structure
+## Languages
 
-| Path | What |
+English has no prefix (`/pricing`), Dutch lives under `/nl` (`/nl/pricing`). The EN/NL switch opens the same page in the other language. Every page names its counterpart for search engines (hreflang). News articles come from Clara and exist in English only, so `/nl/nieuws/...` points to the English address as canonical.
+
+Every text is written as `{ en: "...", nl: "..." }`, and the build fails if one is missing.
+
+## Where to change what
+
+| What | File |
 | --- | --- |
-| `/` | Home: core services, how we work, Clara, latest news, about |
-| `/services/[slug]` | One page per service: websites, microsoft-365, networks, it-support |
-| `/clara` | Clara, Clara Frames, Clara Campaigns |
-| `/nieuws`, `/nieuws/[slug]` | News from the Clara API, refreshed every 60 seconds (ISR) |
-| `/sitemap.xml`, `/robots.txt`, `/llms.txt` | Generated sitemap including every article |
+| Prices | `lib/prices.ts` |
+| Products, services, client work | `lib/site.ts` |
+| Short interface texts | `lib/ui.ts` |
+| Homepage and other page texts | top of each `app/[lang]/.../page.tsx` |
+| Colours and type | top of `app/globals.css` |
 
-Content (texts, services, clients) lives in `lib/site.ts`. News comes from Clara (`lib/clara.ts`); article HTML is sanitised on the server (`lib/sanitize.ts`).
+News comes from Clara (`lib/clara.ts`, refreshed every 60 seconds) and is cleaned on the server (`lib/sanitize.ts`).
 
-## Run locally
+## Contact form
+
+`app/api/contact/route.ts` sends mail over SMTP. Set the variables from `.env.example` in the container. Until then the form says that nothing was sent and offers a prefilled e-mail.
+
+## Run
 
 ```bash
 npm install
@@ -25,14 +35,9 @@ npm run dev        # http://localhost:3000
 
 ```bash
 docker build -t koodh-web .
-docker run -d --name koodh-web --restart unless-stopped -p 127.0.0.1:3000:3000 koodh-web
+docker run -d --name koodh-web --restart unless-stopped --env-file .env -p 127.0.0.1:3000:3000 koodh-web
 ```
 
-Put nginx in front (see `deploy/nginx.conf`). Security headers (CSP, HSTS, X-Frame-Options and so on) are set by Next.js in `next.config.ts`.
+Put nginx in front (see `deploy/nginx.conf`). Security headers are set in `next.config.ts`.
 
-Optional environment variables:
-
-- `CLARA_API_BASE` (default `https://clr.koodh.com/api/news`)
-- `CLARA_SITE` / `CLARA_CATEGORY` (default `koodh` / `koodh`)
-
-When building outside Docker, remove `.next` first so no old build output is reused.
+Optional: `CLARA_API_BASE`, `CLARA_SITE` and `CLARA_CATEGORY`.

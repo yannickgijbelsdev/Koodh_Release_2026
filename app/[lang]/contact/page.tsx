@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import ContactForm from "@/components/ContactForm";
+import { getLang, meta, type LangProps } from "@/lib/page";
+import { site } from "@/lib/site";
+import { ui } from "@/lib/ui";
+
+const tx = {
+  h: { en: "Tell us what you need", nl: "Vertel ons wat je nodig hebt" },
+  lead: { en: "A few sentences is enough. You’ll get an answer from Chiel or Yannick.", nl: "Een paar zinnen is genoeg. Je krijgt antwoord van Chiel of Yannick." },
+  or: { en: "Or send a mail", nl: "Of stuur een mail" },
+  pay: { en: "Questions about an invoice", nl: "Vragen over een factuur" },
+};
+export async function generateMetadata({ params }: LangProps): Promise<Metadata> { return meta(await getLang(params), "/contact", ui.contact, tx.lead); }
+
+export default async function Contact({ params }: LangProps) {
+  const lang = await getLang(params);
+  return (
+    <>
+      <section className="hero"><div className="wrap hero-plain"><h1>{tx.h[lang]}</h1><p className="lead">{tx.lead[lang]}</p></div></section>
+      <section className="wrap split">
+        <dl className="addr"><dt>{tx.or[lang]}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd><dt>{tx.pay[lang]}</dt><dd><a href={`mailto:${site.paymentsEmail}`}>{site.paymentsEmail}</a></dd></dl>
+        <ContactForm lang={lang} />
+      </section>
+    </>
+  );
+}

@@ -1,153 +1,260 @@
+import type { T } from "./i18n";
+import { prices as p } from "./prices";
+
 export const site = {
   name: "Koodh",
   url: "https://koodh.com",
-  tagline: "The right team for your IT solutions",
-  description:
-    "Koodh builds websites, sets up and manages Microsoft 365 and keeps office Wi-Fi and networks running for businesses. One small team, from first question to ongoing support.",
   email: "info@koodh.com",
   paymentsEmail: "payments@koodh.com",
   kvk: "42066318",
   claraUrl: "https://clr.koodh.com",
   mediaGroupUrl: "https://koodhmediagroup.com",
   founders: ["Chiel van Gansewinkel", "Yannick Gijbels"],
+  tagline: { en: "We build the tools your team works with", nl: "Wij bouwen waar jouw team mee werkt" } as T,
+  description: {
+    en: "Koodh builds websites and its own software, Clara, for radio stations, live events and businesses. We also set up Microsoft 365, e-mail signatures and Claude.",
+    nl: "Koodh bouwt websites en eigen software, Clara, voor radiozenders, live-evenementen en bedrijven. We richten ook Microsoft 365, e-mailhandtekeningen en Claude in.",
+  } as T,
 };
 
-export type Service = {
+export type Offer = { price: T; note: T };
+export type Page = {
   slug: string;
-  kicker: string;
-  what: string;
-  /** Clara news item whose photo opens the service page */
-  photo: string;
-  name: string;
-  short: string;
-  summary: string;
-  seoTitle: string;
-  seoDescription: string;
-  intro: string[];
-  includes: { title: string; text: string }[];
-  tools: string[];
+  topic: string;
+  name: T;
+  title: T;
+  lead: T;
+  seo: T;
+  seoText: T;
+  offers: Offer[];
+  cta: T;
+  points: { title: T; text: T }[];
+  steps?: T[];
+  demo?: "station" | "frames" | "signature";
 };
 
-export const services: Service[] = [
+/** The three Clara products, one page each: /clara/[slug] */
+export const products: Page[] = [
+  {
+    slug: "radio",
+    topic: "radio",
+    name: { en: "Clara for radio", nl: "Clara voor radio" },
+    title: { en: "Run your station’s website, schedule and rundowns from one place.", nl: "Je website, programmering en draaiboeken op één plek." },
+    lead: {
+      en: "We make radio ourselves, so we built the tool we wanted. Write a news item, plan a show and prepare its rundown without switching programs.",
+      nl: "We maken zelf radio en bouwden de software die we zelf wilden gebruiken. Schrijf een nieuwsbericht, plan een programma en maak het draaiboek zonder van programma te wisselen.",
+    },
+    seo: { en: "Radio station website, schedule and rundowns", nl: "Website, programmering en draaiboeken voor radiozenders" },
+    seoText: {
+      en: `Clara runs your radio station's website, news, show schedule and rundowns from one place. From €${p.radioMonth} per month.`,
+      nl: `Met Clara beheer je de website, het nieuws, de programmering en de draaiboeken van je radiozender op één plek. Vanaf € ${p.radioMonth} per maand.`,
+    },
+    offers: [
+      { price: { en: `€${p.radioMonth} per month`, nl: `€ ${p.radioMonth} per maand` }, note: { en: "Website, news, schedule and rundowns, with hosting and updates", nl: "Website, nieuws, programmering en draaiboeken, met hosting en updates" } },
+      { price: { en: `€${p.radioSetup} once`, nl: `€ ${p.radioSetup} eenmalig` }, note: { en: "Setup in your own house style", nl: "Inrichting in je eigen huisstijl" } },
+    ],
+    cta: { en: "See Clara with your own station", nl: "Bekijk Clara met je eigen zender" },
+    points: [
+      { title: { en: "News", nl: "Nieuws" }, text: { en: "Write it once, add a photo and put it live on your site.", nl: "Schrijf het één keer, voeg een foto toe en zet het live op je site." } },
+      { title: { en: "Schedule", nl: "Programmering" }, text: { en: "Plan your shows, and your site shows who is on air.", nl: "Plan je programma’s, en je site toont wie er op antenne is." } },
+      { title: { en: "Rundowns", nl: "Draaiboeken" }, text: { en: "Prepare every record, talk and ad break, and move items around while you work.", nl: "Bereid elke plaat, elk gesprek en elk reclameblok voor en schuif ermee tijdens het werken." } },
+      { title: { en: "Works with Claude", nl: "Werkt met Claude" }, text: { en: "Ask Claude to fill a rundown or save a news item as a draft. You decide what goes live.", nl: "Laat Claude een draaiboek vullen of een nieuwsbericht als concept klaarzetten. Jij beslist wat live gaat." } },
+      { title: { en: "Sound to match", nl: "Geluid dat erbij past" }, text: { en: "Need jingles or sweepers too? Koodh Media Group makes them.", nl: "Ook jingles of sweepers nodig? Die maakt Koodh Media Group." } },
+    ],
+    demo: "station",
+  },
+  {
+    slug: "frames",
+    topic: "frames",
+    name: { en: "Clara Frames", nl: "Clara Frames" },
+    title: { en: "Live graphics for your event, ready before you go on air.", nl: "Livegraphics voor je evenement, klaar voordat je uitzendt." },
+    lead: {
+      en: "Show names, announcements and a news ticker in your livestream, in your own colours. You control it all from a browser.",
+      nl: "Toon namen, aankondigingen en een nieuwsticker in je livestream, in je eigen kleuren. Je bedient alles vanuit een browser.",
+    },
+    seo: { en: "Livestream graphics and lower thirds", nl: "Livestreamgraphics en naambalken" },
+    seoText: {
+      en: `Lower thirds and a live ticker for your livestream, controlled from a browser. €${p.framesEvent} per event.`,
+      nl: `Naambalken en een liveticker voor je livestream, bediend vanuit je browser. € ${p.framesEvent} per evenement.`,
+    },
+    offers: [
+      { price: { en: `€${p.framesEvent} per event`, nl: `€ ${p.framesEvent} per evenement` }, note: { en: "Three days, set up in your house style and tested with you", nl: "Drie dagen, ingericht in je huisstijl en vooraf samen getest" } },
+      { price: { en: `€${p.framesMonth} per month`, nl: `€ ${p.framesMonth} per maand` }, note: { en: "For teams that stream more often", nl: "Voor wie vaker streamt" } },
+    ],
+    cta: { en: "Book an event pass", nl: "Boek een evenementpas" },
+    points: [
+      { title: { en: "Lower thirds", nl: "Naambalken" }, text: { en: "Prepare every speaker in advance and bring them up with one click.", nl: "Zet elke spreker vooraf klaar en breng ze met één klik in beeld." } },
+      { title: { en: "Placards", nl: "Pancartes" }, text: { en: "Announce what is coming, or what viewers are watching.", nl: "Kondig aan wat er komt, of wat de kijker nu ziet." } },
+      { title: { en: "Live ticker", nl: "Liveticker" }, text: { en: "Keep news and messages running along the bottom of the screen.", nl: "Laat nieuws en berichten onderaan het beeld doorlopen." } },
+    ],
+    demo: "frames",
+  },
+  {
+    slug: "campaigns",
+    topic: "campaigns",
+    name: { en: "Clara Campaigns", nl: "Clara Campaigns" },
+    title: { en: "Newsletters your team can send without help.", nl: "Nieuwsbrieven die je team zelf kan versturen." },
+    lead: {
+      en: "Write, send and follow up newsletters and marketing mails in one place.",
+      nl: "Schrijf, verstuur en volg nieuwsbrieven en marketingmails op één plek.",
+    },
+    seo: { en: "Newsletters and marketing mail", nl: "Nieuwsbrieven en marketingmail" },
+    seoText: {
+      en: "Write, send and follow up newsletters and marketing mails with Clara Campaigns, made by Koodh.",
+      nl: "Schrijf, verstuur en volg nieuwsbrieven en marketingmails met Clara Campaigns, gemaakt door Koodh.",
+    },
+    offers: [{ price: { en: "Price on request", nl: "Prijs op aanvraag" }, note: { en: "It depends on how many people you write to", nl: "Die hangt af van hoeveel mensen je aanschrijft" } }],
+    cta: { en: "Request a demo", nl: "Vraag een demo aan" },
+    points: [
+      { title: { en: "Newsletters", nl: "Nieuwsbrieven" }, text: { en: "Write your newsletter and send it from the same screen.", nl: "Schrijf je nieuwsbrief en verstuur hem vanuit hetzelfde scherm." } },
+      { title: { en: "Audiences", nl: "Doelgroepen" }, text: { en: "Keep your contacts in groups, so people get the mail that is meant for them.", nl: "Verdeel je contacten in groepen, zodat iedereen de mail krijgt die voor hem bedoeld is." } },
+      { title: { en: "Campaigns", nl: "Campagnes" }, text: { en: "Plan several mails around one launch, event or offer.", nl: "Plan meerdere mails rond één lancering, evenement of actie." } },
+    ],
+  },
+];
+
+/** Services: /services/[slug] */
+export const services: Page[] = [
   {
     slug: "websites",
-    kicker: "Websites & web apps",
-    what: "Websites and web apps, designed and built from scratch.",
-    photo: "studio-wonderland-brings-the-magic-of-sinterklaas-and-christmas-together-on-one-digital-platform",
-    name: "Websites & web apps",
-    short: "Designed and built from scratch, then kept up to date.",
-    summary: "Your website or web app, designed around your brand and built by us. After launch we handle hosting, updates and backups.",
-    seoTitle: "Website development",
-    seoDescription:
-      "Custom websites and web apps, designed and built from scratch by Koodh. Including hosting, domains, SSL, updates and backups after launch.",
-    intro: [
-      "We start with what your site needs to do: inform, sell, take bookings, publish news. Then we design and build it around your brand, without a template that a thousand other sites share.",
-      "After launch we stay on. Hosting, domains, SSL, updates and backups are taken care of, so you are never stuck with a site nobody maintains.",
+    topic: "website",
+    name: { en: "Websites and webshops", nl: "Websites en webshops" },
+    title: { en: "A website you can keep up to date yourself.", nl: "Een website die je zelf kunt bijhouden." },
+    lead: {
+      en: "We design and build it from scratch around your brand. After launch we look after hosting, updates and backups.",
+      nl: "We ontwerpen en bouwen hem vanaf nul, rond jouw merk. Na de lancering zorgen wij voor hosting, updates en back-ups.",
+    },
+    seo: { en: "Custom websites and webshops", nl: "Websites en webshops op maat" },
+    seoText: {
+      en: "Custom websites, webshops and client portals, designed and built from scratch by Koodh, with hosting, updates and backups.",
+      nl: "Websites, webshops en klantportalen op maat, vanaf nul ontworpen en gebouwd door Koodh, met hosting, updates en back-ups.",
+    },
+    offers: [{ price: { en: "Fixed quote", nl: "Vaste offerte" }, note: { en: "You know the price before we start", nl: "Je kent de prijs voordat we beginnen" } }],
+    cta: { en: "Tell us about your project", nl: "Vertel ons over je project" },
+    points: [
+      { title: { en: "Built for you", nl: "Gebouwd voor jou" }, text: { en: "We start with what visitors come to do, and design from there. No ready-made template.", nl: "We beginnen bij wat bezoekers komen doen en ontwerpen van daaruit. Geen standaardsjabloon." } },
+      { title: { en: "Your own content", nl: "Je eigen inhoud" }, text: { en: "Publish news and pages yourself with Clara.", nl: "Publiceer zelf nieuws en pagina’s met Clara." } },
+      { title: { en: "Easy to find", nl: "Goed vindbaar" }, text: { en: "Pages arrive as finished text, so search engines can read all of it.", nl: "Pagina’s komen als kant-en-klare tekst binnen, zodat zoekmachines alles kunnen lezen." } },
+      { title: { en: "Looked after", nl: "Goed verzorgd" }, text: { en: "Hosting, domain, certificate, updates and backups are our job.", nl: "Hosting, domein, certificaat, updates en back-ups zijn ons werk." } },
     ],
-    includes: [
-      { title: "Design and development", text: "A site built for your content and your visitors, fast on every screen." },
-      { title: "Web apps and client portals", text: "Booking flows, dashboards and portals that connect to the tools you already use." },
-      { title: "News and content with Clara", text: "Publish news and updates yourself through Clara, our own content platform." },
-      { title: "Hosting, domains and SSL", text: "We host and monitor your site and keep certificates and domains in order." },
-      { title: "Updates and backups", text: "Regular updates and backups, so the site stays secure and nothing gets lost." },
-    ],
-    tools: ["Next.js", "React", "Clara", "Cloudflare"],
   },
   {
     slug: "microsoft-365",
-    kicker: "Cloud workplace",
-    what: "Your mail, Teams, files and signatures, set up properly.",
-    photo: "grk-fm-radio-website",
-    name: "Microsoft 365",
-    short: "Mail, Teams, files and signatures, set up properly.",
-    summary: "We move your mail and files, set up Teams and SharePoint, roll out Xink signatures and keep every account and device secure.",
-    seoTitle: "Microsoft 365 setup and management",
-    seoDescription:
-      "Microsoft 365 migration, setup and management by Koodh: mail, Teams, SharePoint, OneDrive, licences, device management and Xink e-mail signatures.",
-    intro: [
-      "We move your mailboxes and files, set up Teams, SharePoint and OneDrive, and make sure every account and device is secure.",
-      "After that we manage it: new colleagues, licences, shared mailboxes and devices. It just keeps working, and you have one team to ask when something changes.",
+    topic: "microsoft-365",
+    name: { en: "Microsoft 365", nl: "Microsoft 365" },
+    title: { en: "Find out what your Microsoft 365 is missing.", nl: "Ontdek wat er aan jullie Microsoft 365 ontbreekt." },
+    lead: {
+      en: "We check your setup and write down what is fine, what can wait and what needs fixing now, with a price for each repair.",
+      nl: "We controleren jullie omgeving en schrijven op wat goed is, wat kan wachten en wat nu hersteld moet worden, met een prijs per reparatie.",
+    },
+    seo: { en: "Microsoft 365 check, migration and management", nl: "Microsoft 365-check, migratie en beheer" },
+    seoText: {
+      en: `A Microsoft 365 check for €${p.m365Check}: sign-in, licences, backups, sharing and mail delivery. Koodh also handles migrations and management.`,
+      nl: `Een Microsoft 365-check voor € ${p.m365Check}: aanmelding, licenties, back-ups, deelrechten en mailbezorging. Koodh doet ook migraties en beheer.`,
+    },
+    offers: [
+      { price: { en: `€${p.m365Check} for the check`, nl: `€ ${p.m365Check} voor de check` }, note: { en: "Deducted from the bill if we do the repairs", nl: "We trekken het van de rekening af als wij de reparaties doen" } },
+      { price: { en: "Fixed quote", nl: "Vaste offerte" }, note: { en: "For migrations and ongoing management", nl: "Voor migraties en doorlopend beheer" } },
     ],
-    includes: [
-      { title: "Mail and file migration", text: "From your old provider or server to Microsoft 365, without losing mail or files." },
-      { title: "Teams, SharePoint and OneDrive", text: "A clear structure for chats, shared files and team sites." },
-      { title: "Users, licences and devices", text: "Accounts, licences and laptops managed with Entra ID and Intune." },
-      { title: "Security and backups", text: "Multi-factor sign-in, sensible policies and backups of your data." },
-      { title: "Xink e-mail signatures", text: "One signature in your house style in every mailbox, automatic for new colleagues." },
+    cta: { en: "Book the check", nl: "Boek de check" },
+    points: [
+      { title: { en: "Sign-in", nl: "Aanmelden" }, text: { en: "Is two-step sign-in on for everyone, and who has admin rights?", nl: "Staat aanmelden in twee stappen voor iedereen aan, en wie heeft beheerdersrechten?" } },
+      { title: { en: "Licences", nl: "Licenties" }, text: { en: "Which licences do you pay for that nobody uses?", nl: "Voor welke licenties betaal je die niemand gebruikt?" } },
+      { title: { en: "Backups", nl: "Back-ups" }, text: { en: "Can you get a deleted mailbox or folder back?", nl: "Kun je een verwijderde mailbox of map terughalen?" } },
+      { title: { en: "Sharing", nl: "Delen" }, text: { en: "Who outside your company can open your files?", nl: "Wie buiten je bedrijf kan jullie bestanden openen?" } },
+      { title: { en: "Mail delivery", nl: "Mailbezorging" }, text: { en: "Does your mail arrive, or does it end up in spam?", nl: "Komt jullie mail aan, of belandt die in de spam?" } },
     ],
-    tools: ["Microsoft 365", "Entra ID", "Intune", "Xink"],
   },
   {
-    slug: "networks",
-    kicker: "IT infrastructure",
-    what: "Wi-Fi that reaches every room.",
-    photo: "127-be-free-it-tools-platform",
-    name: "Wi-Fi & networks",
-    short: "Fast, stable Wi-Fi in every corner of the office.",
-    summary: "We visit, measure and install a network that simply works, with separate networks for staff and guests. Then we keep an eye on it.",
-    seoTitle: "Office Wi-Fi and networks",
-    seoDescription:
-      "Office Wi-Fi and network installation by Koodh: site visit, Ubiquiti UniFi and TP-Link Omada, separate staff and guest networks, monitoring and maintenance.",
-    intro: [
-      "We visit your office, measure where the signal drops and install a network that covers every room, with separate networks for staff and guests.",
-      "Afterwards we monitor it remotely and step in before you notice a problem.",
+    slug: "email-signatures",
+    topic: "signatures",
+    name: { en: "E-mail signatures", nl: "E-mailhandtekeningen" },
+    title: { en: "Every mail you send has room for an announcement.", nl: "Onder elke mail die je stuurt is plek voor een aankondiging." },
+    lead: {
+      en: "We design one signature in your house style and set it up for every colleague with Xink. Each quarter you get a new banner for your offer, event or vacancy.",
+      nl: "We ontwerpen één handtekening in jullie huisstijl en zetten die met Xink bij elke collega klaar. Elk kwartaal krijg je een nieuwe banner voor je actie, evenement of vacature.",
+    },
+    seo: { en: "E-mail signatures with Xink", nl: "E-mailhandtekeningen met Xink" },
+    seoText: {
+      en: "One e-mail signature in your house style for every colleague, with a new banner each quarter. Designed and rolled out by Koodh with Xink.",
+      nl: "Eén e-mailhandtekening in jullie huisstijl voor elke collega, met elk kwartaal een nieuwe banner. Ontworpen en uitgerold door Koodh met Xink.",
+    },
+    offers: [
+      { price: { en: `€${p.signaturesMonth} per month`, nl: `€ ${p.signaturesMonth} per maand` }, note: { en: "Changes and four banners a year, Xink licences not included", nl: "Wijzigingen en vier banners per jaar, exclusief Xink-licenties" } },
+      { price: { en: `€${p.signaturesSetup} once`, nl: `€ ${p.signaturesSetup} eenmalig` }, note: { en: "Design and rollout to every mailbox", nl: "Ontwerp en uitrol naar elke mailbox" } },
     ],
-    includes: [
-      { title: "Site visit and advice", text: "We measure your space and advise on what you need, not more." },
-      { title: "Ubiquiti UniFi and TP-Link Omada", text: "Reliable business equipment, installed and configured by us." },
-      { title: "Staff and guest networks", text: "Guests get internet, your files and printers stay on a separate network." },
-      { title: "Secure remote access", text: "Private networks with ZeroTier so you can reach the office safely from anywhere." },
-      { title: "Monitoring and maintenance", text: "Updates and monitoring, so problems are fixed before they cost you a working day." },
+    cta: { en: "Get a free example", nl: "Vraag een gratis voorbeeld" },
+    points: [
+      { title: { en: "Nothing to install", nl: "Niets zelf instellen" }, text: { en: "We set it up for everyone at once, new colleagues included.", nl: "We zetten het voor iedereen tegelijk klaar, ook voor nieuwe collega’s." } },
+      { title: { en: "Change it once", nl: "Eén keer aanpassen" }, text: { en: "A new phone number or banner appears in every mailbox.", nl: "Een nieuw telefoonnummer of een nieuwe banner verschijnt in elke mailbox." } },
+      { title: { en: "Desktop and phone", nl: "Computer en telefoon" }, text: { en: "We check how it looks on both before it goes out.", nl: "We controleren hoe het er op allebei uitziet voordat het de deur uitgaat." } },
     ],
-    tools: ["Ubiquiti UniFi", "TP-Link Omada", "ZeroTier"],
+    demo: "signature",
   },
   {
-    slug: "it-support",
-    kicker: "One point of contact",
-    what: "Someone who knows your whole setup, and comes by when something breaks.",
-    photo: "dbnt-studio-portfolio-website-branding",
-    name: "IT management & support",
-    short: "One point of contact for your whole setup.",
-    summary: "Accounts, licences, domains and devices in one overview. When something breaks we help remotely first, and come by when needed.",
-    seoTitle: "IT management and on-site support",
-    seoDescription:
-      "IT management and support by Koodh: accounts, licences, domains, DNS and hosting in one overview, remote help, on-site visits, laptop and printer support.",
-    intro: [
-      "Accounts, licences, domains, hosting: it adds up quickly. We keep track of all of it, so you have one place to go when something needs changing.",
-      "When something breaks we start remotely, because that is often the quickest fix. If that does not solve it, we come by, whether it is a laptop that will not start or a printer that will not print.",
+    slug: "claude",
+    topic: "claude",
+    name: { en: "Claude for your team", nl: "Claude voor je team" },
+    title: { en: "One day, one task Claude takes off your hands.", nl: "Eén dag, één taak die Claude je uit handen neemt." },
+    lead: {
+      en: "We connect Claude to a tool you already use, so it can look things up or prepare work for you. We did the same for Clara.",
+      nl: "We koppelen Claude aan een programma dat je al gebruikt, zodat het dingen kan opzoeken of werk kan voorbereiden. Voor Clara deden we hetzelfde.",
+    },
+    seo: { en: "Connect Claude to your own tools", nl: "Claude koppelen aan je eigen programma’s" },
+    seoText: {
+      en: `Koodh connects Claude to the tools your team uses, with custom MCP connectors. One working connection in a day for €${p.claudeDay}.`,
+      nl: `Koodh koppelt Claude aan de programma’s van je team, met MCP-koppelingen op maat. Eén werkende koppeling in een dag voor € ${p.claudeDay}.`,
+    },
+    offers: [
+      { price: { en: `€${p.claudeDay} for the day`, nl: `€ ${p.claudeDay} voor de dag` }, note: { en: "One connection, tested and explained to two colleagues", nl: "Eén koppeling, getest en uitgelegd aan twee collega’s" } },
+      { price: { en: `€${p.claudeMonth} per month`, nl: `€ ${p.claudeMonth} per maand` }, note: { en: "Maintenance, only if you want it", nl: "Onderhoud, alleen als je dat wilt" } },
     ],
-    includes: [
-      { title: "Accounts and licences", text: "Who has access to what, and which licences you actually pay for." },
-      { title: "Domains, DNS and hosting", text: "Managed in Microsoft, Google and Cloudflare, documented in one place." },
-      { title: "Remote help", text: "Quick support over a remote session, often the fastest fix." },
-      { title: "On-site visits", text: "When remote is not enough, we come to your office." },
-      { title: "Laptops, PCs and printers", text: "Setup, repair and replacement of the hardware your team works with." },
+    cta: { en: "Plan a 20-minute call", nl: "Plan een gesprek van 20 minuten" },
+    points: [
+      { title: { en: "Finding", nl: "Opzoeken" }, text: { en: "“Which invoices are still open from last month?”", nl: "“Welke facturen van vorige maand staan nog open?”" } },
+      { title: { en: "Preparing", nl: "Voorbereiden" }, text: { en: "“Make a draft quote for this customer.”", nl: "“Maak een conceptofferte voor deze klant.”" } },
+      { title: { en: "Publishing", nl: "Publiceren" }, text: { en: "“Turn these notes into a news item and save it as a draft.”", nl: "“Maak van deze notities een nieuwsbericht en zet het klaar als concept.”" } },
     ],
-    tools: ["Microsoft", "Google Workspace", "Cloudflare"],
+    steps: [
+      { en: "We call for 20 minutes and pick one task that comes back every week. If it won’t fit in a day, we say so.", nl: "We bellen 20 minuten en kiezen één taak die elke week terugkomt. Past die niet in een dag, dan zeggen we dat." },
+      { en: "We build the connection and test it with your own examples.", nl: "We bouwen de koppeling en testen die met jullie eigen voorbeelden." },
+      { en: "Two colleagues learn to work with it before we leave.", nl: "Twee collega’s leren ermee werken voordat we weggaan." },
+    ],
   },
 ];
 
-export const claraProducts = [
+export const cases: { slug: string; article: string; name: string; image: string; alt: T; made: T; text: T; url?: string }[] = [
   {
-    name: "Clara",
-    use: "Websites & radio",
-    text: "Post news, plan your radio schedule and keep an eye on your ZeroTier network from one dashboard.",
-    features: ["News", "Radio schedule", "ZeroTier monitoring"],
+    slug: "grk", article: "grk-fm-radio-website", name: "GRK", image: "/img/work/grk-studio.jpg", url: "https://grk.fm",
+    alt: { en: "Presenter at the microphone in the GRK studio", nl: "Presentator achter de microfoon in de studio van GRK" },
+    made: { en: "Station website and news, run with Clara", nl: "Zenderwebsite en nieuws, beheerd met Clara" },
+    text: {
+      en: "GRK is the city radio of Genk. Its website brings local news, shows and the live stream together, on any screen. The team writes and publishes its news in one place.",
+      nl: "GRK is de stadsradio van Genk. De website brengt lokaal nieuws, programma’s en de livestream samen, op elk scherm. Het team schrijft en publiceert het nieuws op één plek.",
+    },
   },
   {
-    name: "Clara Frames",
-    use: "Broadcast",
-    text: "Graphics for your livestream, like lower thirds, placards and a news ticker, controlled from your browser.",
-    features: ["Lower thirds", "Placards", "Live ticker"],
+    slug: "studio-wonderland", article: "studio-wonderland-brings-the-magic-of-sinterklaas-and-christmas-together-on-one-digital-platform", name: "Studio Wonderland", image: "/img/work/studio-wonderland.jpg", url: "https://studiowonderland.eu",
+    alt: { en: "Behind the scenes of a Studio Wonderland recording", nl: "Achter de schermen bij een opname van Studio Wonderland" },
+    made: { en: "Two seasonal sites merged into one", nl: "Twee seizoenssites samengebracht tot één" },
+    text: {
+      en: "The Sinterklaas and Christmas sites each had their own address. They now share one platform, so visitors find both in the same place.",
+      nl: "De sites voor Sinterklaas en Kerst hadden elk een eigen adres. Nu delen ze één platform en vinden bezoekers beide op dezelfde plek.",
+    },
   },
   {
-    name: "Clara Campaigns",
-    use: "Newsletters & marketing",
-    text: "Write, send and follow up newsletters and marketing mails in one place.",
-    features: ["Newsletters", "Campaigns", "Audiences"],
+    slug: "dbnt-studio", article: "dbnt-studio-portfolio-website-branding", name: "DBNT.studio", image: "/img/work/dbnt-studio.jpg", url: "https://dbnt.studio",
+    alt: { en: "Graphic designer Deborah Baeten", nl: "Grafisch ontwerper Deborah Baeten" },
+    made: { en: "Portfolio site for a graphic designer", nl: "Portfoliosite voor een grafisch ontwerper" },
+    text: {
+      en: "Deborah Baeten needed a site that puts her work first. We built it from scratch, with a layout that new projects simply slot into.",
+      nl: "Deborah Baeten zocht een site waarop haar werk vooropstaat. We bouwden die vanaf nul, en nieuwe projecten passen vanzelf in de vormgeving.",
+    },
+  },
+  {
+    slug: "sinterklaas-genk", article: "sinterklaas-genk-event-website", name: "Sinterklaas Genk", image: "/img/work/sinterklaas-genk.jpg",
+    alt: { en: "Actors and crew during a Sinterklaas recording", nl: "Acteurs en crew tijdens een Sinterklaasopname" },
+    made: { en: "Event website", nl: "Evenementwebsite" },
+    text: { en: "A website for the arrival of Sinterklaas in Genk.", nl: "Een website voor de komst van Sinterklaas in Genk." },
   },
 ];
-
-
-export const demoMail = (product: string) =>
-  `mailto:${site.email}?subject=${encodeURIComponent(`Demo request: ${product}`)}`;
