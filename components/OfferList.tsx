@@ -7,7 +7,7 @@ export default function OfferList({ items, dir, lang }: { items: Page[]; dir: "c
   return (
     <ul className="olist">
       {items.map((p) => (
-        <li key={p.slug}><Link href={href(lang, `/${dir}/${p.slug}`)}><h3>{p.name[lang]}</h3><p>{p.title[lang]}</p><span>{p.offers[0].price[lang]}</span></Link></li>
+        <li key={p.slug} data-in><Link href={href(lang, `/${dir}/${p.slug}`)}><h3>{p.name[lang]}</h3><p>{p.title[lang]}</p><span>{p.offers[0].price[lang]}</span></Link></li>
       ))}
     </ul>
   );

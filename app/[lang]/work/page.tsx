@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { href } from "@/lib/i18n";
+import Signal from "@/components/Signal";
+import Split from "@/components/Split";
 import { getLang, meta, type LangProps } from "@/lib/page";
 import { cases } from "@/lib/site";
 import { ui } from "@/lib/ui";
@@ -18,13 +20,13 @@ export default async function Work({ params }: LangProps) {
   const lang = await getLang(params);
   return (
     <>
-      <section className="hero"><div className="wrap hero-plain"><h1>{tx.h[lang]}</h1><p className="lead">{tx.lead[lang]}</p></div></section>
+      <section className="hero"><Signal /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
       <div className="cases">
         {cases.map((c) => (
           <article className="case wrap" id={c.slug} key={c.slug}>
-            <div className="case-img"><Image src={c.image} alt={c.alt[lang]} fill sizes="(max-width: 900px) 100vw, 760px" /></div>
+            <div className="case-img" data-in data-p="view"><Image src={c.image} alt={c.alt[lang]} fill sizes="(max-width: 900px) 100vw, 760px" /></div>
             <div>
-              <h2>{c.name}</h2><p className="case-made">{c.made[lang]}</p><p>{c.text[lang]}</p>
+              <Split text={c.name} /><p className="case-made">{c.made[lang]}</p><p>{c.text[lang]}</p>
               <p className="links"><Link href={href(lang, `/nieuws/${c.article}`)}>{ui.readStory[lang]}</Link>{c.url && <a href={c.url}>{ui.visit[lang]}</a>}</p>
             </div>
           </article>

@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
-import OfferList from "@/components/OfferList";
+import Hour from "@/components/Hour";
+import ServiceStack from "@/components/ServiceStack";
+import Situations from "@/components/Situations";
+import Split from "@/components/Split";
 import StationDemo from "@/components/StationDemo";
 import { href } from "@/lib/i18n";
 import { getLang, meta, type LangProps } from "@/lib/page";
@@ -14,7 +17,7 @@ const tx = {
   sub: { en: "Koodh makes websites and its own software, Clara. We’re two people who also work with it ourselves, on the radio and behind the scenes at events.", nl: "Koodh maakt websites en eigen software, Clara. We zijn met z’n tweeën en werken er zelf ook mee, op de radio en achter de schermen bij evenementen." },
   made: { en: "Made by us", nl: "Door ons gemaakt" },
   situ: { en: "What are you working on?", nl: "Waar ben je mee bezig?" },
-  grk: { en: "GRK publishes everything with Clara.", nl: "GRK publiceert alles met Clara." },
+  grk: { en: "GRK publishes with Clara.", nl: "GRK publiceert met Clara." },
   serv: { en: "The rest of your workday", nl: "De rest van je werkdag" },
   servP: { en: "Mail, files and a website that keep working. You know what it costs before we start.", nl: "Mail, bestanden en een website die blijven werken. Je weet wat het kost voordat we beginnen." },
   who: { en: "You’ll talk to Chiel or Yannick", nl: "Je spreekt Chiel of Yannick" },
@@ -22,9 +25,9 @@ const tx = {
   tell: { en: "Tell us what you need", nl: "Vertel ons wat je nodig hebt" },
 };
 const situations = [
-  { to: "/clara/radio", h: { en: "I run a radio station", nl: "Ik heb een radiozender" }, p: { en: `Website, schedule and rundowns in Clara, from €${prices.radioMonth} per month.`, nl: `Website, programmering en draaiboeken in Clara, vanaf € ${prices.radioMonth} per maand.` } },
-  { to: "/clara/frames", h: { en: "I stream an event", nl: "Ik stream een evenement" }, p: { en: `Names and a ticker in your livestream with Clara Frames, €${prices.framesEvent} per event.`, nl: `Namen en een ticker in je livestream met Clara Frames, € ${prices.framesEvent} per evenement.` } },
-  { to: "/services", h: { en: "I need a website or Microsoft 365", nl: "Ik zoek een website of Microsoft 365" }, p: { en: "Built or set up for you, and looked after from then on.", nl: "Voor je gebouwd of ingericht, en daarna goed verzorgd." } },
+  { to: "/clara/radio", img: "/img/work/grk-studio.jpg", h: { en: "I run a radio station", nl: "Ik heb een radiozender" }, p: { en: `Website, schedule and rundowns in Clara, from €${prices.radioMonth} per month.`, nl: `Website, programmering en draaiboeken in Clara, vanaf € ${prices.radioMonth} per maand.` } },
+  { to: "/clara/frames", img: "/img/work/studio-wonderland.jpg", h: { en: "I stream an event", nl: "Ik stream een evenement" }, p: { en: `Names and a ticker in your livestream with Clara Frames, €${prices.framesEvent} per event.`, nl: `Namen en een ticker in je livestream met Clara Frames, € ${prices.framesEvent} per evenement.` } },
+  { to: "/services", img: "/img/work/dbnt-studio.jpg", h: { en: "I need a website or Microsoft 365", nl: "Ik zoek een website of Microsoft 365" }, p: { en: "Built or set up for you, and looked after from then on.", nl: "Voor je gebouwd of ingericht, en daarna goed verzorgd." } },
 ];
 
 export async function generateMetadata({ params }: LangProps): Promise<Metadata> {
@@ -36,39 +39,44 @@ export default async function Home({ params }: LangProps) {
   const grk = cases[0];
   return (
     <>
-      <section className="hero">
-        <StationDemo lang={lang}><h1>{site.tagline[lang]}.</h1><p className="lead">{tx.sub[lang]}</p></StationDemo>
+      <section className="hero hero-home" data-p="out">
+        <StationDemo lang={lang}><Split as="h1" now text={`${site.tagline[lang]}.`} /><p className="lead">{tx.sub[lang]}</p></StationDemo>
       </section>
-      <section className="made wrap" aria-label={tx.made[lang]}>
-        <ul>{cases.map((c) => <li key={c.slug}><Link href={href(lang, `/work`) + `#${c.slug}`}><strong>{c.name}</strong><span>{c.made[lang]}</span></Link></li>)}</ul>
+      <section className="names" data-p="view" aria-label={tx.made[lang]}>
+        <ul>{cases.map((c) => (
+          <li key={c.slug}><Link href={href(lang, "/work") + `#${c.slug}`}><span className="names-img"><Image src={c.image} alt="" fill sizes="260px" /></span><strong>{c.name}</strong><span className="names-what">{c.made[lang]}</span></Link></li>
+        ))}</ul>
       </section>
+      <Hour lang={lang} />
       <section className="situ wrap">
-        <h2>{tx.situ[lang]}</h2>
-        <ul>{situations.map((s) => <li key={s.to}><Link href={href(lang, s.to)}><h3>{s.h[lang]}</h3><p>{s.p[lang]}</p></Link></li>)}</ul>
+        <Split text={tx.situ[lang]} />
+        <Situations rows={situations.map((s) => ({ href: href(lang, s.to), h: s.h[lang], p: s.p[lang], img: s.img }))} />
       </section>
-      <section className="story">
-        <div className="story-img"><Image src={grk.image} alt={grk.alt[lang]} fill sizes="(max-width: 900px) 100vw, 60vw" /></div>
-        <div className="story-txt">
-          <h2>{tx.grk[lang]}</h2>
-          <p>{grk.text[lang]}</p>
-          <p className="links"><Link href={href(lang, `/nieuws/${grk.article}`)}>{ui.readStory[lang]}</Link><a href={grk.url}>{ui.visit[lang]}</a></p>
+      <section className="story" data-p="pin">
+        <div className="story-stick">
+          <div className="story-img"><Image src={grk.image} alt={grk.alt[lang]} fill sizes="100vw" /></div>
+          <div className="wrap story-txt">
+            <h2>{tx.grk[lang]}</h2>
+            <p>{grk.text[lang]}</p>
+            <p className="links"><Link href={href(lang, `/nieuws/${grk.article}`)}>{ui.readStory[lang]}</Link><a href={grk.url}>{ui.visit[lang]}</a></p>
+          </div>
         </div>
       </section>
-      <section className="wrap split">
-        <div><h2>{tx.serv[lang]}</h2><p className="aside">{tx.servP[lang]}</p></div>
-        <OfferList items={services} dir="services" lang={lang} />
+      <section className="wrap serv">
+        <div className="serv-h"><Split text={tx.serv[lang]} /><p className="aside">{tx.servP[lang]}</p></div>
+        <ServiceStack items={services} lang={lang} />
       </section>
-      <section className="people">
-        <div className="wrap people-in">
+      <section className="people" data-p="view">
+        <div className="wrap people-in" data-tilt>
           <div className="faces">
             <figure><Image src="/img/team/chiel.jpg" alt="" width={800} height={800} sizes="300px" /><figcaption>Chiel van Gansewinkel</figcaption></figure>
             <figure><Image src="/img/team/yannick.jpg" alt="" width={400} height={400} sizes="300px" /><figcaption>Yannick Gijbels</figcaption></figure>
           </div>
-          <div><h2>{tx.who[lang]}</h2><p className="lead">{tx.whoP[lang]}</p></div>
+          <div><Split text={tx.who[lang]} /><p className="lead">{tx.whoP[lang]}</p></div>
         </div>
       </section>
       <section className="wrap split" id="contact">
-        <div><h2>{tx.tell[lang]}</h2><p className="aside"><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
+        <div><Split text={tx.tell[lang]} /><p className="aside"><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
         <ContactForm lang={lang} />
       </section>
     </>

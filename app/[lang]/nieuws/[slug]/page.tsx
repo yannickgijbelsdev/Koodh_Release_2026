@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
+import Split from "@/components/Split";
 import { getArticle, getNews, isSafeImage, isSafeKey, plainText } from "@/lib/clara";
 import { href } from "@/lib/i18n";
 import { getLang } from "@/lib/page";
@@ -41,7 +42,7 @@ export default async function Article({ params }: Props) {
   return (
     <article className="art">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "NewsArticle", headline: a.title, inLanguage: "en", datePublished: a.published_at, image: isSafeImage(a.image_url) ? [a.image_url] : undefined, mainEntityOfPage: `${site.url}/nieuws/${a.slug}`, publisher: { "@id": `${site.url}/#org` }, author: { "@type": "Organization", name: "Koodh", url: site.url } }} />
-      <header className="hero"><div className="wrap hero-plain"><h1 lang="en">{a.title}</h1>{tx.note[lang] && <p className="lead">{tx.note[lang]}</p>}</div></header>
+      <header className="hero"><div className="wrap hero-plain"><Split as="h1" now lang="en" text={a.title} />{tx.note[lang] && <p className="lead">{tx.note[lang]}</p>}</div></header>
       {isSafeImage(a.image_url) && <figure className="wrap art-fig"><Image src={a.image_url} alt="" width={1600} height={1000} priority sizes="(max-width: 1240px) 100vw, 1240px" />{caption && <figcaption dangerouslySetInnerHTML={{ __html: caption }} />}</figure>}
       <div className="art-body" lang="en" dangerouslySetInnerHTML={{ __html: cleanArticleHtml(a.body ?? "") }} />
       <p className="art-foot"><Link href={href(lang, "/nieuws")}>{tx.back[lang]}</Link></p>

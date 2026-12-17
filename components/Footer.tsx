@@ -1,3 +1,4 @@
+import BigLogo from "./BigLogo";
 import Link from "next/link";
 import { href, type Lang } from "@/lib/i18n";
 import { products, services, site } from "@/lib/site";
@@ -20,6 +21,7 @@ export default function Footer({ lang }: { lang: Lang }) {
           <li><a href={site.mediaGroupUrl}>Koodh Media Group</a></li>
         </ul>
       </div>
+      <div className="wrap"><BigLogo /></div>
       <div className="wrap ftr-legal">
         <span>© {new Date().getFullYear()} Koodh</span><span>KVK {site.kvk}</span><a href={`mailto:${site.paymentsEmail}`}>{site.paymentsEmail}</a>
       </div>

@@ -20,6 +20,10 @@ Every text is written as `{ en: "...", nl: "..." }`, and the build fails if one 
 
 News comes from Clara (`lib/clara.ts`, refreshed every 60 seconds) and is cleaned on the server (`lib/sanitize.ts`).
 
+## Motion
+
+`components/Motion.tsx` is one loop that writes scroll and pointer positions as CSS variables. The look is in the Motion part of `app/globals.css`. Visitors who ask their device for less motion get a still page, and without scripts everything is visible.
+
 ## Contact form
 
 `app/api/contact/route.ts` sends mail over SMTP. Set the variables from `.env.example` in the container. Until then the form says that nothing was sent and offers a prefilled e-mail.

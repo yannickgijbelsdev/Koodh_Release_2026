@@ -5,6 +5,7 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Motion from "@/components/Motion";
 import JsonLd from "@/components/JsonLd";
 import { href, isLang, langs } from "@/lib/i18n";
 import { products, services, site } from "@/lib/site";
@@ -33,8 +34,10 @@ export default async function Layout({ children, params }: P & { children: React
   if (!isLang(lang)) notFound();
   const offers = [...products.map((p) => [p, "clara"] as const), ...services.map((p) => [p, "services"] as const)];
   return (
-    <html lang={lang}>
+    <html lang={lang} suppressHydrationWarning>
       <body>
+        {/* Set before the first paint, so content is only hidden for a reveal when scripts run */}
+        <script dangerouslySetInnerHTML={{ __html: "matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('js')" }} />
         <a href="#main" className="skip">{ui.skip[lang]}</a>
         <JsonLd data={{
           "@context": "https://schema.org", "@type": "ProfessionalService", "@id": `${site.url}/#org`,
@@ -49,6 +52,7 @@ export default async function Layout({ children, params }: P & { children: React
         <Header lang={lang} />
         <main id="main">{children}</main>
         <Footer lang={lang} />
+        <Motion />
       </body>
     </html>
   );
