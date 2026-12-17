@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import OfferList from "@/components/OfferList";
-import Signal from "@/components/Signal";
+import PageBg from "@/components/PageBg";
 import Split from "@/components/Split";
 import { getLang, meta, type LangProps } from "@/lib/page";
 import { services } from "@/lib/site";
@@ -17,7 +17,7 @@ export default async function Services({ params }: LangProps) {
   const lang = await getLang(params);
   return (
     <>
-      <section className="hero"><Signal /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
+      <section className="hero"><PageBg src="/img/work/servers.jpg" /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
       <section className="wrap split"><h2>{ui.services[lang]}</h2><OfferList items={services} dir="services" lang={lang} /></section>
     </>
   );

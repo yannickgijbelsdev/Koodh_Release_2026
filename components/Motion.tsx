@@ -54,6 +54,7 @@ export default function Motion() {
     };
     const onScroll = () => {
       const y = scrollY;
+      root.classList.toggle("scrolled", y > 40);
       if (Math.abs(y - last) > 6) { root.classList.toggle("down", y > last && y > 200); last = y; }
       ask();
     };

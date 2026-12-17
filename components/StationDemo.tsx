@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import Signal from "./Signal";
+import PageBg from "./PageBg";
 import { href, type Lang } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -45,13 +45,13 @@ export default function StationDemo({ lang, children }: { lang: Lang; children: 
 
   return (
     <>
-      <Signal />
+      <PageBg />
       <div className="wrap hero-in">
         <div className="hero-text">
           {children}
           <div className="try">
             <label htmlFor="station">{tx.label[lang]}</label>
-            <input id="station" value={name} onChange={(e) => { setName(e.target.value); dispatchEvent(new Event("signal")); }} placeholder={tx.ph[lang]} maxLength={28} autoComplete="off" />
+            <input id="station" value={name} onChange={(e) => setName(e.target.value)} placeholder={tx.ph[lang]} maxLength={28} autoComplete="off" />
             <Link className="btn" href={href(lang, `/contact${query}`)}>{tx.cta[lang]}</Link>
           </div>
         </div>

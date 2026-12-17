@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { href } from "@/lib/i18n";
-import Signal from "@/components/Signal";
+import PageBg from "@/components/PageBg";
 import Split from "@/components/Split";
 import { getLang, meta, type LangProps } from "@/lib/page";
 import { products, services } from "@/lib/site";
@@ -20,7 +20,7 @@ export default async function Pricing({ params }: LangProps) {
   const groups = [{ h: "Clara", dir: "clara", items: products }, { h: ui.services[lang], dir: "services", items: services }];
   return (
     <>
-      <section className="hero"><Signal /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
+      <section className="hero"><PageBg src="/img/work/dbnt-studio.jpg" /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
       {groups.map((g) => (
         <section className="wrap split" key={g.dir}>
           <Split text={g.h} />

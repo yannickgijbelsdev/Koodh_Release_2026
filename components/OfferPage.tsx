@@ -2,12 +2,14 @@ import Link from "next/link";
 import JsonLd from "./JsonLd";
 import FramesDemo from "./FramesDemo";
 import SignatureDemo from "./SignatureDemo";
-import Signal from "./Signal";
+import PageBg from "./PageBg";
 import Split from "./Split";
 import StationDemo from "./StationDemo";
 import { href, type Lang } from "@/lib/i18n";
 import { site, type Page } from "@/lib/site";
 import { ui } from "@/lib/ui";
+
+const bg: Record<string, string> = { radio: "/img/work/grk-studio.jpg", frames: "/img/work/studio-wonderland.jpg", campaigns: "/img/work/sinterklaas-genk.jpg", websites: "/img/work/dbnt-studio.jpg", "microsoft-365": "/img/work/servers.jpg", "email-signatures": "/img/work/studio-wonderland.jpg", claude: "/img/work/servers.jpg" };
 
 const tx = {
   price: { en: "What it costs", nl: "Wat het kost" },
@@ -26,7 +28,7 @@ export default function OfferPage({ p, dir, lang }: { p: Page; dir: "clara" | "s
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: p.name[lang], description: p.seoText[lang], url: site.url + href(lang, `/${dir}/${p.slug}`), provider: { "@id": `${site.url}/#org` }, areaServed: ["Netherlands", "Belgium"] }} />
       <section className="hero">
-        {p.demo === "station" ? <StationDemo lang={lang}>{intro}</StationDemo> : <><Signal /><div className="wrap hero-plain">{intro}<Link className="btn" href={contact}>{p.cta[lang]}</Link></div></>}
+        {p.demo === "station" ? <StationDemo lang={lang}>{intro}</StationDemo> : <><PageBg src={bg[p.slug]} /><div className="wrap hero-plain">{intro}<Link className="btn" href={contact}>{p.cta[lang]}</Link></div></>}
       </section>
       {p.demo === "frames" && <FramesDemo lang={lang} />}
       {p.demo === "signature" && <SignatureDemo lang={lang} />}

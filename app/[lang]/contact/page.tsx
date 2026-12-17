@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
-import Signal from "@/components/Signal";
+import PageBg from "@/components/PageBg";
 import Split from "@/components/Split";
 import { getLang, meta, type LangProps } from "@/lib/page";
 import { site } from "@/lib/site";
@@ -18,7 +18,7 @@ export default async function Contact({ params }: LangProps) {
   const lang = await getLang(params);
   return (
     <>
-      <section className="hero"><Signal /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
+      <section className="hero"><PageBg src="/img/work/sinterklaas-genk.jpg" /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
       <section className="wrap split">
         <dl className="addr"><dt>{tx.or[lang]}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd><dt>{tx.pay[lang]}</dt><dd><a href={`mailto:${site.paymentsEmail}`}>{site.paymentsEmail}</a></dd></dl>
         <ContactForm lang={lang} />

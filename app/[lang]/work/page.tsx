@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { href } from "@/lib/i18n";
-import Signal from "@/components/Signal";
+import PageBg from "@/components/PageBg";
 import Split from "@/components/Split";
 import { getLang, meta, type LangProps } from "@/lib/page";
 import { cases } from "@/lib/site";
@@ -20,7 +20,7 @@ export default async function Work({ params }: LangProps) {
   const lang = await getLang(params);
   return (
     <>
-      <section className="hero"><Signal /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
+      <section className="hero"><PageBg src="/img/work/studio-wonderland.jpg" /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
       <div className="cases">
         {cases.map((c) => (
           <article className="case wrap" id={c.slug} key={c.slug}>

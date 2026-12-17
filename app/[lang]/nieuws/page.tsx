@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getNews, isSafeImage } from "@/lib/clara";
 import { href, type Lang } from "@/lib/i18n";
-import Signal from "@/components/Signal";
+import PageBg from "@/components/PageBg";
 import Split from "@/components/Split";
 import { getLang, meta, type LangProps } from "@/lib/page";
 import { site } from "@/lib/site";
@@ -24,7 +24,7 @@ export default async function News({ params }: LangProps) {
   const news = await getNews();
   return (
     <>
-      <section className="hero"><Signal /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} />{tx.en[lang] && <p className="lead">{tx.en[lang]}</p>}</div></section>
+      <section className="hero"><PageBg src="/img/work/grk-studio.jpg" /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} />{tx.en[lang] && <p className="lead">{tx.en[lang]}</p>}</div></section>
       <section className="wrap">
         {news.length ? (
           <ul className="news">
