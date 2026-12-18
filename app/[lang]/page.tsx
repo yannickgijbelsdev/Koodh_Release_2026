@@ -2,6 +2,7 @@ import { photos } from "@/lib/photos";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import CalcButton from "@/components/CalcButton";
 import ClaraRange from "@/components/ClaraRange";
 import ClaraLogo, { claraWord } from "@/components/ClaraLogo";
 import ContactForm from "@/components/ContactForm";
@@ -52,7 +53,7 @@ export default async function Home({ params }: LangProps) {
         <div className="hero-copy">
           <p className="kicker">{tx.kicker[lang]}</p>
           <Split as="h1" now text={tx.h[lang]} />
-          <Link className="btn btn-light" href={href(lang, "/clara")}>{tx.cta[lang]}<span className="btn-ic"><Icon name="arrow" /></span></Link>
+          <div className="hero-btns"><Link className="btn btn-light" href={href(lang, "/clara")}>{tx.cta[lang]}<span className="btn-ic"><Icon name="arrow" /></span></Link><CalcButton lang={lang} className="btn btn-calc" label={lang === "nl" ? "Bereken je prijs" : "Work out your price"} /></div>
         </div>
       </section>
 

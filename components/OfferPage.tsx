@@ -6,6 +6,7 @@ import FramesDemo from "./FramesDemo";
 import SignatureDemo from "./SignatureDemo";
 import PageBg from "./PageBg";
 import CalcButton from "./CalcButton";
+import type { Preset } from "./PriceCalc";
 import { PriceCards, PriceExtras } from "./Prices";
 import Split from "./Split";
 import StationDemo from "./StationDemo";
@@ -23,6 +24,17 @@ const tx = {
   how: { en: "How the day goes", nl: "Zo verloopt het" },
 };
 
+const presets: Record<string, Preset> = {
+  websites: { has: "new" },
+  content: { has: "new", pkg: "pro", host: "go", clara: true },
+  radio: { has: "none", adds: ["radio"] },
+  frames: { has: "none", adds: ["frames"] },
+  campaigns: { has: "none", adds: ["campaigns"] },
+  "microsoft-365": { has: "none", m365: "std", m365Users: 5 },
+  "email-signatures": { has: "none", xink: 10 },
+  claude: { has: "none", claude: "team", claudeSeats: 2 },
+};
+
 /** One product or service: promise, demo, what you get, price, one button. */
 export default function OfferPage({ p, dir, lang }: { p: Page; dir: "clara" | "services"; lang: Lang }) {
   const contact = href(lang, `/contact?topic=${p.topic}`);
@@ -32,7 +44,7 @@ export default function OfferPage({ p, dir, lang }: { p: Page; dir: "clara" | "s
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: p.name[lang], description: p.seoText[lang], url: site.url + href(lang, `/${dir}/${p.slug}`), provider: { "@id": `${site.url}/#org` }, areaServed: ["Netherlands", "Belgium"] }} />
       <section className="hero">
-        {p.demo === "station" ? <StationDemo lang={lang}>{intro}</StationDemo> : <><PageBg src={bg[p.slug]} /><div className="wrap hero-plain">{intro}<div className="hero-btns"><Link className="btn" href={contact}>{p.cta[lang]}</Link>{p.slug === "websites" && <CalcButton lang={lang} className="btn btn-calc" />}</div></div></>}
+        {p.demo === "station" ? <StationDemo lang={lang}>{intro}</StationDemo> : <><PageBg src={bg[p.slug]} /><div className="wrap hero-plain">{intro}<div className="hero-btns"><Link className="btn" href={contact}>{p.cta[lang]}</Link><CalcButton lang={lang} className="btn btn-calc" preset={presets[p.slug]} label={lang === "nl" ? "Bereken je prijs" : "Work out your price"} /></div></div></>}
       </section>
       {p.demo === "frames" && <FramesDemo lang={lang} />}
       {p.demo === "signature" && <SignatureDemo lang={lang} />}
@@ -48,7 +60,7 @@ export default function OfferPage({ p, dir, lang }: { p: Page; dir: "clara" | "s
           {p.extras && <PriceExtras offers={p.extras} lang={lang} title={p.extrasTitle} />}
           <div className="cost-end">
             <Link className="btn" href={contact}>{p.cta[lang]}</Link>
-            {p.slug === "websites" && <CalcButton lang={lang} className="btn btn-calc" />}
+            <CalcButton lang={lang} className="btn btn-calc" preset={presets[p.slug]} />
           </div>
         </div>
       </section>
