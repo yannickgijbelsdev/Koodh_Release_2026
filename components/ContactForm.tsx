@@ -9,7 +9,7 @@ const tx = {
   msg: { en: "How can we help?", nl: "Waarmee kunnen we helpen?" },
   send: { en: "Send message", nl: "Bericht versturen" },
   busy: { en: "Sending", nl: "Bezig met versturen" },
-  ok: { en: "Message sent. Chiel or Yannick will reply by e-mail.", nl: "Bericht verstuurd. Chiel of Yannick antwoordt je per mail." },
+  ok: { en: "Message sent. We’ll reply by e-mail.", nl: "Bericht verstuurd. We antwoorden je per mail." },
   err: { en: "Your message has not been sent. Use your own e-mail program instead:", nl: "Je bericht is niet verstuurd. Gebruik in plaats daarvan je eigen mailprogramma:" },
   open: { en: "Open this message as an e-mail to", nl: "Open dit bericht als mail naar" },
   bad: { en: "Fill in all three fields, with a valid e-mail address.", nl: "Vul alle drie de velden in, met een geldig e-mailadres." },

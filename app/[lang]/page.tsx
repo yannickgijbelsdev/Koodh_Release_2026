@@ -15,8 +15,6 @@ const tx = {
   kicker: { en: "Websites and our own software, Clara, for radio stations, live events and businesses.", nl: "Websites en eigen software, Clara, voor radiozenders, live-evenementen en bedrijven." },
   h: { en: "Software that works the way you do", nl: "Software die werkt zoals jij werkt" },
   cta: { en: "Discover Clara", nl: "Ontdek Clara" },
-  t1: { en: "Own servers in the Netherlands and Belgium", nl: "Eigen servers in Nederland en België" },
-  t2: { en: "Made by two people, no helpdesk", nl: "Gemaakt door twee mensen, geen helpdesk" },
   forget: { en: "Forget five separate programs", nl: "Vergeet vijf losse programma’s" },
   forgetP: { en: "Clara brings your news, schedule, livestream graphics and newsletters together. You learn one tool, and we look after it.", nl: "Clara brengt je nieuws, programmering, livestreamgraphics en nieuwsbrieven samen. Je leert één programma, en wij zorgen ervoor." },
   from: { en: "From", nl: "Vanaf" },
@@ -28,8 +26,6 @@ const tx = {
   main: { en: "Where your site runs", nl: "Hier draait je site" }, reserve: { en: "Reserve copy", nl: "Reservekopie" },
   work: { en: "Sites people use every day", nl: "Sites die mensen elke dag gebruiken" },
   allWork: { en: "All work", nl: "Al ons werk" },
-  who: { en: "You’ll talk to Chiel or Yannick", nl: "Je spreekt Chiel of Yannick" },
-  whoP: { en: "Whoever builds it also answers your mail, and stays your contact after launch.", nl: "Wie het bouwt, beantwoordt ook je mail en blijft na de lancering je contactpersoon." },
   tell: { en: "Tell us what you need", nl: "Vertel ons wat je nodig hebt" },
   rows: [{ en: "News and weather", nl: "Nieuws en weer" }, { en: "Opening record", nl: "Openingsplaat" }, { en: "Interview", nl: "Interview" }, { en: "Ad break", nl: "Reclameblok" }],
   guest: { en: "Your guest", nl: "Jouw gast" }, role: { en: "Live from your event", nl: "Live vanaf je evenement" },
@@ -53,7 +49,6 @@ export default async function Home({ params }: LangProps) {
           <p className="kicker"><Icon name="spark" />{tx.kicker[lang]}</p>
           <Split as="h1" now text={tx.h[lang]} />
           <Link className="btn btn-light" href={href(lang, "/clara")}>{tx.cta[lang]}<span className="btn-ic"><Icon name="arrow" /></span></Link>
-          <ul className="trust"><li>{tx.t1[lang]}</li><li>{tx.t2[lang]}</li></ul>
         </div>
       </section>
 
@@ -116,12 +111,6 @@ export default async function Home({ params }: LangProps) {
             </Link></li>
           ))}
         </ul>
-      </section>
-
-      <section className="wrap people">
-        <div className="faces"><Image src="/img/team/chiel.jpg" alt="Chiel van Gansewinkel" width={800} height={800} sizes="200px" /><Image src="/img/team/yannick.jpg" alt="Yannick Gijbels" width={400} height={400} sizes="200px" /></div>
-        <Split text={tx.who[lang]} />
-        <p className="lead">{tx.whoP[lang]}</p>
       </section>
 
       <section className="wrap contact-card" id="contact">

@@ -90,7 +90,6 @@ button { cursor: pointer; }
 .kicker { display: flex; gap: 10px; align-items: flex-start; max-width: 36ch; font-size: 15px; color: rgba(255, 255, 255, .9); }
 .kicker .ico { margin-top: 3px; }
 .hero-home h1 { font-size: clamp(46px, 7vw, 108px); line-height: .98; letter-spacing: -.045em; }
-.trust { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 14px; color: rgba(255, 255, 255, .82); }
 @media (max-width: 900px) {
   .hero-home { padding-top: 110px; align-content: end; gap: 28px; grid-template-columns: 1fr; }
 }
@@ -192,12 +191,7 @@ button { cursor: pointer; }
 .rail a:hover img { transform: scale(1.06); }
 .rail p { color: var(--soft); font-size: 15px; }
 
-/* ---------- People and contact ---------- */
-.people { display: grid; justify-items: center; text-align: center; gap: 20px; padding-bottom: var(--gap); }
-.faces { display: flex; }
-.faces img { width: 92px; height: 92px; border-radius: 50%; object-position: 50% 15%; border: 4px solid var(--bg); background: #dfe4ec; }
-.faces img + img { margin-left: -18px; }
-.people h2 { max-width: 14ch; }
+/* ---------- Contact ---------- */
 .contact-card { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; padding: clamp(28px, 4.5vw, 60px); background: #fff; border-radius: var(--r); margin-bottom: 12px; }
 @media (max-width: 860px) { .contact-card { grid-template-columns: 1fr; } }
 .form { display: grid; gap: 6px; }

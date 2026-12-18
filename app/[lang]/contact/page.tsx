@@ -8,7 +8,7 @@ import { ui } from "@/lib/ui";
 
 const tx = {
   h: { en: "Tell us what you need", nl: "Vertel ons wat je nodig hebt" },
-  lead: { en: "A few sentences is enough. You’ll get an answer from Chiel or Yannick.", nl: "Een paar zinnen is genoeg. Je krijgt antwoord van Chiel of Yannick." },
+  lead: { en: "A few sentences is enough. We’ll reply by e-mail.", nl: "Een paar zinnen is genoeg. We antwoorden je per mail." },
   or: { en: "Or send a mail", nl: "Of stuur een mail" },
   pay: { en: "Questions about an invoice", nl: "Vragen over een factuur" },
 };
