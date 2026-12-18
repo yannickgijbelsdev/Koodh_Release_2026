@@ -189,7 +189,7 @@ export const services: Page[] = [
       { name: { en: "Extra page", nl: "Extra pagina" }, amount: p.sitePage, unit: "once", note: { en: "", nl: "" } },
       { name: { en: "Extra form or feature", nl: "Extra formulier of functie" }, amount: p.siteFeature, unit: "once", note: { en: "", nl: "" } },
       { name: { en: "Website support contract", nl: "Supportcontract website" }, amount: p.supportWebsite, unit: "quarter", note: { en: "", nl: "" } },
-      { name: { en: "Changes", nl: "Aanpassingen" }, amount: p.siteHour, unit: "hour", note: { en: `Or €${p.siteHours10} for 10 hours`, nl: `Of € ${p.siteHours10} voor 10 uur` } },
+      { name: { en: "Changes", nl: "Aanpassingen" }, amount: p.siteHour, unit: "hour", note: { en: "", nl: "" } },
       { name: { en: ".be, .nl or .eu domain", nl: "Domeinnaam .be, .nl of .eu" }, amount: p.domainBe, unit: "year", note: { en: "Every domain comes with a free SSL certificate, which we always renew automatically", nl: "Bij elk domein zit gratis een SSL-certificaat, dat we altijd automatisch verlengen" } },
     ],
     cta: { en: "Tell us about your project", nl: "Vertel ons over je project" },

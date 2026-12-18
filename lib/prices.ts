@@ -22,7 +22,6 @@ export const prices = {
   siteNews: 295,
   siteShop: 1500,
   siteHour: 75,
-  siteHours10: 650,
   // Hosting and domains
   hostingBasic: 45,
   hostingStandard: 75,
