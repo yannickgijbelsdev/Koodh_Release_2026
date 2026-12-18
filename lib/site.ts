@@ -226,6 +226,7 @@ export const services: Page[] = [
         includes: [
           { en: "Fully designed to measure, no template", nl: "Volledig op maat ontworpen, geen sjabloon" },
           { en: "Up to 15 pages and 3 custom features", nl: "Tot 15 pagina’s en 3 functies op maat" },
+          { en: `Webshop module included for free (worth ${money(p.siteShop, "en")})`, nl: `Webshopmodule gratis inbegrepen (t.w.v. ${money(p.siteShop, "nl")})` },
           { en: "Support also at the weekend, Claude MCP connection and higher priority", nl: "Support ook in het weekend, MCP-koppeling met Claude en hogere prioriteit" },
           { en: `One month of Claude as a gift (worth ${money(Math.round((p.claudePro / 3) * 100) / 100, "en")}) if you want to use the MCP connection. Confirm it straight away on your quote. After that month you decide whether to renew. If you don’t, we deduct its price, but you can no longer use the handy MCP feature on the go`, nl: `Een maand Claude cadeau (t.w.v. ${money(Math.round((p.claudePro / 3) * 100) / 100, "nl")}) als je de MCP-koppeling wilt gebruiken. Bevestig dat meteen op je offerte. Na die maand beslis je zelf of je verlengt. Verleng je niet, dan trekken we de prijs ervan af, maar kun je de handige MCP-functie onderweg niet meer gebruiken`, k: "term" },
           { en: `Website support contract for 3 years, then ${money(p.supportWebsite / 3, "en")} per month`, nl: `3 jaar supportcontract website inbegrepen, daarna ${money(p.supportWebsite / 3, "nl")} per maand`, k: "term" },

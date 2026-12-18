@@ -108,12 +108,12 @@ export default function PriceCalc({ lang }: { lang: Lang }) {
   const claraFree = host === "x";
 
   const r = useMemo(() => {
-    const once = P.price + (shop ? p.siteShop : 0) + (news ? p.siteNews : 0) + langs * p.siteLanguage + pages * p.sitePage + feats * p.siteFeature;
+    const once = P.price + (shop && pkg !== "sig" ? p.siteShop : 0) + (news ? p.siteNews : 0) + langs * p.siteLanguage + pages * p.sitePage + feats * p.siteFeature;
     const fromOnce = !!P.from || pages > 0 || feats > 0;
     const month = H.month + (clara && !claraFree ? p.claraContent / 3 : 0) + (support && !P.support ? p.supportWebsite / 3 : 0);
     const year = domain ? p.domainBe : 0;
     return { once, fromOnce, month, fromMonth: !!H.from, year };
-  }, [P, H, keep, shop, news, langs, pages, feats, clara, claraFree, support, domain]);
+  }, [P, H, keep, pkg, shop, news, langs, pages, feats, clara, claraFree, support, domain]);
 
   const m = (n: number) => money(Math.round(n * 100) / 100, lang);
   const summary = [
@@ -160,7 +160,7 @@ export default function PriceCalc({ lang }: { lang: Lang }) {
             </fieldset>
             <fieldset>
               <legend>{tx.s2[lang]}</legend>
-              <label className="row"><input type="checkbox" checked={shop} onChange={(e) => setShop(e.target.checked)} /><span>{tx.shop[lang]}</span><em>{m(p.siteShop)}</em></label>
+              <label className="row"><input type="checkbox" checked={shop} onChange={(e) => setShop(e.target.checked)} /><span>{tx.shop[lang]}</span><em>{pkg === "sig" ? tx.free[lang] : m(p.siteShop)}</em></label>
               <label className="row"><input type="checkbox" checked={news} onChange={(e) => setNews(e.target.checked)} /><span>{tx.news[lang]}</span><em>{m(p.siteNews)}</em></label>
               <div className="row"><span>{tx.lang[lang]}</span><Stepper value={langs} set={setLangs} label={tx.lang[lang]} /><em>{m(p.siteLanguage)} {tx.per[lang]}</em></div>
               <div className="row"><span>{tx.pages[lang]}</span><Stepper value={pages} set={setPages} label={tx.pages[lang]} /><em>{tx.from[lang]} {m(p.sitePage)} {tx.per[lang]}</em></div>
