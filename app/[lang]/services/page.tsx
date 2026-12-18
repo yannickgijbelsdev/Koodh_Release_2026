@@ -8,8 +8,8 @@ import { services } from "@/lib/site";
 import { ui } from "@/lib/ui";
 
 const tx = {
-  h: { en: "Set up properly, and looked after from then on.", nl: "Goed ingericht, en daarna goed verzorgd." },
-  lead: { en: "Four services, each with a small first step. Most clients begin with one.", nl: "Vier diensten, elk met een kleine eerste stap. De meeste klanten beginnen met één." },
+  h: { en: "Set up securely. Built to keep going.", nl: "Veilig ingericht. Gebouwd om door te gaan." },
+  lead: { en: "We set everything up with security and continuity first: backups, two-step sign-in, and monitoring. After that we maintain it, so it stays that way.", nl: "We richten alles in met veiligheid en continuïteit voorop: back-ups, aanmelden in twee stappen en monitoring. Daarna onderhouden wij het, zodat het zo blijft." },
   seoText: { en: "Websites, Microsoft 365, e-mail signatures and Claude for businesses in the Netherlands and Belgium.", nl: "Websites, Microsoft 365, e-mailhandtekeningen en Claude voor bedrijven in Nederland en België." },
 };
 export async function generateMetadata({ params }: LangProps): Promise<Metadata> { return meta(await getLang(params), "/services", ui.services, tx.seoText); }
