@@ -24,7 +24,7 @@ const tx = {
   servH: { en: "The rest of your workday", nl: "De rest van je werkdag" },
   srvH: { en: "Your site runs in Europe, and loads fast everywhere", nl: "Je site draait in Europa, en laadt overal snel" },
   srvP: { en: "Your site runs on our own servers in the Netherlands, with a reserve copy in Belgium. Images, videos and audio load from servers in Germany, so they arrive fast anywhere in the world. If something breaks, we fix it.", nl: "Je site draait op onze eigen servers in Nederland, met een reservekopie in België. Afbeeldingen, video’s en audio laden in vanuit servers in Duitsland, zodat ze overal ter wereld snel binnenkomen. Gaat er iets mis, dan lossen wij het op." },
-  srvA: { en: "Where your data is", nl: "Waar je data staat" },
+  srvA: { en: "Where your data lives at Koodh", nl: "Waar staat je data bij Koodh" },
   work: { en: "Sites people use every day", nl: "Sites die mensen elke dag gebruiken" },
   allWork: { en: "All work", nl: "Al ons werk" },
   tell: { en: "Tell us what you need", nl: "Vertel ons wat je nodig hebt" },

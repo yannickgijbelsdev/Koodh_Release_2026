@@ -9,7 +9,7 @@ import { href } from "@/lib/i18n";
 import { getLang, meta, type LangProps } from "@/lib/page";
 
 const tx = {
-  title: { en: "Where your data is", nl: "Waar je data staat" },
+  title: { en: "Where your data lives at Koodh", nl: "Waar staat je data bij Koodh" },
   h: { en: "Three places, each with its own job", nl: "Drie plekken, elk met een eigen taak" },
   lead: {
     en: "Your website, its reserve copy and your uploads each live somewhere else. Here is where, and why.",

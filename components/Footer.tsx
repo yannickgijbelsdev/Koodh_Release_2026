@@ -18,7 +18,7 @@ export default function Footer({ lang }: { lang: Lang }) {
         <ul>
           <li><Link href={href(lang, "/work")}>{ui.work[lang]}</Link></li>
           <li><Link href={href(lang, "/pricing")}>{ui.pricing[lang]}</Link></li>
-          <li><Link href={href(lang, "/datacenters")}>{lang === "nl" ? "Waar je data staat" : "Where your data is"}</Link></li>
+          <li><Link href={href(lang, "/datacenters")}>{lang === "nl" ? "Waar staat je data bij Koodh" : "Where your data lives at Koodh"}</Link></li>
           <li><Link href={href(lang, "/nieuws")}>{ui.news[lang]}</Link></li>
           <li><a href={site.mediaGroupUrl}>Koodh Media Group</a></li>
         </ul>
