@@ -504,3 +504,32 @@ button { cursor: pointer; }
 .clogo b { font-weight: 700; letter-spacing: -.01em; }
 .clogo span { font-weight: 400; opacity: .75; }
 .hero-logo { font-size: 22px; margin-bottom: 18px; } .ftr .clogo { font-size: inherit; }
+
+/* ---------- SLA ---------- */
+.sla { margin: 12px; padding-block: var(--gap); border-radius: var(--r); background: #fff; }
+.sla-head { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 64px; align-items: end; }
+.sla-head h2 { font-size: clamp(32px, 3.4vw, 50px); }
+.sla-head p { color: var(--soft); font-size: 17px; }
+.sla-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 44px 0; }
+.sla-stats > div { padding: 24px; border-radius: 20px; background: var(--deep); color: #fff; transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.js .sla-stats > div:not(.in) { opacity: 0; transform: translateY(20px); }
+.sla-stats > div:nth-child(2) { transition-delay: .08s; } .sla-stats > div:nth-child(3) { transition-delay: .16s; } .sla-stats > div:nth-child(4) { transition-delay: .24s; }
+.sla-stats dt { font-size: 13px; color: var(--sky); }
+.sla-stats dd { margin-top: 10px; font-size: clamp(28px, 2.8vw, 40px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.sla-stats dd.sm { font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; letter-spacing: -.01em; } .sla-stats a { color: #fff; }
+.sla-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; }
+.sla-grid h3 { font-size: 20px; margin-bottom: 16px; }
+.sla-contracts { display: grid; gap: 12px; }
+.sla-contracts > li { padding: 20px; border-radius: 18px; background: var(--bg); }
+.sla-contracts .nm { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: baseline; font-weight: 600; }
+.sla-contracts .nm b { white-space: nowrap; color: var(--blue); }
+.sla-contracts .nm small { font-weight: 400; color: var(--soft); }
+.sla-contracts ul { display: grid; gap: 6px; margin-top: 12px; }
+.sla-contracts ul li { position: relative; padding-left: 22px; font-size: 15px; color: var(--soft); }
+.sla-contracts ul li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 10px; height: 6px; border-left: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(-45deg); }
+.sla-extra { margin-top: 14px; font-size: 14px; color: var(--soft); } .sla-extra > span:first-child { font-weight: 600; color: var(--ink); }
+.sla-steps { counter-reset: s; display: grid; gap: 10px; }
+.sla-steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; align-items: center; padding: 16px 18px; border-radius: 16px; background: var(--bg); font-size: 15px; }
+.sla-steps li::before { content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--deep); color: #fff; font-size: 13px; font-weight: 600; }
+@media (max-width: 900px) { .sla-head, .sla-grid { grid-template-columns: 1fr; } .sla-stats { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .sla-stats { grid-template-columns: 1fr; } }

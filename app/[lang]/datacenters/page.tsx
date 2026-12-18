@@ -2,6 +2,7 @@ import { photos } from "@/lib/photos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Hosting from "@/components/Hosting";
+import Sla from "@/components/Sla";
 import PageBg from "@/components/PageBg";
 import Split from "@/components/Split";
 import { href } from "@/lib/i18n";
@@ -76,6 +77,7 @@ export default async function Datacenters({ params }: LangProps) {
         <Split text={tx.flowH[lang]} />
         <Hosting lang={lang} />
       </section>
+      <Sla lang={lang} />
       <section className="wrap end"><Link className="btn" href={href(lang, "/contact?topic=website")}>{tx.ask[lang]}</Link></section>
     </>
   );

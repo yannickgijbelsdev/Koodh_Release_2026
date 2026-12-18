@@ -5,6 +5,7 @@ import ClaraLogo, { claraWord } from "@/components/ClaraLogo";
 import { href } from "@/lib/i18n";
 import PageBg from "@/components/PageBg";
 import { PriceExtras } from "@/components/Prices";
+import Sla from "@/components/Sla";
 import Split from "@/components/Split";
 import { getLang, meta, type LangProps } from "@/lib/page";
 import { products, services } from "@/lib/site";
@@ -41,6 +42,7 @@ export default async function Pricing({ params }: LangProps) {
           </ul>
         </section>
       ))}
+      <Sla lang={lang} />
       <section className="wrap end"><Link className="btn" href={href(lang, "/contact")}>{tx.ask[lang]}</Link></section>
     </>
   );
