@@ -49,7 +49,7 @@ const marks = {
   no: <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>,
   term: <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 4.8V8l2.3 1.6" /></svg>,
 };
-const said = { no: { en: "Not included: ", nl: "Niet inbegrepen: " }, term: { en: "For a limited time or extra: ", nl: "Tijdelijk of tegen meerkost: " } };
+const said = { no: { en: "Not included", nl: "Niet inbegrepen" }, term: { en: "For a limited time or at extra cost", nl: "Tijdelijk of tegen meerkost" } };
 
 /** Package lines with a tick (included), a cross (not included) or a clock (for a time, or later at extra cost). */
 export function Includes({ items, lang }: { items: Inc[]; lang: Lang }) {
@@ -57,7 +57,7 @@ export function Includes({ items, lang }: { items: Inc[]; lang: Lang }) {
     <ul className="incl">
       {items.map((i) => {
         const k = i.k ?? "yes";
-        return <li key={i.en} className={`k-${k}`}>{marks[k]}{k !== "yes" && <span className="sr">{said[k][lang]}</span>}{i[lang]}</li>;
+        return <li key={i.en} className={`k-${k}`}><span role="img" aria-label={k === "yes" ? undefined : said[k][lang]} aria-hidden={k === "yes" ? true : undefined}>{marks[k]}</span>{i[lang]}</li>;
       })}
     </ul>
   );

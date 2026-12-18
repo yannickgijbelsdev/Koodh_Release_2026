@@ -181,7 +181,7 @@ export const services: Page[] = [
         note: { en: "Website for clubs and non-profits. Proof of non-profit status required.", nl: "Website voor verenigingen en vzw’s. Een bewijs van non-profit is vereist." },
         includes: [
           { en: "A unique design, no template", nl: "Uniek ontwerp, geen sjabloon" },
-          { en: "A few standard pages: home, about and contact with a form", nl: "Enkele standaardpagina’s: home, over ons en contact met formulier" },
+          { en: "A few standard pages (home, about and contact with a form), or a one-pager if you prefer", nl: "Enkele standaardpagina’s (home, over ons en contact met formulier), of een onepager als je dat liever hebt" },
           { en: `Extra pages as development work, at ${money(p.customHour, "en")} per hour`, nl: `Extra pagina’s als ontwikkelwerk, aan ${money(p.customHour, "nl")} per uur`, k: "term" },
           { en: "No standard support", nl: "Geen standaard support", k: "no" },
           { en: "No support at the weekend", nl: "Geen support in het weekend", k: "no" },
