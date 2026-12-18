@@ -54,7 +54,7 @@ const tx = {
   dBuy: { en: "No, Koodh buys it for me", nl: "Nee, Koodh koopt hem voor mij" },
   dBuyHelp: { en: "We register your .be, .nl or .eu domain in your name and manage it, with a free SSL certificate that we renew automatically.", nl: "We registreren je .be-, .nl- of .eu-domein op jouw naam en beheren het, met een gratis SSL-certificaat dat we automatisch verlengen." },
   s2: { en: "Extras", nl: "Extra’s" },
-  s3: { en: "Hosting", nl: "Hosting" },
+  s3: { en: "Hosting (your site needs it)", nl: "Hosting (je site heeft dit nodig)" },
   s4: { en: "Looking after it", nl: "Beheer en support" },
   shop: { en: "Webshop module", nl: "Webshopmodule" },
   lang: { en: "Extra languages", nl: "Extra talen" },
@@ -74,6 +74,15 @@ const tx = {
   },
   cta: { en: "Ask for this quote", nl: "Vraag deze offerte aan" },
   per: { en: "each", nl: "per stuk" },
+  save: { en: "You save", nl: "Je bespaart" },
+  saveTotal: { en: "Your total benefit", nl: "Je voordeel in totaal" },
+  sClara: { en: "Clara Content free with Extreme Tweak", nl: "Clara Content gratis bij Extreme Tweak" },
+  sShop: { en: "Webshop module free with Signature", nl: "Webshopmodule gratis bij Signature" },
+  sSup1: { en: "Website support, first year", nl: "Supportcontract website, eerste jaar" },
+  sSup3: { en: "Website support, 3 years", nl: "Supportcontract website, 3 jaar" },
+  sClaude: { en: "One month of Claude as a gift", nl: "Een maand Claude cadeau" },
+  perYear: { en: "per year", nl: "per jaar" },
+  noSave: { en: "Tip: with Extreme Tweak, Clara Content is free, and Koodh Plus and Signature include website support.", nl: "Tip: bij Extreme Tweak is Clara Content gratis, en bij Koodh Plus en Signature zit het supportcontract website erbij." },
 };
 
 function Stepper({ value, set, label }: { value: number; set: (n: number) => void; label: string }) {
@@ -101,9 +110,9 @@ export default function PriceCalc({ lang }: { lang: Lang }) {
   const domain = dom === "buy";
 
   const keep = has === "have" && pkg === "keep";
+  const claraFree = host === "x";
   const P: Pkg = keep ? { id: "keep", name: tx.keep[lang], price: p.migration } : pkgs.find((x) => x.id === pkg) ?? pkgs[2];
   const H = hosts.find((x) => x.id === host)!;
-  const claraFree = host === "x";
 
   const r = useMemo(() => {
     const once = P.price + (shop && pkg !== "sig" ? p.siteShop : 0) + langs * p.siteLanguage + pages * p.sitePage + feats * p.siteFeature;
@@ -114,11 +123,20 @@ export default function PriceCalc({ lang }: { lang: Lang }) {
   }, [P, H, keep, pkg, shop, langs, pages, feats, clara, claraFree, support, domain]);
 
   const m = (n: number) => money(Math.round(n * 100) / 100, lang);
+  const claudeMonth = Math.round((p.claudePro / 3) * 100) / 100;
+  const saves = [
+    claraFree && { k: tx.sClara[lang], v: p.claraContent * 4, t: `${m(p.claraContent / 3)} / ${lang === "nl" ? "mnd" : "mo"} · ${m(p.claraContent * 4)} ${tx.perYear[lang]}` },
+    pkg === "sig" && shop && { k: tx.sShop[lang], v: p.siteShop },
+    pkg === "plus" && { k: tx.sSup1[lang], v: p.supportWebsite * 4 },
+    pkg === "sig" && { k: tx.sSup3[lang], v: p.supportWebsite * 12 },
+    pkg === "sig" && { k: tx.sClaude[lang], v: claudeMonth },
+  ].filter(Boolean) as { k: string; v: number; t?: string }[];
+  const saveTotal = saves.reduce((a, x) => a + x.v, 0);
   const summary = [
     has === "have" ? tx.have[lang] : tx.fresh[lang], P.name, H.name,
     shop && tx.shop[lang],
     langs > 0 && `${langs}× ${tx.lang[lang]}`, pages > 0 && `${pages}× ${tx.pages[lang]}`, feats > 0 && `${feats}× ${tx.feats[lang]}`,
-    clara && "Clara Content", support && tx.support[lang], domain ? tx.dBuy[lang] : tx.dOwn[lang],
+    (clara || claraFree) && "Clara Content", support && tx.support[lang], domain ? tx.dBuy[lang] : tx.dOwn[lang],
   ].filter(Boolean).join(", ");
   const msg = (lang === "nl" ? "Ik wil graag een offerte voor: " : "I’d like a quote for: ") + summary + ` (${tx.once[lang].toLowerCase()} ${r.fromOnce ? tx.from[lang] + " " : ""}${m(r.once)}, ${tx.month[lang].toLowerCase()} ${m(r.month)}).`;
 
@@ -173,7 +191,7 @@ export default function PriceCalc({ lang }: { lang: Lang }) {
                   </label>
                 ))}
               </div>
-              <label className="row"><input type="checkbox" checked={clara} onChange={(e) => setClara(e.target.checked)} /><span>{tx.clara[lang]}</span><em>{claraFree ? tx.free[lang] : `${m(p.claraContent / 3)} / ${lang === "nl" ? "mnd" : "mo"}`}</em></label>
+              <label className="row"><input type="checkbox" checked={clara || claraFree} disabled={claraFree} onChange={(e) => setClara(e.target.checked)} /><span>{tx.clara[lang]}</span><em>{claraFree ? tx.free[lang] : `${m(p.claraContent / 3)} / ${lang === "nl" ? "mnd" : "mo"}`}</em></label>
             </fieldset>
             <fieldset>
               <legend>{tx.s4[lang]}</legend>
@@ -194,6 +212,15 @@ export default function PriceCalc({ lang }: { lang: Lang }) {
               <div><dt>{tx.month[lang]}</dt><dd>{r.fromMonth && <small>{tx.from[lang]} </small>}{m(r.month)}</dd></div>
               {r.year > 0 && <div><dt>{tx.year[lang]}</dt><dd className="sm">{m(r.year)}</dd></div>}
             </dl>
+            <div className="calc-save">
+              <p className="sh">{tx.save[lang]}</p>
+              {saves.length > 0 ? (
+                <>
+                  <ul>{saves.map((x) => <li key={x.k}><span>{x.k}</span><b>{x.t ?? m(x.v)}</b></li>)}</ul>
+                  <p className="tot"><span>{tx.saveTotal[lang]}</span><b>{m(saveTotal)}</b></p>
+                </>
+              ) : <p className="tip">{tx.noSave[lang]}</p>}
+            </div>
             <p className="calc-note">{tx.note[lang]}</p>
             <Link className="btn" href={href(lang, `/contact?topic=website&msg=${encodeURIComponent(msg)}`)}>{tx.cta[lang]}</Link>
           </aside>

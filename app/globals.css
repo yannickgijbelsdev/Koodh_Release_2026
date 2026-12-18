@@ -629,3 +629,11 @@ button { cursor: pointer; }
   .calc-bar small { display: block; font-size: 11px; font-weight: 500; color: var(--sky); }
   .calc-dialog .calc { padding-bottom: 12px; }
 }
+.calc-save { margin-top: 20px; padding: 16px; border-radius: 16px; background: rgba(127, 224, 166, .1); border: 1px solid rgba(127, 224, 166, .3); }
+.calc-save .sh { font-size: 13px; font-weight: 600; color: #7fe0a6; margin-bottom: 8px; }
+.calc-save ul { display: grid; gap: 6px; }
+.calc-save li, .calc-save .tot { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }
+.calc-save li span { opacity: .85; } .calc-save li b { font-weight: 600; white-space: nowrap; text-align: right; }
+.calc-save .tot { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(127, 224, 166, .3); font-size: 15px; } .calc-save .tot b { color: #7fe0a6; font-size: 18px; }
+.calc-save .tip { font-size: 13px; opacity: .8; }
+.calc .incl-row { grid-template-columns: auto 1fr auto; } .calc .incl-row .ok { color: #2e9e5b; font-weight: 700; width: 18px; text-align: center; }
