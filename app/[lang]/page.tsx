@@ -45,6 +45,7 @@ export default async function Home({ params }: LangProps) {
     <>
       <section className="frame hero-home">
         <Image src="/img/work/grk-studio.jpg" alt="" fill priority sizes="100vw" className="bg" />
+        <div className="hero-pattern" aria-hidden="true" />
         <div className="hero-copy">
           <p className="kicker"><Icon name="spark" />{tx.kicker[lang]}</p>
           <Split as="h1" now text={tx.h[lang]} />
