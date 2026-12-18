@@ -1,67 +1,49 @@
 import type { Lang } from "@/lib/i18n";
-import { money, prices as p, unit } from "@/lib/prices";
+import { money, prices as p } from "@/lib/prices";
 import { sla } from "@/lib/sla";
 import SlaHow from "./SlaHow";
 
 const tx = {
-  h: { en: "Our SLA: what you can count on", nl: "Onze SLA: waar je op kunt rekenen" },
+  h: { en: "Our SLA: you only pay for what gets fixed", nl: "Onze SLA: je betaalt alleen als het opgelost is" },
   lead: {
-    en: "An SLA is our written promise: how well your site keeps running and how fast we act when it doesn’t. It comes with every support contract.",
-    nl: "Een SLA is onze belofte op papier: hoe goed je site blijft draaien en hoe snel we ingrijpen als dat niet zo is. Je krijgt hem bij elk supportcontract.",
+    en: "You pay for the time we put in, at one fixed hourly rate. If we can’t fix it, you pay nothing.",
+    nl: "Je betaalt voor de tijd die we erin steken, aan één vaste prijs per uur. Krijgen we het niet opgelost, dan betaal je niets.",
   },
-  stats: [
-    { k: { en: "Response to an outage", nl: "Reactie bij een storing" }, v: (l: Lang) => sla.incident[l] },
-    { k: { en: "Answer to a question", nl: "Antwoord op een vraag" }, v: (l: Lang) => sla.question[l] },
+  rate: { en: "Fixed rate", nl: "Vaste prijs" },
+  perHour: { en: "per hour", nl: "per uur" },
+  unsolved: { en: "Not fixed", nl: "Niet opgelost" },
+  incident: { en: "Response to an outage", nl: "Reactie bij een storing" },
+  question: { en: "Answer to a question", nl: "Antwoord op een vraag" },
+  billH: { en: "How we bill", nl: "Zo rekenen we af" },
+  bill: [
+    { en: `You mail ${sla.email} with what goes wrong.`, nl: `Je mailt naar ${sla.email} wat er misloopt.` },
+    { en: "We get to work and keep track of the time we spend.", nl: "We gaan aan de slag en houden de tijd bij die we erin steken." },
+    { en: `Fixed? You get an invoice for those hours at ${money(p.remoteHour, "en")} per hour.`, nl: `Opgelost? Dan krijg je een factuur voor die uren, aan ${money(p.remoteHour, "nl")} per uur.` },
+    { en: "Not fixed? Then you pay nothing for it.", nl: "Niet opgelost? Dan betaal je er niets voor." },
   ],
-  reach: { en: "Support by e-mail", nl: "Support via mail" },
-  whatH: { en: "What is in it", nl: "Wat zit erin" },
-  incl: { en: "Both contracts are included with a Website All-in or any custom-built website.", nl: "Beide contracten zijn inbegrepen bij een Website All-in of een website die we op maat bouwen." },
+  incl: { en: "With a Website All-in or a custom-built website, support for your site and hosting is included.", nl: "Bij een Website All-in of een website die we op maat bouwen, zit de support voor je site en hosting erbij." },
   howH: { en: "What we do when something breaks", nl: "Wat we doen bij een storing" },
-  contracts: [
-    {
-      name: { en: "Hosting support contract", nl: "Supportcontract hosting" },
-      amount: p.supportHosting,
-      items: [
-        { en: "Your hosting followed up and updated", nl: "Opvolging en updates van je hostingomgeving" },
-        { en: "Monitoring of your site", nl: "Monitoring van je site" },
-        { en: "Recovery when something fails", nl: "Herstel bij storingen" },
-        { en: "Priority for your questions", nl: "Voorrang bij je vragen" },
-      ],
-    },
-    {
-      name: { en: "Website support contract", nl: "Supportcontract website" },
-      amount: p.supportWebsite,
-      items: [
-        { en: "Technical maintenance and updates", nl: "Technisch onderhoud en updates" },
-        { en: "Small content changes", nl: "Kleine inhoudelijke aanpassingen" },
-        { en: "Priority for questions and problems", nl: "Voorrang bij vragen of problemen" },
-      ],
-    },
-  ],
+  mail: { en: "Support by e-mail", nl: "Support via mail" },
 };
 
-/** What our SLA promises, what the support contracts include, and what happens during an outage. */
+/** Our SLA: a fixed hourly rate, nothing to pay if it isn't fixed, response times, and what we do per service. */
 export default function Sla({ lang }: { lang: Lang }) {
   return (
     <section className="sla" id="sla">
       <div className="wrap">
         <div className="sla-head"><h2>{tx.h[lang]}</h2><p>{tx.lead[lang]}</p></div>
         <dl className="sla-stats">
-          {tx.stats.map((s) => <div key={s.k.en} data-in><dt>{s.k[lang]}</dt><dd>{s.v(lang)}</dd></div>)}
-          <div data-in><dt>{tx.reach[lang]}</dt><dd className="sm"><a href={`mailto:${sla.email}`}>{sla.email}</a></dd></div>
+          <div data-in><dt>{tx.rate[lang]}</dt><dd>{money(p.remoteHour, lang)} <small>{tx.perHour[lang]}</small></dd></div>
+          <div data-in className="zero"><dt>{tx.unsolved[lang]}</dt><dd>{money(0, lang)}</dd></div>
+          <div data-in><dt>{tx.incident[lang]}</dt><dd>{sla.incident[lang]}</dd></div>
+          <div data-in><dt>{tx.question[lang]}</dt><dd>{sla.question[lang]}</dd></div>
         </dl>
         <div className="sla-grid">
           <div>
-            <h3>{tx.whatH[lang]}</h3>
-            <ul className="sla-contracts">
-              {tx.contracts.map((c) => (
-                <li key={c.name.en}>
-                  <p className="nm">{c.name[lang]}<b>{money(c.amount, lang)} <small>{unit("quarter", lang)}</small></b></p>
-                  <ul>{c.items.map((i) => <li key={i.en}>{i[lang]}</li>)}</ul>
-                </li>
-              ))}
-            </ul>
+            <h3>{tx.billH[lang]}</h3>
+            <ol className="sla-steps">{tx.bill.map((s) => <li key={s.en}>{s[lang]}</li>)}</ol>
             <p className="sla-incl">{tx.incl[lang]}</p>
+            <p className="sla-extra"><span>{tx.mail[lang]}:</span> <a href={`mailto:${sla.email}`}>{sla.email}</a></p>
           </div>
           <SlaHow lang={lang} title={tx.howH[lang]} />
         </div>

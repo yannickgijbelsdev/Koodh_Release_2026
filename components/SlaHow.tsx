@@ -14,7 +14,7 @@ const cases: Case[] = [
     steps: [
       { en: `Our monitoring sees it, or you mail ${sla.email}.`, nl: `Onze monitoring ziet het, of je mailt naar ${sla.email}.` },
       { en: "If the site is down, Belgium takes over with the reserve copy, so visitors can still reach you.", nl: "Ligt je site plat, dan neemt België het over met de reservekopie, zodat bezoekers je blijven vinden." },
-      { en: `With a support contract we are on it ${sla.incident.en}.`, nl: `Met een supportcontract zijn we er ${sla.incident.nl} mee bezig.` },
+      { en: `We are on it ${sla.incident.en}.`, nl: `We zijn er ${sla.incident.nl} mee bezig.` },
       { en: "We fix the cause, and your site runs from Veghel again.", nl: "We lossen de oorzaak op, en je site draait weer vanuit Veghel." },
     ],
   },
@@ -44,8 +44,8 @@ const cases: Case[] = [
 
 const tx = {
   note: {
-    en: `No support contract? We still help, remotely at ${money(p.remoteHour, "en")} per hour.`,
-    nl: `Geen supportcontract? We helpen je toch, op afstand aan ${money(p.remoteHour, "nl")} per uur.`,
+    en: `You pay for the hours we put in, at ${money(p.remoteHour, "en")} per hour. If we can’t fix it, you pay nothing.`,
+    nl: `Je betaalt de uren die we erin steken, aan ${money(p.remoteHour, "nl")} per uur. Krijgen we het niet opgelost, dan betaal je niets.`,
   },
 };
 
