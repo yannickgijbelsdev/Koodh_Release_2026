@@ -481,3 +481,18 @@ button { cursor: pointer; }
   @keyframes wire-back { 0% { top: 32px; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: 0; opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) { .flow.in .wire i { animation: none; } }
+
+/* ---------- Data centres page ---------- */
+.places { display: grid; gap: 12px; }
+.place { display: grid; grid-template-columns: 1fr 1.5fr; gap: 20px 36px; padding: 28px; border-radius: 22px; background: #fff; transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.js .place:not(.in) { opacity: 0; transform: translateY(30px); }
+.place .cty { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--soft); }
+.place .cty span { width: 8px; height: 8px; border-radius: 50%; background: #3cbf73; box-shadow: 0 0 0 3px rgba(60, 191, 115, .2); }
+.pl-be .cty span { background: var(--glow); box-shadow: 0 0 0 3px rgba(91, 124, 255, .2); }
+.pl-de .cty span { background: #f2a93b; box-shadow: 0 0 0 3px rgba(242, 169, 59, .22); }
+.place h3 { margin-top: 10px; font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -.02em; }
+.place .whr { margin-top: 4px; font-size: 15px; color: var(--blue); font-weight: 500; }
+.place dl { display: grid; gap: 16px; }
+.place dt { font-size: 13px; font-weight: 600; }
+.place dd { margin-top: 2px; font-size: 15px; color: var(--soft); }
+@media (max-width: 700px) { .place { grid-template-columns: 1fr; } }

@@ -8,7 +8,7 @@ const tx = {
   down: { en: "If the Netherlands goes down", nl: "Als Nederland uitvalt" },
   nl: { en: "Netherlands", nl: "Nederland" },
   be: { en: "Belgium", nl: "België" },
-  de: { en: "Germany · Hetzner", nl: "Duitsland · Hetzner" },
+  de: { en: "Germany", nl: "Duitsland" },
   nlRole: { en: "Your website runs here", nl: "Hier draait je website" },
   beRole: { en: "Reserve copy", nl: "Reservekopie" },
   deRole: { en: "Your media", nl: "Je media" },

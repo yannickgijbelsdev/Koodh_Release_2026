@@ -21,8 +21,8 @@ const tx = {
   range: { en: "The Claras", nl: "De verschillende Clara’s" },
   servH: { en: "The rest of your workday", nl: "De rest van je werkdag" },
   srvH: { en: "Your site runs in Europe, and loads fast everywhere", nl: "Je site draait in Europa, en laadt overal snel" },
-  srvP: { en: "Your site runs on our own servers in the Netherlands, with a reserve copy in Belgium. Images, videos and audio are stored with Hetzner in Germany, so they load fast anywhere in the world. If something breaks, we fix it.", nl: "Je site draait op onze eigen servers in Nederland, met een reservekopie in België. Afbeeldingen, video’s en audio staan bij Hetzner in Duitsland, zodat ze overal ter wereld snel laden. Gaat er iets mis, dan lossen wij het op." },
-  srvA: { en: "Websites and hosting", nl: "Websites en hosting" },
+  srvP: { en: "Your site runs on our own servers in the Netherlands, with a reserve copy in Belgium. Images, videos and audio load from servers in Germany, so they arrive fast anywhere in the world. If something breaks, we fix it.", nl: "Je site draait op onze eigen servers in Nederland, met een reservekopie in België. Afbeeldingen, video’s en audio laden in vanuit servers in Duitsland, zodat ze overal ter wereld snel binnenkomen. Gaat er iets mis, dan lossen wij het op." },
+  srvA: { en: "Where your data is", nl: "Waar je data staat" },
   work: { en: "Sites people use every day", nl: "Sites die mensen elke dag gebruiken" },
   allWork: { en: "All work", nl: "Al ons werk" },
   tell: { en: "Tell us what you need", nl: "Vertel ons wat je nodig hebt" },
@@ -99,7 +99,7 @@ export default async function Home({ params }: LangProps) {
       </section>
 
       <section className="wrap servers">
-        <div><Split text={tx.srvH[lang]} /><p className="lead">{tx.srvP[lang]}</p><Link className="btn" href={href(lang, "/services/websites")}>{tx.srvA[lang]}<span className="btn-ic"><Icon name="arrow" /></span></Link></div>
+        <div><Split text={tx.srvH[lang]} /><p className="lead">{tx.srvP[lang]}</p><Link className="btn" href={href(lang, "/datacenters")}>{tx.srvA[lang]}<span className="btn-ic"><Icon name="arrow" /></span></Link></div>
         <Hosting lang={lang} />
       </section>
 
