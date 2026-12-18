@@ -257,7 +257,7 @@ export const services: Page[] = [
     ],
     cta: { en: "Tell us about your project", nl: "Vertel ons over je project" },
     points: [
-      { title: { en: "Built for you", nl: "Gebouwd voor jou" }, text: { en: "We start with what visitors come to do, and design from there. No ready-made template.", nl: "We beginnen bij wat bezoekers komen doen en ontwerpen van daaruit. Geen standaardsjabloon." } },
+      { title: { en: "Built for you", nl: "Gebouwd voor jou" }, text: { en: "First we look at what your visitors are looking for: your prices, a booking or your phone number. Then we design every page around that. No ready-made template.", nl: "Eerst bekijken we wat je bezoekers zoeken: je prijzen, een afspraak of je telefoonnummer. Daarna ontwerpen we elke pagina rond precies dat. Geen kant-en-klaar sjabloon." } },
       { title: { en: "Your own content", nl: "Je eigen inhoud" }, text: { en: "Publish news and pages yourself with Clara.", nl: "Publiceer zelf nieuws en pagina’s met Clara." } },
       { title: { en: "Easy to find", nl: "Goed vindbaar" }, text: { en: "Pages arrive as finished text, so search engines can read all of it.", nl: "Pagina’s komen als kant-en-klare tekst binnen, zodat zoekmachines alles kunnen lezen." } },
       { title: { en: "Looked after", nl: "Goed verzorgd" }, text: { en: "Hosting, domain, certificate, updates and backups are our job.", nl: "Hosting, domein, certificaat, updates en back-ups zijn ons werk." } },
