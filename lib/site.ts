@@ -62,8 +62,8 @@ export const products: Page[] = [
     },
     seo: { en: "Manage your website with Clara Content", nl: "Je website beheren met Clara Content" },
     seoText: {
-      en: `Clara Content by Koodh: manage your website's news, pages and photos from one place. €${p.claraContent} per quarter.`,
-      nl: `Clara Content van Koodh: beheer het nieuws, de pagina’s en de foto’s van je website vanaf één plek. € ${p.claraContent} per kwartaal.`,
+      en: `Clara Content by Koodh: manage your website's news, pages and photos from one place. ${money(p.claraContent / 3, "en")} per month.`,
+      nl: `Clara Content van Koodh: beheer het nieuws, de pagina’s en de foto’s van je website vanaf één plek. ${money(p.claraContent / 3, "nl")} per maand.`,
     },
     offers: [
       { name: { en: "Clara Content", nl: "Clara Content" }, amount: p.claraContent, unit: "quarter", note: { en: "News, pages and photos on your website", nl: "Nieuws, pagina’s en foto’s op je website" } },
@@ -87,8 +87,8 @@ export const products: Page[] = [
     },
     seo: { en: "Radio station website, schedule and rundowns", nl: "Website, programmering en draaiboeken voor radiozenders" },
     seoText: {
-      en: `Clara runs your radio station's website, news, show schedule and rundowns from one place. Clara Radio costs €${p.claraRadio} per quarter.`,
-      nl: `Met Clara beheer je de website, het nieuws, de programmering en de draaiboeken van je radiozender op één plek. Clara Radio kost € ${p.claraRadio} per kwartaal.`,
+      en: `Clara runs your radio station's website, news, show schedule and rundowns from one place. Clara Radio costs ${money(p.claraRadio / 3, "en")} per month.`,
+      nl: `Met Clara beheer je de website, het nieuws, de programmering en de draaiboeken van je radiozender op één plek. Clara Radio kost ${money(p.claraRadio / 3, "nl")} per maand.`,
     },
     offers: [
       { name: { en: "Clara Radio", nl: "Clara Radio" }, amount: p.claraRadio, unit: "quarter", note: { en: "Show schedule, RDS and video endpoints", nl: "Programmaplanning, RDS en video-endpoints" } },
@@ -117,8 +117,8 @@ export const products: Page[] = [
     },
     seo: { en: "Livestream graphics and lower thirds", nl: "Livestreamgraphics en naambalken" },
     seoText: {
-      en: `Lower thirds, placards and a live ticker for your livestream, linked to vMix. €${p.claraFrames} per quarter.`,
-      nl: `Naambalken, pancartes en een liveticker voor je livestream, gekoppeld aan vMix. € ${p.claraFrames} per kwartaal.`,
+      en: `Lower thirds, placards and a live ticker for your livestream, linked to vMix. ${money(p.claraFrames / 3, "en")} per month.`,
+      nl: `Naambalken, pancartes en een liveticker voor je livestream, gekoppeld aan vMix. ${money(p.claraFrames / 3, "nl")} per maand.`,
     },
     offers: [
       { name: { en: "Clara Frames", nl: "Clara Frames" }, amount: p.claraFrames, unit: "quarter", note: { en: "Lower thirds, placards and a news ticker in vMix", nl: "Naambalken, pancartes en een nieuwsticker in vMix" } },
@@ -142,8 +142,8 @@ export const products: Page[] = [
     },
     seo: { en: "Newsletters and marketing mail", nl: "Nieuwsbrieven en marketingmail" },
     seoText: {
-      en: `Write, send and follow up newsletters and marketing mails with Clara Campaigns, made by Koodh. €${p.claraCampaigns} per quarter.`,
-      nl: `Schrijf, verstuur en volg nieuwsbrieven en marketingmails met Clara Campaigns, gemaakt door Koodh. € ${p.claraCampaigns} per kwartaal.`,
+      en: `Write, send and follow up newsletters and marketing mails with Clara Campaigns, made by Koodh. ${money(p.claraCampaigns / 3, "en")} per month.`,
+      nl: `Schrijf, verstuur en volg nieuwsbrieven en marketingmails met Clara Campaigns, gemaakt door Koodh. ${money(p.claraCampaigns / 3, "nl")} per maand.`,
     },
     offers: [
       { name: { en: "Clara Campaigns", nl: "Clara Campaigns" }, amount: p.claraCampaigns, unit: "quarter", note: { en: "Newsletters and marketing campaigns, sent from Clara", nl: "Nieuwsbrieven en marketingcampagnes, verstuurd vanuit Clara" } },
@@ -211,8 +211,8 @@ export const services: Page[] = [
     },
     seo: { en: "Microsoft 365 check, migration and management", nl: "Microsoft 365-check, migratie en beheer" },
     seoText: {
-      en: `Microsoft 365 licences from ${money(p.m365Basic, "en")} per user per quarter, plus checks, migrations and management by Koodh: sign-in, licences, backups, sharing and mail delivery.`,
-      nl: `Microsoft 365-licenties vanaf ${money(p.m365Basic, "nl")} per gebruiker per kwartaal, en controle, migratie en beheer door Koodh: aanmelding, licenties, back-ups, deelrechten en mailbezorging.`,
+      en: `Microsoft 365 licences from ${money(Math.round((p.m365Basic / 3) * 100) / 100, "en")} per user per month, plus checks, migrations and management by Koodh: sign-in, licences, backups, sharing and mail delivery.`,
+      nl: `Microsoft 365-licenties vanaf ${money(Math.round((p.m365Basic / 3) * 100) / 100, "nl")} per gebruiker per maand, en controle, migratie en beheer door Koodh: aanmelding, licenties, back-ups, deelrechten en mailbezorging.`,
     },
     offers: [
       { name: { en: "Business Basic", nl: "Business Basic" }, amount: p.m365Basic, unit: "userQuarter", note: { en: "Mail, Teams and OneDrive, in the browser", nl: "Mail, Teams en OneDrive, in de browser" } },

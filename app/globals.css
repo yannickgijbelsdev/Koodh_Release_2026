@@ -546,3 +546,9 @@ button { cursor: pointer; }
 .sla-stats .zero { background: var(--blue); }
 .sla-extra a { color: var(--blue); }
 .sla-incl + .sla-extra { margin-top: 12px; }
+
+/* Monthly price with the quarterly invoice amount under it */
+.pcards .billed { margin-top: 2px; font-size: 13px; opacity: .65; }
+.pextras b i, .prow b i { display: block; font-style: normal; font-weight: 400; font-size: 12px; opacity: .6; }
+.crange .cr-price i { display: block; font-style: normal; font-weight: 400; font-size: 12px; color: var(--soft); }
+.plist h3 .clogo { font-size: 21px; white-space: normal; flex-wrap: wrap; }

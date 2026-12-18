@@ -11,7 +11,7 @@ export const prices = {
   claraContent: 45,
   claraFrames: 30,
   claraCampaigns: 30,
-  claraMonitor: 10,
+  claraMonitor: 12,
   // Websites, one-off
   siteNonProfit: 750,
   siteBusiness: 1950,
@@ -47,7 +47,7 @@ export const prices = {
   customHour: 85,
 };
 
-export type Unit = "once" | "hour" | "quarter" | "userQuarter" | "year";
+export type Unit = "once" | "hour" | "quarter" | "userQuarter" | "year" | "month" | "userMonth";
 
 const units: Record<Unit, T> = {
   once: { en: "one-off", nl: "eenmalig" },
@@ -55,6 +55,8 @@ const units: Record<Unit, T> = {
   quarter: { en: "per quarter", nl: "per kwartaal" },
   userQuarter: { en: "per user, per quarter", nl: "per gebruiker, per kwartaal" },
   year: { en: "per year", nl: "per jaar" },
+  month: { en: "per month", nl: "per maand" },
+  userMonth: { en: "per user, per month", nl: "per gebruiker, per maand" },
 };
 
 /** "€ 1.450" / "€1,450", with cents only when there are cents. */
@@ -66,8 +68,24 @@ export function money(amount: number, lang: Lang) {
 
 export const unit = (u: Unit, lang: Lang) => units[u][lang];
 
-/** "Vanaf € 35 per kwartaal", for short places such as cards. */
-export function short(o: { amount: number; unit: Unit; from?: boolean }, lang: Lang) {
+type Priced = { amount: number; unit: Unit; from?: boolean };
+
+/** Quarterly prices shown per month (we still invoice per quarter). Other units stay as they are. */
+export function monthly(o: Priced): Priced {
+  if (o.unit === "quarter") return { ...o, amount: Math.round((o.amount / 3) * 100) / 100, unit: "month" };
+  if (o.unit === "userQuarter") return { ...o, amount: Math.round((o.amount / 3) * 100) / 100, unit: "userMonth" };
+  return o;
+}
+
+/** "€ 75 per kwartaal" for a quarterly price, else nothing: the line under a monthly price. */
+export function billed(o: Priced, lang: Lang) {
+  if (o.unit !== "quarter" && o.unit !== "userQuarter") return "";
+  return lang === "nl" ? `${money(o.amount, "nl")} per kwartaal gefactureerd` : `${money(o.amount, "en")} billed per quarter`;
+}
+
+/** "Vanaf € 25 per maand", for short places such as cards. */
+export function short(o: Priced, lang: Lang) {
+  const m = monthly(o);
   const from = o.from ? (lang === "nl" ? "Vanaf " : "From ") : "";
-  return `${from}${money(o.amount, lang)} ${unit(o.unit, lang)}`;
+  return `${from}${money(m.amount, lang)} ${unit(m.unit, lang)}`;
 }

@@ -9,12 +9,12 @@ import Sla from "@/components/Sla";
 import Split from "@/components/Split";
 import { getLang, meta, type LangProps } from "@/lib/page";
 import { products, services } from "@/lib/site";
-import { money, unit } from "@/lib/prices";
+import { billed, money, monthly, unit } from "@/lib/prices";
 import { ui } from "@/lib/ui";
 
 const tx = {
   h: { en: "What everything costs", nl: "Wat alles kost" },
-  lead: { en: "These are the prices we invoice. Subscriptions are billed per quarter. Need something else? You get a fixed quote before we start.", nl: "Dit zijn de prijzen die we factureren. Abonnementen rekenen we per kwartaal af. Iets anders nodig? Dan krijg je een vaste offerte voordat we beginnen." },
+  lead: { en: "These are the prices we invoice. Subscriptions are shown per month and invoiced per quarter. Need something else? You get a fixed quote before we start.", nl: "Dit zijn de prijzen die we factureren. Abonnementen tonen we per maand, we factureren ze per kwartaal. Iets anders nodig? Dan krijg je een vaste offerte voordat we beginnen." },
   seoText: { en: "All prices for Clara, websites, hosting, Microsoft 365, e-mail signatures and Claude by Koodh.", nl: "Alle prijzen voor Clara, websites, hosting, Microsoft 365, e-mailhandtekeningen en Claude van Koodh." },
   ask: { en: "Ask a question", nl: "Stel een vraag" },
 };
@@ -34,7 +34,7 @@ export default async function Pricing({ params }: LangProps) {
               <li key={p.slug} data-in>
                 <h3><Link href={href(lang, `/${g.dir}/${p.slug}`)}>{g.dir === "clara" ? <ClaraLogo product={claraWord(p.slug)} /> : p.name[lang]}</Link></h3>
                 <div>
-                  <ul className="prow">{p.offers.map((o) => <li key={o.name.en}><span>{o.name[lang]}<em>{o.note[lang]}</em></span><b>{o.from && (lang === "nl" ? "Vanaf " : "From ")}{money(o.amount, lang)} <small>{unit(o.unit, lang)}</small></b></li>)}</ul>
+                  <ul className="prow">{p.offers.map((o) => <li key={o.name.en}><span>{o.name[lang]}<em>{o.note[lang]}</em></span><b>{o.from && (lang === "nl" ? "Vanaf " : "From ")}{money(monthly(o).amount, lang)} <small>{unit(monthly(o).unit, lang)}</small>{billed(o, lang) && <i>{billed(o, lang)}</i>}</b></li>)}</ul>
                   {p.extras && <PriceExtras offers={p.extras} lang={lang} title={p.extrasTitle} />}
                 </div>
               </li>

@@ -1,5 +1,5 @@
 import type { Lang, T } from "@/lib/i18n";
-import { money, unit } from "@/lib/prices";
+import { billed, money, monthly, unit } from "@/lib/prices";
 import type { Offer } from "@/lib/site";
 
 const tx = {
@@ -14,8 +14,9 @@ export function PriceCards({ offers, lang }: { offers: Offer[]; lang: Lang }) {
       {offers.map((o) => (
         <li key={o.name.en} data-in>
           <h3>{o.name[lang]}</h3>
-          <p className="amount"><span>{o.from && <small>{tx.from[lang]} </small>}{money(o.amount, lang)}</span></p>
-          <p className="per">{unit(o.unit, lang)}</p>
+          <p className="amount"><span>{o.from && <small>{tx.from[lang]} </small>}{money(monthly(o).amount, lang)}</span></p>
+          <p className="per">{unit(monthly(o).unit, lang)}</p>
+          {billed(o, lang) && <p className="billed">{billed(o, lang)}</p>}
           {o.note[lang] && <p className="what">{o.note[lang]}</p>}
         </li>
       ))}
@@ -32,7 +33,7 @@ export function PriceExtras({ offers, lang, title }: { offers: Offer[]; lang: La
         {offers.map((o) => (
           <li key={o.name.en}>
             <span>{o.name[lang]}{o.note[lang] && <em>{o.note[lang]}</em>}</span>
-            <b>{o.from && `${tx.from[lang]} `}{money(o.amount, lang)} <small>{unit(o.unit, lang)}</small></b>
+            <b>{o.from && `${tx.from[lang]} `}{money(monthly(o).amount, lang)} <small>{unit(monthly(o).unit, lang)}</small>{billed(o, lang) && <i>{billed(o, lang)}</i>}</b>
           </li>
         ))}
       </ul>
