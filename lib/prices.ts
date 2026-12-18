@@ -13,7 +13,7 @@ export const prices = {
   claraCampaigns: 30,
   claraMonitor: 12,
   // Websites, one-off
-  siteNonProfit: 750,
+  siteNonProfit: 350,
   siteBusiness: 1950,
   siteAllIn: 5500,
   sitePage: 150,
