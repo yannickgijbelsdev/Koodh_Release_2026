@@ -16,7 +16,7 @@ export const prices = {
   siteNonProfit: 350,
   siteBusiness: 1950,
   siteAllIn: 5500,
-  sitePage: 150,
+  sitePage: 50,
   siteFeature: 100,
   siteLanguage: 395,
   siteNews: 295,
