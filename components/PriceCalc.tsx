@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { href, type Lang } from "@/lib/i18n";
 import { money, prices as p } from "@/lib/prices";
+import { claras } from "@/lib/site";
 
 type Pkg = { id: string; name: string; price: number; from?: boolean; support?: { en: string; nl: string } };
 const pkgs: Pkg[] = [
@@ -40,7 +41,10 @@ const tx = {
   wM365: { en: "Microsoft 365", nl: "Microsoft 365" },
   wSig: { en: "E-mail signatures", nl: "Mailhandtekeningen" },
   wClaude: { en: "Claude", nl: "Claude" },
-  claraH: { en: "Clara for radio, livestreams and newsletters", nl: "Clara voor radio, livestreams en nieuwsbrieven" },
+  claraH: { en: "Which Clara do you need?", nl: "Welke Clara heb je nodig?" },
+  contentNoSite: { en: "Only with a website by Koodh.", nl: "Alleen bij een website van Koodh." },
+  contentFree: { en: "Free with Koodh Extreme Tweak.", nl: "Gratis bij Koodh Extreme Tweak." },
+  contentHint: { en: "Free if you pick Koodh Extreme Tweak.", nl: "Gratis als je Koodh Extreme Tweak kiest." },
   m365H: { en: "Microsoft 365", nl: "Microsoft 365" },
   users: { en: "Users", nl: "Gebruikers" },
   sigH: { en: "E-mail signatures with Xink", nl: "Mailhandtekeningen met Xink" },
@@ -131,10 +135,11 @@ const claudes = [
   { id: "teamp", name: "Team Premium", price: p.claudeTeamPremium, min: 2, sub: { en: "Heavy use", nl: "Intensief gebruik" } },
   { id: "max", name: "Claude Max", price: p.claudeMax, min: 1, sub: { en: "Very heavy use", nl: "Heel intensief" } },
 ];
+const claraText = (n: string) => claras.find((c) => c.name === n)!.text;
 const claraAdds = [
-  { id: "radio", name: "Clara Radio", price: p.claraRadio },
-  { id: "frames", name: "Clara Frames", price: p.claraFrames },
   { id: "campaigns", name: "Clara Campaigns", price: p.claraCampaigns },
+  { id: "frames", name: "Clara Frames", price: p.claraFrames },
+  { id: "radio", name: "Clara Radio", price: p.claraRadio },
   { id: "monitor", name: "Clara Monitor", price: p.claraMonitor },
 ];
 
@@ -150,7 +155,7 @@ export const combos: { id: string; name: T2; why: T2; preset: Preset }[] = [
       en: "A website, Clara, Microsoft 365 and Claude working together. Microsoft 365 sends your site’s mails to your customers, linked to your website and secure. Claude makes quick changes to your website when you ask, and links your Microsoft 365 to your other tools.",
       nl: "Een website, Clara, Microsoft 365 en Claude die samenwerken. Microsoft 365 verstuurt de mails van je site naar je klanten, gekoppeld aan je website en veilig. Claude past snel iets aan op je website als je dat vraagt, en maakt koppelingen tussen je Microsoft 365 en je andere programma’s.",
     },
-    preset: { has: "new", pkg: "plus", host: "go", clara: true, m365: "std", m365Users: 5, claude: "team", claudeSeats: 5, xink: 0, adds: [] },
+    preset: { has: "new", pkg: "plus", host: "go", clara: true, m365: "std", m365Users: 5, claude: "team", claudeSeats: 5, xink: 0, adds: ["campaigns"] },
   },
   {
     id: "radio", name: { en: "Radio and broadcast", nl: "Radio en broadcast" },
@@ -190,7 +195,7 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
   const [xink, setXink] = useState(preset?.xink ?? 0);
   const [adds, setAdds] = useState<string[]>(preset?.adds ?? []);
   const [combo, setCombo] = useState("");
-  const [showClara, setShowClara] = useState((preset?.adds ?? []).length > 0);
+  const [showClara, setShowClara] = useState((preset?.adds ?? []).length > 0 || (preset?.has !== "none" && (preset?.clara ?? false)));
   const [shop, setShop] = useState(false);
   const [langs, setLangs] = useState(0);
   const [pages, setPages] = useState(0);
@@ -205,7 +210,7 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
     const q = c.preset; setCombo(c.id);
     setHas(q.has ?? "new"); if (q.pkg) setPkg(q.pkg); if (q.host) setHost(q.host); setClara(q.clara ?? true);
     setM365(q.m365 ?? "none"); setM365Users(q.m365Users ?? 1); setClaude(q.claude ?? "none"); setClaudeSeats(q.claudeSeats ?? 1);
-    setXink(q.xink ?? 0); setAdds(q.adds ?? []); setShowClara((q.adds ?? []).length > 0); setShop(false); setLangs(0); setPages(0); setFeats(0); setSupport(false);
+    setXink(q.xink ?? 0); setAdds(q.adds ?? []); setShowClara((q.adds ?? []).length > 0 || (q.has !== "none" && (q.clara ?? true))); setShop(false); setLangs(0); setPages(0); setFeats(0); setSupport(false);
   };
   const M = m365s.find((x) => x.id === m365);
   const C = claudes.find((x) => x.id === claude);
@@ -275,7 +280,7 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
               <div className="calc-chips">
                 {[
                   { k: "site", t: tx.wSite[lang], on: site, set: () => { setCombo(""); setHas(site ? "none" : "new"); if (pkg === "keep") setPkg("pro"); } },
-                  { k: "clara", t: tx.wClara[lang], on: showClara, set: () => { setCombo(""); if (showClara) setAdds([]); setShowClara(!showClara); } },
+                  { k: "clara", t: tx.wClara[lang], on: showClara, set: () => { setCombo(""); if (showClara) { setAdds([]); setClara(false); } else if (site) setClara(true); setShowClara(!showClara); } },
                   { k: "m365", t: tx.wM365[lang], on: m365 !== "none", set: () => { setCombo(""); setM365(m365 !== "none" ? "none" : "std"); } },
                   { k: "sig", t: tx.wSig[lang], on: xink > 0, set: () => { setCombo(""); setXink(xink > 0 ? 0 : 10); } },
                   { k: "claude", t: tx.wClaude[lang], on: claude !== "none", set: () => { setCombo(""); setClaude(claude !== "none" ? "none" : "team"); setClaudeSeats(Math.max(2, claudeSeats)); } },
@@ -328,7 +333,6 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
                   </label>
                 ))}
               </div>
-              <label className="row"><input type="checkbox" checked={clara || claraFree} disabled={claraFree} onChange={(e) => setClara(e.target.checked)} /><span>{tx.clara[lang]}</span><em>{claraFree ? tx.free[lang] : `${m(p.claraContent / 3)} / ${lang === "nl" ? "mnd" : "mo"}`}</em></label>
             </fieldset>
             <fieldset>
               <legend>{tx.s4[lang]}</legend>
@@ -346,8 +350,9 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
             {showClara && (
               <fieldset>
                 <legend>{tx.claraH[lang]}</legend>
+                <label className={`row clara-row${site ? "" : " off"}`}><input type="checkbox" checked={site && (clara || claraFree)} disabled={!site || claraFree} onChange={(e) => setClara(e.target.checked)} /><span>Clara Content<small>{claraText("Clara Content")[lang]}. {!site ? tx.contentNoSite[lang] : claraFree ? tx.contentFree[lang] : tx.contentHint[lang]}</small></span><em>{!site ? "–" : claraFree ? tx.free[lang] : `${m(p.claraContent / 3)} / ${lang === "nl" ? "mnd" : "mo"}`}</em></label>
                 {claraAdds.map((a) => (
-                  <label className="row" key={a.id}><input type="checkbox" checked={adds.includes(a.id)} onChange={(e) => setAdds(e.target.checked ? [...adds, a.id] : adds.filter((x) => x !== a.id))} /><span>{a.name}</span><em>{m(a.price / 3)} / {lang === "nl" ? "mnd" : "mo"}</em></label>
+                  <label className="row clara-row" key={a.id}><input type="checkbox" checked={adds.includes(a.id)} onChange={(e) => setAdds(e.target.checked ? [...adds, a.id] : adds.filter((x) => x !== a.id))} /><span>{a.name}<small>{claraText(a.name)[lang]}</small></span><em>{m(a.price / 3)} / {lang === "nl" ? "mnd" : "mo"}</em></label>
                 ))}
               </fieldset>
             )}
