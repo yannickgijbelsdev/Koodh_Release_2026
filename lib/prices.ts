@@ -1,41 +1,41 @@
 import type { Lang, T } from "./i18n";
 
 /**
- * Every price on the site, in euros, copied from the product list in Odoo
- * (koodh.odoo.com, Sales → Products). Change a number here when it changes in
+ * Every price on the site, in euros. Based on the product list in Odoo
+ * (koodh.odoo.com, Sales → Products), with the December 2026 price review. Change a number here when it changes in
  * Odoo and it changes on every page, in both languages.
  */
 export const prices = {
   // Clara add-ins, invoiced per quarter
-  claraRadio: 35,
-  claraContent: 25,
-  claraFrames: 15,
-  claraCampaigns: 15,
-  claraMonitor: 5,
+  claraRadio: 75,
+  claraContent: 45,
+  claraFrames: 30,
+  claraCampaigns: 30,
+  claraMonitor: 10,
   // Websites, one-off
   siteNonProfit: 750,
-  siteBusiness: 1450,
-  siteAllIn: 4500,
-  sitePage: 125,
-  siteFeature: 125,
+  siteBusiness: 1950,
+  siteAllIn: 5500,
+  sitePage: 150,
+  siteFeature: 150,
   siteLanguage: 395,
   siteNews: 295,
-  siteShop: 1250,
-  siteHour: 65,
-  siteHours10: 550,
+  siteShop: 1500,
+  siteHour: 75,
+  siteHours10: 650,
   // Hosting and domains
-  hostingBasic: 36,
-  hostingStandard: 60,
+  hostingBasic: 45,
+  hostingStandard: 75,
   hostingPerformance: 180,
-  supportWebsite: 120,
-  supportHosting: 105,
+  supportWebsite: 180,
+  supportHosting: 150,
   monitoring: 12,
   domainBe: 15,
   // Microsoft 365, per user per quarter
   m365Basic: 20.03,
   m365Standard: 40.03,
   m365Premium: 62.9,
-  remoteHour: 55,
+  remoteHour: 70,
   // Xink e-mail signatures, per quarter
   xink10: 45,
   xinkExtra: 4.5,
@@ -44,7 +44,7 @@ export const prices = {
   claudeTeam: 72.6,
   claudeTeamPremium: 363,
   claudeMax: 290.4,
-  customHour: 70,
+  customHour: 85,
 };
 
 export type Unit = "once" | "hour" | "quarter" | "userQuarter" | "year";
