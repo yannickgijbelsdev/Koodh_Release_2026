@@ -59,7 +59,7 @@ const tx = {
   why: { en: "Why this combination", nl: "Waarom deze combinatie" },
   perksH: { en: "You also get", nl: "Daarbij krijg je ook" },
   pWeekend: { en: "Support also at the weekend", nl: "Support ook in het weekend" },
-  pMcp: { en: "A Claude MCP connection to your website", nl: "Een MCP-koppeling met Claude voor je website" },
+  pMcp: { en: "A Claude MCP connection to your website, through Clara", nl: "Een MCP-koppeling met Claude voor je website, via Clara" },
   pPrio: { en: "Higher priority for your e-mails", nl: "Hogere prioriteit bij je mails" },
   pMail: { en: "Your site’s mails go out through Microsoft 365, linked to your website and secure", nl: "De mails van je site gaan via Microsoft 365, gekoppeld aan je website en veilig" },
   pClaudeSite: { en: "Ask Claude to change something on your website, also on the go", nl: "Vraag Claude om iets aan te passen op je website, ook onderweg" },

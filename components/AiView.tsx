@@ -25,17 +25,17 @@ const points = [
   {
     icon: "globe",
     h: { en: "Built AI-ready", nl: "AI-ready gebouwd" },
-    p: { en: "Clear structure and structured data, so AI assistants and search engines understand your site, and an MCP connection when you want one.", nl: "Een heldere opbouw en gestructureerde gegevens, zodat AI-assistenten en zoekmachines je site begrijpen, en een MCP-koppeling als je dat wilt." },
+    p: { en: "Clear structure and structured data, so AI assistants and search engines understand your site. With Clara, Claude can also change it for you.", nl: "Een heldere opbouw en gestructureerde gegevens, zodat AI-assistenten en zoekmachines je site begrijpen. Met Clara kan Claude hem ook voor je aanpassen." },
   },
   {
     icon: "cloud",
     h: { en: "Well-secured MCP connectors", nl: "Goed beveiligde MCP-koppelingen" },
-    p: { en: "We like connectors that only reach what they need, sign in with your own account and are simple to use.", nl: "We houden van koppelingen die alleen aan wat nodig is kunnen, aanmelden met je eigen account en eenvoudig te gebruiken zijn." },
+    p: { en: "We connect Claude to Microsoft 365 and Clara only, with connectors that reach only what they need, sign in with your own account and are simple to use.", nl: "We koppelen Claude alleen aan Microsoft 365 en Clara, met koppelingen die alleen aan wat nodig is kunnen, aanmelden met je eigen account en eenvoudig te gebruiken zijn." },
   },
   {
     icon: "phone",
     h: { en: "On the go", nl: "Onderweg" },
-    p: { en: "Away from your PC? With the Claude app on your phone you change your site or look something up through the same connections.", nl: "Even niet achter je pc? Met de Claude-app op je telefoon pas je je site aan of zoek je iets op, via dezelfde koppelingen." },
+    p: { en: "Away from your PC? With the Claude app on your phone you change your site through Clara or look something up in Microsoft 365.", nl: "Even niet achter je pc? Met de Claude-app op je telefoon pas je via Clara je site aan of zoek je iets op in Microsoft 365." },
   },
 ];
 

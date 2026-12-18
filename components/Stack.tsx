@@ -12,7 +12,7 @@ const layers = [
   { role: { en: "Frontend", nl: "Frontend" }, tools: ["Next.js"], text: { en: "Fast pages that search engines can read in full.", nl: "Snelle pagina’s die zoekmachines volledig kunnen lezen." } },
   { role: { en: "APIs", nl: "API’s" }, tools: ["Clara API", "Clara Campaigns", "Clara Frames"], text: { en: "Site, newsletters and live graphics share one Clara.", nl: "Site, nieuwsbrieven en livegraphics delen één Clara." } },
   { role: { en: "Backend", nl: "Backend" }, tools: ["Python"], text: { en: "Your data, accounts and links to other software.", nl: "Je gegevens, accounts en koppelingen met andere software." } },
-  { role: { en: "AI", nl: "AI" }, tools: ["Claude", "MCP"], text: { en: "Claude looks things up and prepares work in your tools.", nl: "Claude zoekt op en bereidt werk voor in je eigen programma’s." } },
+  { role: { en: "AI", nl: "AI" }, tools: ["Claude", "MCP"], text: { en: "Claude looks things up and prepares work in Microsoft 365 and Clara.", nl: "Claude zoekt op en bereidt werk voor in Microsoft 365 en Clara." } },
 ];
 
 /** The four layers of a Koodh app as a flow: cards joined by wires with requests and answers moving along them. */

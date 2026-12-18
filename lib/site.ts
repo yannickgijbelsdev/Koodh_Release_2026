@@ -215,7 +215,7 @@ export const services: Page[] = [
         includes: [
           { en: "A unique design, no template", nl: "Uniek ontwerp, geen sjabloon" },
           { en: "Support also at the weekend", nl: "Support ook in het weekend" },
-          { en: "A Claude MCP connection to your website. Requires a Claude subscription", nl: "Een MCP-koppeling met Claude voor je website. Vereist wel een Claude-abonnement" },
+          { en: "A Claude MCP connection to your website, through Clara. Requires a Claude subscription", nl: "Een MCP-koppeling met Claude voor je website, via Clara. Vereist wel een Claude-abonnement" },
           { en: "Higher priority for your e-mails", nl: "Hogere prioriteit bij je mails" },
           { en: `Website support contract for the first year, then ${money(p.supportWebsite / 3, "en")} per month`, nl: `Supportcontract website het eerste jaar inbegrepen, daarna ${money(p.supportWebsite / 3, "nl")} per maand`, k: "term" },
         ],
@@ -328,20 +328,20 @@ export const services: Page[] = [
     slug: "claude",
     topic: "claude",
     name: { en: "Claude for your team", nl: "Claude voor je team" },
-    title: { en: "Claude for your team, connected to the tools you already use.", nl: "Claude voor je team, gekoppeld aan de programma’s die je al gebruikt." },
+    title: { en: "Claude for your team, connected to Microsoft 365 and Clara.", nl: "Claude voor je team, gekoppeld aan Microsoft 365 en Clara." },
     lead: {
-      en: "We use AI where it makes your site safer and your day easier: pen testing, AI-ready websites and well-secured connections you can also use from the Claude app on your phone. We did the same for Clara.",
-      nl: "We zetten AI in waar het je site veiliger en je dag makkelijker maakt: pentesten, AI-ready websites en goed beveiligde koppelingen die je ook vanuit de Claude-app op je telefoon gebruikt. Voor Clara deden we hetzelfde.",
+      en: "We connect Claude to two things only: your Microsoft 365 and Clara, each with a well-secured MCP connector. You can use them from the Claude app on your phone too.",
+      nl: "We koppelen Claude aan twee dingen: je Microsoft 365 en Clara, elk met een goed beveiligde MCP-koppeling. Die gebruik je ook vanuit de Claude-app op je telefoon.",
     },
-    seo: { en: "Connect Claude to your own tools", nl: "Claude koppelen aan je eigen programma’s" },
+    seo: { en: "Connect Claude to Microsoft 365 and Clara", nl: "Claude koppelen aan Microsoft 365 en Clara" },
     seoText: {
-      en: `Koodh supplies Claude licences and connects Claude to the tools your team uses, with custom MCP connectors at €${p.customHour} per hour.`,
-      nl: `Koodh levert Claude-licenties en koppelt Claude aan de programma’s van je team, met MCP-koppelingen op maat aan € ${p.customHour} per uur.`,
+      en: `Koodh supplies Claude licences and connects Claude to Microsoft 365 and Clara with MCP connectors, set up at €${p.customHour} per hour.`,
+      nl: `Koodh levert Claude-licenties en koppelt Claude aan Microsoft 365 en Clara met MCP-koppelingen, ingericht aan € ${p.customHour} per uur.`,
     },
     offers: [
       { name: { en: "Claude Pro", nl: "Claude Pro" }, amount: p.claudePro, unit: "userQuarter", note: { en: "For one person who uses Claude every day", nl: "Voor één persoon die elke dag met Claude werkt" } },
       { name: { en: "Claude Team", nl: "Claude Team" }, amount: p.claudeTeam, unit: "userQuarter", note: { en: `Shared projects and central billing. Premium seat ${money(p.claudeTeamPremium, "en")}`, nl: `Gedeelde projecten en één factuur. Premiumlicentie ${money(p.claudeTeamPremium, "nl")}` } },
-      { name: { en: "Connection to your tools", nl: "Koppeling met je programma’s" }, amount: p.customHour, unit: "hour", note: { en: "Built, tested and explained to your team", nl: "Gebouwd, getest en uitgelegd aan je team" } },
+      { name: { en: "Connection to Microsoft 365 or Clara", nl: "Koppeling met Microsoft 365 of Clara" }, amount: p.customHour, unit: "hour", note: { en: "Set up, tested and explained to your team", nl: "Ingericht, getest en uitgelegd aan je team" } },
     ],
     extras: [
       { name: { en: "Claude Max", nl: "Claude Max" }, amount: p.claudeMax, unit: "userQuarter", note: { en: "For very heavy daily use", nl: "Voor heel intensief dagelijks gebruik" } },
@@ -349,13 +349,13 @@ export const services: Page[] = [
     cta: { en: "Plan a 20-minute call", nl: "Plan een gesprek van 20 minuten" },
     points: [
       { title: { en: "Penetration testing", nl: "Pentesten" }, text: { en: "We use AI to search your website or app for weak spots, so we close them before anyone misuses them.", nl: "We laten AI je website of app afzoeken naar zwakke plekken, zodat we ze dichten voor iemand ze misbruikt." } },
-      { title: { en: "Built AI-ready", nl: "AI-ready gebouwd" }, text: { en: "Your site is built so Claude and search engines read it well, with an MCP connection when you want one.", nl: "Je site is zo gebouwd dat Claude en zoekmachines hem goed lezen, met een MCP-koppeling als je dat wilt." } },
-      { title: { en: "Well-secured connections", nl: "Goed beveiligde koppelingen" }, text: { en: "Our MCP connectors only reach what they need, sign in with your own account and are simple to use.", nl: "Onze MCP-koppelingen kunnen alleen aan wat nodig is, melden aan met je eigen account en zijn eenvoudig in gebruik." } },
+      { title: { en: "Built AI-ready", nl: "AI-ready gebouwd" }, text: { en: "Your site is built so Claude and search engines read it well. With Clara, Claude can also change it for you.", nl: "Je site is zo gebouwd dat Claude en zoekmachines hem goed lezen. Met Clara kan Claude hem ook voor je aanpassen." } },
+      { title: { en: "Well-secured connections", nl: "Goed beveiligde koppelingen" }, text: { en: "We connect Claude to Microsoft 365 and Clara only. Those connectors reach only what they need, sign in with your own account and are simple to use.", nl: "We koppelen Claude alleen aan Microsoft 365 en Clara. Die koppelingen kunnen alleen aan wat nodig is, melden aan met je eigen account en zijn eenvoudig in gebruik." } },
       { title: { en: "On the go", nl: "Onderweg" }, text: { en: "Away from your PC? In the Claude app on your phone: “Put the news about Saturday on the site as a draft.”", nl: "Even niet achter je pc? In de Claude-app op je telefoon: “Zet het nieuws over zaterdag als concept op de site.”" } },
     ],
     steps: [
       { en: "We call for 20 minutes and pick one task that comes back every week. You know how many hours it takes before we start.", nl: "We bellen 20 minuten en kiezen één taak die elke week terugkomt. Je weet hoeveel uur het vraagt voordat we beginnen." },
-      { en: "We build the connection and test it with your own examples.", nl: "We bouwen de koppeling en testen die met jullie eigen voorbeelden." },
+      { en: "We set up the connection to Microsoft 365 or Clara and test it with your own examples.", nl: "We richten de koppeling met Microsoft 365 of Clara in en testen die met jullie eigen voorbeelden." },
       { en: "Two colleagues learn to work with it before we leave.", nl: "Twee collega’s leren ermee werken voordat we weggaan." },
     ],
   },
