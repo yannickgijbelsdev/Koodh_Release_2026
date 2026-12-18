@@ -41,15 +41,40 @@ export const startsAt = (pg: Page, lang: Lang) => short({ ...pg.offers[0], from:
 
 /** Every Clara you can add, as in Odoo. `page` links to its own page, otherwise to the prices. */
 export const claras: { name: string; text: T; amount: number; page?: string }[] = [
-  { name: "Clara Content", amount: p.claraContent, text: { en: "Manage your website: news, pages and photos, through WordPress or the Clara API", nl: "Beheer je website: nieuws, pagina’s en foto’s, via WordPress of de Clara API" } },
+  { name: "Clara Content", amount: p.claraContent, page: "content", text: { en: "Manage your website: news, pages and photos, through WordPress or the Clara API", nl: "Beheer je website: nieuws, pagina’s en foto’s, via WordPress of de Clara API" } },
   { name: "Clara Radio", amount: p.claraRadio, page: "radio", text: { en: "For radio and broadcast: show schedule, rundowns, RDS and video endpoints", nl: "Voor radio en broadcast: programmering, draaiboeken, RDS en video-endpoints" } },
   { name: "Clara Frames", amount: p.claraFrames, page: "frames", text: { en: "Lower thirds, placards and a news ticker in your livestream, through vMix", nl: "Naambalken, pancartes en een nieuwsticker in je livestream, via vMix" } },
   { name: "Clara Campaigns", amount: p.claraCampaigns, page: "campaigns", text: { en: "Send newsletters and marketing campaigns", nl: "Verstuur nieuwsbrieven en marketingcampagnes" } },
   { name: "Clara Monitor", amount: p.claraMonitor, text: { en: "Keep an eye on your ZeroTier network and devices", nl: "Volg je ZeroTier-netwerk en verbonden toestellen" } },
 ];
 
-/** The three Clara products, one page each: /clara/[slug] */
+/** The Clara products, one page each: /clara/[slug] */
 export const products: Page[] = [
+  {
+    slug: "content",
+    topic: "content",
+    name: { en: "Clara Content", nl: "Clara Content" },
+    title: { en: "Manage your website yourself, from one place.", nl: "Beheer je website zelf, vanaf één plek." },
+    lead: {
+      en: "Write news, change pages and add photos in Clara. It puts them on your website, through WordPress or the Clara API.",
+      nl: "Schrijf nieuws, pas pagina’s aan en voeg foto’s toe in Clara. Clara zet ze op je website, via WordPress of de Clara API.",
+    },
+    seo: { en: "Manage your website with Clara Content", nl: "Je website beheren met Clara Content" },
+    seoText: {
+      en: `Clara Content by Koodh: manage your website's news, pages and photos from one place, through WordPress or the Clara API. €${p.claraContent} per quarter.`,
+      nl: `Clara Content van Koodh: beheer het nieuws, de pagina’s en de foto’s van je website vanaf één plek, via WordPress of de Clara API. € ${p.claraContent} per kwartaal.`,
+    },
+    offers: [
+      { name: { en: "Clara Content", nl: "Clara Content" }, amount: p.claraContent, unit: "quarter", note: { en: "News, pages and photos on your website, through WordPress or the Clara API", nl: "Nieuws, pagina’s en foto’s op je website, via WordPress of de Clara API" } },
+    ],
+    cta: { en: "Start with Clara Content", nl: "Start met Clara Content" },
+    points: [
+      { title: { en: "News", nl: "Nieuws" }, text: { en: "Write an article, add a photo and put it live, or save it as a draft first.", nl: "Schrijf een artikel, voeg een foto toe en zet het live, of bewaar het eerst als concept." } },
+      { title: { en: "Pages", nl: "Pagina’s" }, text: { en: "Change texts and photos on your site without calling anyone.", nl: "Pas teksten en foto’s op je site aan zonder iemand te moeten bellen." } },
+      { title: { en: "WordPress or your own site", nl: "WordPress of je eigen site" }, text: { en: "Works with WordPress, or with any site through the Clara API.", nl: "Werkt met WordPress, of met elke site via de Clara API." } },
+      { title: { en: "Works with Claude", nl: "Werkt met Claude" }, text: { en: "Ask Claude to turn your notes into an article and save it as a draft.", nl: "Laat Claude van je notities een artikel maken en het als concept klaarzetten." } },
+    ],
+  },
   {
     slug: "radio",
     topic: "radio",
@@ -66,7 +91,6 @@ export const products: Page[] = [
     },
     offers: [
       { name: { en: "Clara Radio", nl: "Clara Radio" }, amount: p.claraRadio, unit: "quarter", note: { en: "Show schedule, RDS and video endpoints", nl: "Programmaplanning, RDS en video-endpoints" } },
-      { name: { en: "Clara Content", nl: "Clara Content" }, amount: p.claraContent, unit: "quarter", note: { en: "Publish news to your website, through WordPress or the Clara API", nl: "Nieuws publiceren op je website, via WordPress of de Clara API" } },
     ],
     extras: [
       { name: { en: "Clara Monitor", nl: "Clara Monitor" }, amount: p.claraMonitor, unit: "quarter", note: { en: "Keep an eye on your ZeroTier network and devices", nl: "Volg je ZeroTier-netwerk en verbonden toestellen" } },

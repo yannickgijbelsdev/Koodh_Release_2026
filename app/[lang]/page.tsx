@@ -27,10 +27,11 @@ const tx = {
   work: { en: "Sites people use every day", nl: "Sites die mensen elke dag gebruiken" },
   allWork: { en: "All work", nl: "Al ons werk" },
   tell: { en: "Tell us what you need", nl: "Vertel ons wat je nodig hebt" },
-  rows: [{ en: "News and weather", nl: "Nieuws en weer" }, { en: "Opening record", nl: "Openingsplaat" }, { en: "Interview", nl: "Interview" }, { en: "Ad break", nl: "Reclameblok" }],
+  pages: [{ en: "Home page", nl: "Homepagina" }, { en: "News: new opening hours", nl: "Nieuws: nieuwe openingsuren" }, { en: "About us", nl: "Over ons" }, { en: "Job opening", nl: "Vacature" }],
+  states: [{ en: "Live", nl: "Live" }, { en: "Live", nl: "Live" }, { en: "Draft", nl: "Concept" }, { en: "Monday", nl: "Maandag" }],
   guest: { en: "Your guest", nl: "Jouw gast" }, role: { en: "Live from your event", nl: "Live vanaf je evenement" },
-  mailH: { en: "This week on air", nl: "Deze week op antenne" }, mailP: { en: "The fair returns to the market square", nl: "De kermis staat weer op de markt" },
-  to: { en: "To 1,240 listeners", nl: "Naar 1.240 luisteraars" },
+  mailH: { en: "News from this month", nl: "Nieuws van deze maand" }, mailP: { en: "Our new shop opens on Saturday", nl: "Onze nieuwe winkel opent zaterdag" },
+  to: { en: "To 1,240 subscribers", nl: "Naar 1.240 abonnees" },
 };
 const icons: Record<string, string> = { websites: "globe", "microsoft-365": "cloud", "email-signatures": "sign", claude: "spark" };
 
@@ -40,7 +41,8 @@ export async function generateMetadata({ params }: LangProps): Promise<Metadata>
 
 export default async function Home({ params }: LangProps) {
   const lang = await getLang(params);
-  const [radio, frames, campaigns] = products;
+  const pick = (slug: string) => products.find((x) => x.slug === slug)!;
+  const [content, frames, campaigns] = [pick("content"), pick("frames"), pick("campaigns")];
   return (
     <>
       <section className="frame hero-home">
@@ -57,11 +59,11 @@ export default async function Home({ params }: LangProps) {
         <Split text={tx.forget[lang]} />
         <p className="lead">{tx.forgetP[lang]}</p>
         <ul className="tiles">
-          <li data-in><Link href={href(lang, "/clara/radio")}>
-            <div className="tile t-blue"><Image src="/img/work/grk-studio.jpg" alt="" fill sizes="400px" className="blur" />
-              <div className="w-card w-list">{tx.rows.map((r, n) => <p key={n} className={n === 2 ? "on" : undefined}><span className="w-ic"><Icon name={["globe", "spark", "chat", "cloud"][n]} /></span>{r[lang]}<b>16:{["00", "04", "11", "20"][n]}</b></p>)}</div>
+          <li data-in><Link href={href(lang, "/clara/content")}>
+            <div className="tile t-blue"><Image src="/img/work/dbnt-studio.jpg" alt="" fill sizes="400px" className="blur" />
+              <div className="w-card w-list">{tx.pages.map((r, n) => <p key={n} className={n === 1 ? "on" : undefined}><span className="w-ic"><Icon name={["globe", "spark", "chat", "cloud"][n]} /></span>{r[lang]}<b>{tx.states[n][lang]}</b></p>)}</div>
             </div>
-            <h3>{radio.name[lang]}</h3><p>{radio.lead[lang]}</p><span className="from">{startsAt(radio, lang)}</span>
+            <h3>{content.name[lang]}</h3><p>{content.lead[lang]}</p><span className="from">{startsAt(content, lang)}</span>
           </Link></li>
           <li data-in><Link href={href(lang, "/clara/frames")}>
             <div className="tile t-warm"><Image src="/img/work/studio-wonderland.jpg" alt="" fill sizes="400px" className="blur" />

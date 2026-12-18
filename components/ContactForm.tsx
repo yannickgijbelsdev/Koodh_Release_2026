@@ -15,6 +15,7 @@ const tx = {
   bad: { en: "Fill in all three fields, with a valid e-mail address.", nl: "Vul alle drie de velden in, met een geldig e-mailadres." },
 };
 const starts: Record<string, { en: string; nl: string }> = {
+  content: { en: "I’d like to manage my website with Clara Content. Our website is ", nl: "Ik wil mijn website beheren met Clara Content. Onze website is " },
   radio: { en: "I’d like to see Clara with my own station: ", nl: "Ik wil Clara graag bekijken met mijn eigen zender: " },
   frames: { en: "I’d like to start with Clara Frames. We stream with ", nl: "Ik wil graag starten met Clara Frames. We streamen met " },
   campaigns: { en: "I’d like a demo of Clara Campaigns. We send mail to about this many people: ", nl: "Ik wil graag een demo van Clara Campaigns. We mailen ongeveer zoveel mensen: " },

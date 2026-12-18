@@ -10,7 +10,7 @@ import { href, type Lang } from "@/lib/i18n";
 import { site, type Page } from "@/lib/site";
 import { ui } from "@/lib/ui";
 
-const bg: Record<string, string> = { radio: "/img/work/grk-studio.jpg", frames: "/img/work/studio-wonderland.jpg", campaigns: "/img/work/sinterklaas-genk.jpg", websites: "/img/work/dbnt-studio.jpg", "microsoft-365": "/img/work/servers.jpg", "email-signatures": "/img/work/studio-wonderland.jpg", claude: "/img/work/servers.jpg" };
+const bg: Record<string, string> = { content: "/img/work/dbnt-studio.jpg", radio: "/img/work/grk-studio.jpg", frames: "/img/work/studio-wonderland.jpg", campaigns: "/img/work/sinterklaas-genk.jpg", websites: "/img/work/dbnt-studio.jpg", "microsoft-365": "/img/work/servers.jpg", "email-signatures": "/img/work/studio-wonderland.jpg", claude: "/img/work/servers.jpg" };
 
 const tx = {
   price: { en: "What it costs", nl: "Wat het kost" },
