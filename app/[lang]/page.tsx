@@ -11,8 +11,8 @@ import { cases, products, services, site, startsAt } from "@/lib/site";
 import { ui } from "@/lib/ui";
 
 const tx = {
-  kicker: { en: "Websites and our own software, Clara, for radio stations, live events and businesses.", nl: "Websites en eigen software, Clara, voor radiozenders, live-evenementen en bedrijven." },
-  h: { en: "Software that works the way you do", nl: "Software die werkt zoals jij werkt" },
+  kicker: { en: "Websites and our own software, Clara, for radio stations, live events, businesses and private clients.", nl: "Websites en eigen software, Clara, voor radiozenders, live-evenementen, bedrijven en particulieren." },
+  h: { en: "Web apps built for your business, or just for you", nl: "Web apps op maat van je bedrijf, of gewoon voor jou" },
   cta: { en: "Discover Clara", nl: "Ontdek Clara" },
   forget: { en: "Forget five separate programs", nl: "Vergeet vijf losse programma’s" },
   forgetP: { en: "Clara brings your news, schedule, livestream graphics and newsletters together. You learn one tool, and we look after it.", nl: "Clara brengt je nieuws, programmering, livestreamgraphics en nieuwsbrieven samen. Je leert één programma, en wij zorgen ervoor." },
