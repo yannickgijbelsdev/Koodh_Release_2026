@@ -177,7 +177,7 @@ export default function PriceCalc({ lang }: { lang: Lang }) {
             <fieldset>
               <legend>{tx.s2[lang]}</legend>
               <label className="row"><input type="checkbox" checked={shop} onChange={(e) => setShop(e.target.checked)} /><span>{tx.shop[lang]}</span><em>{pkg === "sig" ? tx.free[lang] : m(p.siteShop)}</em></label>
-              <div className="row"><span>{tx.lang[lang]}</span><Stepper value={langs} set={setLangs} label={tx.lang[lang]} /><em>{m(p.siteLanguage)} {tx.per[lang]}</em></div>
+              <div className="row"><span>{tx.lang[lang]}</span><Stepper value={langs} set={setLangs} label={tx.lang[lang]} /><em>{m(p.siteLanguage)} {lang === "nl" ? "per taal" : "per language"}</em></div>
               <div className="row"><span>{tx.pages[lang]}</span><Stepper value={pages} set={setPages} label={tx.pages[lang]} /><em>{tx.from[lang]} {m(p.sitePage)} {tx.per[lang]}</em></div>
               <div className="row"><span>{tx.feats[lang]}</span><Stepper value={feats} set={setFeats} label={tx.feats[lang]} /><em>{tx.from[lang]} {m(p.siteFeature)} {tx.per[lang]}</em></div>
             </fieldset>
