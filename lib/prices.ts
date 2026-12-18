@@ -31,6 +31,7 @@ export const prices = {
   supportWebsite: 180,
   monitoring: 12,
   domainBe: 15,
+  migration: 150,
   // Microsoft 365, per user per quarter
   m365Basic: 20.03,
   m365Standard: 40.03,

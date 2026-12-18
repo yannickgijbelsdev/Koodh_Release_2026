@@ -30,6 +30,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   const [state, setState] = useState<"" | "busy" | "ok" | "err" | "bad">("");
   useEffect(() => {
     const q = new URLSearchParams(location.search);
+    const pre = (q.get("msg") ?? "").slice(0, 1200);
+    if (pre) { setF((v) => (v.message ? v : { ...v, message: pre })); return; }
     const start = starts[q.get("topic") ?? ""];
     if (start) setF((v) => (v.message ? v : { ...v, message: start[lang] + (q.get("station") ?? "").slice(0, 60) }));
   }, [lang]);

@@ -5,6 +5,7 @@ import JsonLd from "./JsonLd";
 import FramesDemo from "./FramesDemo";
 import SignatureDemo from "./SignatureDemo";
 import PageBg from "./PageBg";
+import PriceCalc from "./PriceCalc";
 import { PriceCards, PriceExtras } from "./Prices";
 import Split from "./Split";
 import StationDemo from "./StationDemo";
@@ -47,9 +48,11 @@ export default function OfferPage({ p, dir, lang }: { p: Page; dir: "clara" | "s
           {p.extras && <PriceExtras offers={p.extras} lang={lang} title={p.extrasTitle} />}
           <div className="cost-end">
             <Link className="btn" href={contact}>{p.cta[lang]}</Link>
+            {p.slug === "websites" && <a className="btn btn-calc" href="#bereken">{lang === "nl" ? "Weet je niet waar te beginnen? Bereken je prijs" : "Not sure where to start? Work out your price"}</a>}
           </div>
         </div>
       </section>
+      {p.slug === "websites" && <PriceCalc lang={lang} />}
     </>
   );
 }

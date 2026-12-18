@@ -5,6 +5,7 @@ import ClaraLogo, { claraWord } from "@/components/ClaraLogo";
 import { href } from "@/lib/i18n";
 import PageBg from "@/components/PageBg";
 import { Includes, PriceExtras } from "@/components/Prices";
+import PriceCalc from "@/components/PriceCalc";
 import Sla from "@/components/Sla";
 import Split from "@/components/Split";
 import { getLang, meta, type LangProps } from "@/lib/page";
@@ -25,7 +26,7 @@ export default async function Pricing({ params }: LangProps) {
   const groups = [{ h: "Clara", dir: "clara", items: products }, { h: ui.services[lang], dir: "services", items: services }];
   return (
     <>
-      <section className="hero"><PageBg src={photos.code} /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
+      <section className="hero"><PageBg src={photos.code} /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p><a className="btn" href="#bereken">{lang === "nl" ? "Weet je niet waar te beginnen? Bereken je prijs" : "Not sure where to start? Work out your price"}</a></div></section>
       {groups.map((g) => (
         <section className="wrap split" key={g.dir}>
           <Split text={g.h} />
@@ -42,6 +43,7 @@ export default async function Pricing({ params }: LangProps) {
           </ul>
         </section>
       ))}
+      <PriceCalc lang={lang} />
       <Sla lang={lang} />
       <section className="wrap end"><Link className="btn" href={href(lang, "/contact")}>{tx.ask[lang]}</Link></section>
     </>
