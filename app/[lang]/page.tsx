@@ -22,7 +22,7 @@ const tx = {
   from: { en: "From", nl: "Vanaf" },
   servH: { en: "The rest of your workday", nl: "De rest van je werkdag" },
   srvH: { en: "Every site we make runs on our own servers", nl: "Elke site die we maken draait op onze eigen servers" },
-  srvP: { en: "They stand in Veghel, with a reserve in Helchteren. If something breaks, the people who built it fix it.", nl: "Ze staan in Veghel, met een reserve in Helchteren. Gaat er iets mis, dan lossen de mensen die het bouwden het op." },
+  srvP: { en: "They stand in the Netherlands, with a reserve copy in Belgium. If something breaks, the people who built it fix it.", nl: "Ze staan in Nederland, met een reservekopie in België. Gaat er iets mis, dan lossen de mensen die het bouwden het op." },
   srvA: { en: "Websites and hosting", nl: "Websites en hosting" },
   nl: { en: "Netherlands", nl: "Nederland" }, be: { en: "Belgium", nl: "België" },
   main: { en: "Where your site runs", nl: "Hier draait je site" }, reserve: { en: "Reserve copy", nl: "Reservekopie" },
@@ -101,8 +101,8 @@ export default async function Home({ params }: LangProps) {
       <section className="wrap servers">
         <div><Split text={tx.srvH[lang]} /><p className="lead">{tx.srvP[lang]}</p><Link className="btn" href={href(lang, "/services/websites")}>{tx.srvA[lang]}<span className="btn-ic"><Icon name="arrow" /></span></Link></div>
         <div className="servers-3d"><Racks3D />
-          <p className="pin p1"><strong>Veghel</strong> {tx.nl[lang]}<span>{tx.main[lang]}</span></p>
-          <p className="pin p2"><strong>Helchteren</strong> {tx.be[lang]}<span>{tx.reserve[lang]}</span></p>
+          <p className="pin p1"><strong>{tx.nl[lang]}</strong><span>{tx.main[lang]}</span></p>
+          <p className="pin p2"><strong>{tx.be[lang]}</strong><span>{tx.reserve[lang]}</span></p>
         </div>
       </section>
 

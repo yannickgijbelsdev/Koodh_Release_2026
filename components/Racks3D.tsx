@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Two server racks in 3D, drawn with three.js: the main one in Veghel and the reserve in Helchteren.
+ * Two server racks in 3D, drawn with three.js: the main one in the Netherlands and the reserve in Belgium.
  * A light travels along the cable between them, for the copy that goes from one to the other.
  * It turns a little with the pointer and the scroll, pauses off screen and stands still for reduced motion.
  */
