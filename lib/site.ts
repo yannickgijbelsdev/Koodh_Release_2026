@@ -180,7 +180,7 @@ export const services: Page[] = [
         name: { en: "Koodh Plus", nl: "Koodh Plus" }, amount: p.sitePlus, unit: "once",
         note: { en: "Everything in Koodh Pro, on our standard pages. Plus:", nl: "Alles van Koodh Pro, op onze standaardpagina’s. Daarbovenop:" },
         includes: [
-          { en: `Website support contract included for the first year, then ${money(p.supportWebsite / 3, "en")} per month`, nl: `Supportcontract website het eerste jaar inbegrepen, daarna ${money(p.supportWebsite / 3, "nl")} per maand` },
+          { en: `Website support contract included for the first year, also at the weekend, then ${money(p.supportWebsite / 3, "en")} per month`, nl: `Supportcontract website het eerste jaar inbegrepen, ook in het weekend, daarna ${money(p.supportWebsite / 3, "nl")} per maand` },
           { en: "A Claude MCP connection to your website. Requires a Claude subscription", nl: "Een MCP-koppeling met Claude voor je website. Vereist wel een Claude-abonnement" },
           { en: "Higher priority for your e-mails", nl: "Hogere prioriteit bij je mails" },
         ],
