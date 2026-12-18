@@ -19,9 +19,6 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 100px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-/* Koodh pattern: the moving diagonal lines behind every page. */
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("/img/pattern/koodh-pattern.webp") 0 0 / clamp(420px, 42vw, 640px) repeat; opacity: .4; }
-@media (prefers-reduced-motion: reduce) { body::before { background-image: url("/img/pattern/koodh-pattern-still.webp"); } }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; font-optical-sizing: auto; }
@@ -195,7 +192,10 @@ button { cursor: pointer; }
 .rail p { color: var(--soft); font-size: 15px; }
 
 /* ---------- Contact ---------- */
-.contact-card { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; padding: clamp(28px, 4.5vw, 60px); background: #fff; border-radius: var(--r); margin-bottom: 12px; }
+.contact-card { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; padding: clamp(28px, 4.5vw, 60px); background: #fff; border-radius: var(--r); margin-bottom: 12px; position: relative; overflow: clip; isolation: isolate; }
+/* Koodh pattern: the moving lines, only as a faded corner of the contact card. */
+.contact-card::before { content: ""; position: absolute; top: 0; right: 0; width: min(520px, 70%); aspect-ratio: 1; z-index: -1; pointer-events: none; background: url("/img/pattern/koodh-pattern.webp") 0 0 / 360px repeat; opacity: .35; -webkit-mask: radial-gradient(circle at 100% 0, #000, transparent 70%); mask: radial-gradient(circle at 100% 0, #000, transparent 70%); }
+@media (prefers-reduced-motion: reduce) { .contact-card::before { background-image: url("/img/pattern/koodh-pattern-still.webp"); } }
 @media (max-width: 860px) { .contact-card { grid-template-columns: 1fr; } }
 .form { display: grid; gap: 6px; }
 .form label, .frames label { font-weight: 600; font-size: 14px; }
@@ -382,15 +382,15 @@ button { cursor: pointer; }
 .art-foot { max-width: 720px; margin: 40px auto var(--gap); padding-inline: clamp(18px, 4vw, 24px); font-weight: 600; }
 
 /* ---------- Footer ---------- */
-.ftr { position: relative; overflow: clip; margin: 12px; border-radius: var(--r); background: var(--deep); color: #fff; padding-top: clamp(56px, 6vw, 88px); }
-.ftr::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 70% at 50% 120%, rgba(91, 124, 255, .55), transparent 70%); pointer-events: none; }
+.ftr { position: relative; overflow: clip; margin: 12px; border-radius: var(--r); background: #fff url("/img/pattern/koodh-footer.webp") center / cover no-repeat; color: var(--ink); padding-top: clamp(56px, 6vw, 88px); }
+.ftr::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .8) 50%, rgba(255, 255, 255, .45) 100%); pointer-events: none; }
 .ftr > * { position: relative; }
 .ftr-in { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px 32px; }
 .ftr-tag { font: 600 clamp(28px, 2.6vw, 38px)/1.1 var(--serif); max-width: 14ch; margin-bottom: 16px; }
-.ftr ul a { display: inline-block; padding: 5px 0; text-decoration: none; font-size: 15px; color: rgba(255, 255, 255, .7); }
-.ftr ul a:hover { color: #fff; }
-.biglogo { margin: clamp(48px, 8vw, 110px) 0 0; aspect-ratio: 282 / 76; color: rgba(255, 255, 255, .92); }
-.ftr-legal { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-block: 40px 30px; font-size: 13px; color: rgba(255, 255, 255, .55); }
+.ftr ul a { display: inline-block; padding: 5px 0; text-decoration: none; font-size: 15px; color: var(--soft); }
+.ftr ul a:hover { color: var(--ink); }
+.biglogo { margin: clamp(48px, 8vw, 110px) 0 0; aspect-ratio: 282 / 76; color: var(--blue); }
+.ftr-legal { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-block: 40px 30px; font-size: 13px; color: var(--soft); }
 @media (max-width: 900px) { .ftr-in { grid-template-columns: 1fr 1fr; } .ftr-in > div { grid-column: 1 / -1; } }
 
 /* Less motion: nothing moves on its own */
