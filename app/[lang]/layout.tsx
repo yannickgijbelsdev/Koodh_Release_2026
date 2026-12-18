@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!isLang(lang)) return {};
   return {
     metadataBase: new URL(site.url),
-    title: { default: `Koodh | ${site.tagline[lang]}`, template: "%s | Koodh" },
+    title: { default: `${site.tagline[lang]}.`, template: "%s | Koodh" },
     description: site.description[lang],
     applicationName: "Koodh",
     robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
