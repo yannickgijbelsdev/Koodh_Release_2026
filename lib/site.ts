@@ -18,7 +18,7 @@ export const site = {
   } as T,
 };
 
-export type Offer = { name: T; amount: number; unit: Unit; from?: boolean; note: T };
+export type Offer = { name: T; amount: number; unit: Unit; from?: boolean; note: T; includes?: T[] };
 export type Page = {
   slug: string;
   topic: string;
@@ -176,7 +176,16 @@ export const services: Page[] = [
     offers: [
       { name: { en: "Website Non-Profit", nl: "Website Non-Profit" }, amount: p.siteNonProfit, unit: "once", note: { en: `A basic site for clubs and non-profits with a few standard pages: home, about and contact with a form. Every extra page is development work, at ${money(p.customHour, "en")} per hour. Proof of non-profit status required`, nl: `Een basiswebsite voor verenigingen en vzw’s met enkele standaardpagina’s: home, over ons en contact met formulier. Elke extra pagina is ontwikkelwerk, aan ${money(p.customHour, "nl")} per uur. Een bewijs van non-profit is vereist` } },
       { name: { en: "Website Business", nl: "Website Business" }, amount: p.siteBusiness, unit: "once", note: { en: "Home, about, team, contact with a form and search, with the option to add a simple webshop", nl: "Home, over ons, team, contact met formulier en een zoekfunctie, met de mogelijkheid om er een eenvoudige webshop bij te nemen" } },
-      { name: { en: "Website All-in", nl: "Website All-in" }, amount: p.siteAllIn, unit: "once", note: { en: "Fully custom, with no limit on pages or features. Hosting and website support contracts included", nl: "Volledig op maat, zonder limiet op pagina’s of functies. Supportcontract hosting en website inbegrepen" } },
+      {
+        name: { en: "Website All-in", nl: "Website All-in" }, amount: p.siteAllIn, unit: "once",
+        note: { en: "Everything in Website Business, built fully to measure, with no limit on pages or features. Plus:", nl: "Alles van de Website Business, volledig op maat en zonder limiet op pagina’s of functies. Daarbovenop:" },
+        includes: [
+          { en: `Hosting support contract included (${money(p.supportHosting / 3, "en")} per month)`, nl: `Supportcontract hosting inbegrepen (${money(p.supportHosting / 3, "nl")} per maand)` },
+          { en: `Website support contract included (${money(p.supportWebsite / 3, "en")} per month)`, nl: `Supportcontract website inbegrepen (${money(p.supportWebsite / 3, "nl")} per maand)` },
+          { en: "A Claude MCP connection to your website: change things on the go by asking Claude. Requires a Claude subscription", nl: "Een MCP-koppeling met Claude: pas onderweg dingen aan op je website door het aan Claude te vragen. Vereist wel een Claude-abonnement" },
+          { en: "Higher priority: your e-mails go to the front of the queue", nl: "Hogere prioriteit: je mails komen automatisch vooraan in de rij" },
+        ],
+      },
     ],
     extrasTitle: { en: "Hosting and extras", nl: "Hosting en extra’s" },
     extras: [
@@ -187,9 +196,9 @@ export const services: Page[] = [
       { name: { en: "Extra language", nl: "Extra taal" }, amount: p.siteLanguage, unit: "once", note: { en: "", nl: "" } },
       { name: { en: "News or blog module", nl: "Nieuws- of blogmodule" }, amount: p.siteNews, unit: "once", note: { en: "", nl: "" } },
       { name: { en: "Extra page", nl: "Extra pagina" }, amount: p.sitePage, unit: "once", from: true, note: { en: "", nl: "" } },
-      { name: { en: "Extra form or feature", nl: "Extra formulier of functie" }, amount: p.siteFeature, unit: "once", from: true, note: { en: "", nl: "" } },
+      { name: { en: "Extra feature that needs custom development", nl: "Extra functie die maatwerk vereist" }, amount: p.siteFeature, unit: "once", from: true, note: { en: "", nl: "" } },
       { name: { en: "Website support contract", nl: "Supportcontract website" }, amount: p.supportWebsite, unit: "quarter", note: { en: "One fixed amount instead of loose hours: updates and technical maintenance are covered, small text and photo changes are included, and your questions go first", nl: "Eén vast bedrag in plaats van losse uren: updates en technisch onderhoud zitten erin, kleine aanpassingen aan tekst en foto’s zijn inbegrepen en je vragen krijgen voorrang" } },
-      { name: { en: "Changes", nl: "Aanpassingen" }, amount: p.siteHour, unit: "hour", note: { en: "", nl: "" } },
+      { name: { en: "Changes", nl: "Aanpassingen" }, amount: p.siteHour, unit: "hour", note: { en: "Changes to your existing site: new texts and photos, moving or restyling a section, swapping a menu item or fixing a small error. New features count as custom development", nl: "Wijzigingen aan je bestaande site: nieuwe teksten en foto’s, een sectie verplaatsen of anders vormgeven, een menu-item aanpassen of een kleine fout oplossen. Nieuwe functies vallen onder maatwerk" } },
       { name: { en: ".be, .nl or .eu domain", nl: "Domeinnaam .be, .nl of .eu" }, amount: p.domainBe, unit: "year", note: { en: "Every domain comes with a free SSL certificate, which we always renew automatically", nl: "Bij elk domein zit gratis een SSL-certificaat, dat we altijd automatisch verlengen" } },
     ],
     cta: { en: "Tell us about your project", nl: "Vertel ons over je project" },

@@ -18,6 +18,7 @@ export function PriceCards({ offers, lang }: { offers: Offer[]; lang: Lang }) {
           <p className="per">{unit(monthly(o).unit, lang)}</p>
           {billed(o, lang) && <p className="billed">{billed(o, lang)}</p>}
           {o.note[lang] && <p className="what">{o.note[lang]}</p>}
+          {o.includes && <ul className="incl">{o.includes.map((i) => <li key={i.en}>{i[lang]}</li>)}</ul>}
         </li>
       ))}
     </ul>

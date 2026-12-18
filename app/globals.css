@@ -341,14 +341,14 @@ button { cursor: pointer; }
 .cost > .wrap { position: relative; padding-block: var(--gap); }
 .cost h2 { font-size: clamp(34px, 3.6vw, 52px); }
 .pcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 28px; }
-.pcards li { display: flex; flex-direction: column; padding: 26px; border-radius: 22px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(6px); }
+.pcards > li { display: flex; flex-direction: column; padding: 26px; border-radius: 22px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(6px); }
 .pcards h3 { font-size: 17px; font-weight: 600; }
 .amount { margin-top: 18px; font: 600 clamp(40px, 4.4vw, 60px)/1.05 var(--serif); letter-spacing: -.02em; overflow: clip; padding-bottom: .08em; }
 .amount small { font-size: .38em; letter-spacing: 0; font-weight: 500; opacity: .75; }
 .amount span { display: block; transition: transform 1.1s var(--ease); }
-.js .pcards li:not(.in) .amount span { transform: translateY(110%); }
+.js .pcards > li:not(.in) .amount span { transform: translateY(110%); }
 .pcards .per { font-size: 15px; color: var(--sky); }
-.pcards .what { margin-top: auto; padding-top: 18px; font-size: 15px; opacity: .8; }
+.pcards .what { margin-top: 18px; font-size: 15px; opacity: .8; }
 .pextras { margin-top: 28px; }
 .pextras h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
 .pextras ul, .prow { display: grid; }
@@ -552,3 +552,11 @@ button { cursor: pointer; }
 .pextras b i, .prow b i { display: block; font-style: normal; font-weight: 400; font-size: 12px; opacity: .6; }
 .crange .cr-price i { display: block; font-style: normal; font-weight: 400; font-size: 12px; color: var(--soft); }
 .plist h3 .clogo { font-size: 21px; white-space: normal; flex-wrap: wrap; }
+
+/* What a package includes */
+.incl { display: grid; gap: 6px; margin-top: 10px; }
+.incl li { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.45; }
+.incl li::before { content: ""; position: absolute; left: 2px; top: .4em; width: 10px; height: 6px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); opacity: .8; }
+.pcards .incl li { color: rgba(255, 255, 255, .88); }
+.pcards .incl li::before { color: var(--sky); }
+.prow .incl li { color: var(--soft); font-weight: 400; } .prow .incl li::before { color: var(--blue); }
