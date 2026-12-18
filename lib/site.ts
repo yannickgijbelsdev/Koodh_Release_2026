@@ -20,7 +20,11 @@ export const site = {
 
 /** One line in a package: included (default), not included ("no") or for a limited time / later ("term"). */
 export type Inc = T & { k?: "no" | "term" };
-export type Offer = { name: T; amount: number; unit: Unit; from?: boolean; note: T; includes?: Inc[]; quote?: boolean };
+export type Offer = {
+  name: T; amount: number; unit: Unit; from?: boolean; note: T; includes?: Inc[]; quote?: boolean;
+  /** Only for businesses (e.g. team plans), or another note for private customers. */
+  bizOnly?: boolean; notePriv?: T;
+};
 export type Page = {
   slug: string;
   topic: string;
@@ -37,6 +41,10 @@ export type Page = {
   points: { title: T; text: T }[];
   steps?: T[];
   demo?: "station" | "frames" | "signature";
+  /** What private customers read instead: one person, no team. */
+  priv?: { name?: T; title?: T; lead?: T; points?: { title: T; text: T }[]; steps?: T[] };
+  /** Only sold to businesses: private customers get this message instead of prices. */
+  bizOnly?: T;
 };
 
 /** The first price of a page, for cards: "Vanaf € 750 eenmalig". */
@@ -290,6 +298,20 @@ export const services: Page[] = [
       { name: { en: "Check, migration and management", nl: "Check, migratie en beheer" }, amount: p.remoteHour, unit: "hour", note: { en: "Remote support at our hourly rate", nl: "Ondersteuning op afstand aan ons uurtarief" } },
     ],
     cta: { en: "Ask for a check", nl: "Vraag een check aan" },
+    priv: {
+      title: { en: "Find out what your Microsoft 365 is missing.", nl: "Ontdek wat er aan je Microsoft 365 ontbreekt." },
+      lead: {
+        en: "We check your account and write down what is fine, what can wait and what needs fixing now, with the time each repair takes.",
+        nl: "We controleren je account en schrijven op wat goed is, wat kan wachten en wat nu hersteld moet worden, met de tijd die elke reparatie vraagt.",
+      },
+      points: [
+        { title: { en: "Sign-in", nl: "Aanmelden" }, text: { en: "Is two-step sign-in on, and is your account safe?", nl: "Staat aanmelden in twee stappen aan, en is je account veilig?" } },
+        { title: { en: "Licence", nl: "Licentie" }, text: { en: "Do you pay for more than you use?", nl: "Betaal je voor meer dan je gebruikt?" } },
+        { title: { en: "Backups", nl: "Back-ups" }, text: { en: "Can you get a deleted mailbox or folder back?", nl: "Kun je een verwijderde mailbox of map terughalen?" } },
+        { title: { en: "Sharing", nl: "Delen" }, text: { en: "Who can open your files?", nl: "Wie kan je bestanden openen?" } },
+        { title: { en: "Mail delivery", nl: "Mailbezorging" }, text: { en: "Does your mail arrive, or does it end up in spam?", nl: "Komt je mail aan, of belandt die in de spam?" } },
+      ],
+    },
     points: [
       { title: { en: "Sign-in", nl: "Aanmelden" }, text: { en: "Is two-step sign-in on for everyone, and who has admin rights?", nl: "Staat aanmelden in twee stappen voor iedereen aan, en wie heeft beheerdersrechten?" } },
       { title: { en: "Licences", nl: "Licenties" }, text: { en: "Which licences do you pay for that nobody uses?", nl: "Voor welke licenties betaal je die niemand gebruikt?" } },
@@ -317,6 +339,10 @@ export const services: Page[] = [
       { name: { en: "Each extra user", nl: "Elke extra gebruiker" }, amount: p.xinkExtra, unit: "quarter", note: { en: "For teams larger than ten", nl: "Voor teams groter dan tien" } },
     ],
     cta: { en: "Get a free example", nl: "Vraag een gratis voorbeeld" },
+    bizOnly: {
+      en: "E-mail signatures with Xink are for businesses, from 10 users. Buying as a business? Switch to Business to see the prices.",
+      nl: "Mailhandtekeningen met Xink zijn er voor bedrijven, vanaf 10 gebruikers. Koop je als bedrijf? Kies dan Bedrijf om de prijzen te zien.",
+    },
     points: [
       { title: { en: "Nothing to install", nl: "Niets zelf instellen" }, text: { en: "We set it up for everyone at once, new colleagues included.", nl: "We zetten het voor iedereen tegelijk klaar, ook voor nieuwe collega’s." } },
       { title: { en: "Change it once", nl: "Eén keer aanpassen" }, text: { en: "A new phone number or banner appears in every mailbox.", nl: "Een nieuw telefoonnummer of een nieuwe banner verschijnt in elke mailbox." } },
@@ -340,13 +366,26 @@ export const services: Page[] = [
     },
     offers: [
       { name: { en: "Claude Pro", nl: "Claude Pro" }, amount: p.claudePro, unit: "userQuarter", note: { en: "For one person who uses Claude every day", nl: "Voor één persoon die elke dag met Claude werkt" } },
-      { name: { en: "Claude Team", nl: "Claude Team" }, amount: p.claudeTeam, unit: "userQuarter", note: { en: `Shared projects and central billing. Premium seat ${money(p.claudeTeamPremium, "en")}`, nl: `Gedeelde projecten en één factuur. Premiumlicentie ${money(p.claudeTeamPremium, "nl")}` } },
-      { name: { en: "Connection to Microsoft 365 or Clara", nl: "Koppeling met Microsoft 365 of Clara" }, amount: p.customHour, unit: "hour", note: { en: "Set up, tested and explained to your team", nl: "Ingericht, getest en uitgelegd aan je team" } },
+      { bizOnly: true, name: { en: "Claude Team", nl: "Claude Team" }, amount: p.claudeTeam, unit: "userQuarter", note: { en: `Shared projects and central billing. Premium seat ${money(p.claudeTeamPremium, "en")}`, nl: `Gedeelde projecten en één factuur. Premiumlicentie ${money(p.claudeTeamPremium, "nl")}` } },
+      { name: { en: "Connection to Microsoft 365 or Clara", nl: "Koppeling met Microsoft 365 of Clara" }, amount: p.customHour, unit: "hour", note: { en: "Set up, tested and explained to your team", nl: "Ingericht, getest en uitgelegd aan je team" }, notePriv: { en: "Set up, tested and explained to you", nl: "Ingericht, getest en aan je uitgelegd" } },
     ],
     extras: [
       { name: { en: "Claude Max", nl: "Claude Max" }, amount: p.claudeMax, unit: "userQuarter", note: { en: "For very heavy daily use", nl: "Voor heel intensief dagelijks gebruik" } },
     ],
     cta: { en: "Plan a 20-minute call", nl: "Plan een gesprek van 20 minuten" },
+    priv: {
+      name: { en: "Claude for you", nl: "Claude voor jezelf" },
+      title: { en: "Your own Claude, connected to Microsoft 365 and Clara.", nl: "Je eigen Claude, gekoppeld aan Microsoft 365 en Clara." },
+      lead: {
+        en: "A Claude subscription for one person. If you want, we connect it to your Microsoft 365 and to Clara, each with a well-secured MCP connector. You use them from the Claude app on your phone too.",
+        nl: "Een Claude-abonnement voor één persoon. Als je wilt, koppelen we het aan je Microsoft 365 en aan Clara, elk met een goed beveiligde MCP-koppeling. Die gebruik je ook vanuit de Claude-app op je telefoon.",
+      },
+      steps: [
+        { en: "We call for 20 minutes and pick what you want Claude to do. You know how many hours it takes before we start.", nl: "We bellen 20 minuten en kiezen wat Claude voor je moet doen. Je weet hoeveel uur het vraagt voordat we beginnen." },
+        { en: "We set up the connection to Microsoft 365 or Clara and test it with your own examples.", nl: "We richten de koppeling met Microsoft 365 of Clara in en testen die met je eigen voorbeelden." },
+        { en: "We show you how to use it, on your computer and in the app on your phone.", nl: "We tonen je hoe je ermee werkt, op je computer en in de app op je telefoon." },
+      ],
+    },
     points: [
       { title: { en: "Penetration testing", nl: "Pentesten" }, text: { en: "We use AI to search your website or app for weak spots, so we close them before anyone misuses them.", nl: "We laten AI je website of app afzoeken naar zwakke plekken, zodat we ze dichten voor iemand ze misbruikt." } },
       { title: { en: "Built AI-ready", nl: "AI-ready gebouwd" }, text: { en: "Your site is built so Claude and search engines read it well. With Clara, Claude can also change it for you.", nl: "Je site is zo gebouwd dat Claude en zoekmachines hem goed lezen. Met Clara kan Claude hem ook voor je aanpassen." } },

@@ -1,5 +1,6 @@
 import BigLogo from "./BigLogo";
 import Link from "next/link";
+import { PName } from "./PageBits";
 import ClaraLogo, { claraWord } from "./ClaraLogo";
 import { href, type Lang } from "@/lib/i18n";
 import { products, services, site } from "@/lib/site";
@@ -14,7 +15,7 @@ export default function Footer({ lang }: { lang: Lang }) {
           <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
         <ul>{products.map((p) => <li key={p.slug}><Link href={href(lang, `/clara/${p.slug}`)}><ClaraLogo product={claraWord(p.slug)} /></Link></li>)}<li><a href={site.claraUrl}>{ui.signIn[lang]}</a></li></ul>
-        <ul>{services.map((s) => <li key={s.slug}><Link href={href(lang, `/services/${s.slug}`)}>{s.name[lang]}</Link></li>)}</ul>
+        <ul>{services.map((s) => <li key={s.slug}><Link href={href(lang, `/services/${s.slug}`)}><PName p={s} lang={lang} /></Link></li>)}</ul>
         <ul>
           <li><Link href={href(lang, "/work")}>{ui.work[lang]}</Link></li>
           <li><Link href={href(lang, "/pricing")}>{ui.pricing[lang]}</Link></li>

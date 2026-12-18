@@ -8,6 +8,8 @@ import ClaraLogo, { claraWord } from "@/components/ClaraLogo";
 import ContactForm from "@/components/ContactForm";
 import { ModeSwitch } from "@/components/Mode";
 import { combos } from "@/lib/combos";
+import { Dual } from "@/components/Dual";
+import { PFrom, PName, PTitle } from "@/components/PageBits";
 import Stack from "@/components/Stack";
 import AiView from "@/components/AiView";
 import Hosting from "@/components/Hosting";
@@ -26,6 +28,7 @@ const tx = {
   forgetP: { en: "Manage your website with Clara. Radio stations and broadcasters plan their shows and rundowns in it, and you send newsletters and campaigns from the same place. You take only the Claras you need.", nl: "Met Clara beheer je je website. Radiozenders en broadcasters plannen er hun programma’s en draaiboeken in, en je verstuurt er nieuwsbrieven en campagnes mee. Je neemt alleen de Clara’s die je nodig hebt." },
   range: { en: "The Claras", nl: "De verschillende Clara’s" },
   servH: { en: "Mail, signatures and AI for your team", nl: "Mail, handtekeningen en AI voor je team" },
+  servHp: { en: "Mail and AI, set up for you", nl: "Mail en AI, voor jou ingericht" },
   srvH: { en: "Your site runs in Europe, and loads fast everywhere", nl: "Je site draait in Europa, en laadt overal snel" },
   srvP: { en: "Your site runs on our own servers in the Netherlands, with a reserve copy in Belgium. Images, videos and audio load from servers in Germany, so they arrive fast anywhere in the world. If something breaks, we fix it.", nl: "Je site draait op onze eigen servers in Nederland, met een reservekopie in België. Afbeeldingen, video’s en audio laden in vanuit servers in Duitsland, zodat ze overal ter wereld snel binnenkomen. Gaat er iets mis, dan lossen wij het op." },
   srvA: { en: "Where your data lives at Koodh", nl: "Waar staat je data bij Koodh" },
@@ -40,6 +43,7 @@ const tx = {
   tClaraA: { en: "All about Clara", nl: "Alles over Clara" },
   tDay: { en: "Your workday", nl: "Je werkdag" },
   tDayP: { en: "Mail, signatures and AI for your team, set up and managed by us.", nl: "Mail, handtekeningen en AI voor je team, door ons ingericht en beheerd." },
+  tDayPp: { en: "Your mail and Claude, set up and managed by us.", nl: "Je mail en Claude, door ons ingericht en beheerd." },
   tDayA: { en: "All services", nl: "Alle diensten" },
   tAi: { en: "AI at Koodh", nl: "AI bij Koodh" },
   tAiP: { en: "Pen testing, AI-ready sites and secure connections you can use from your phone.", nl: "Pentesten, AI-ready sites en veilige koppelingen die je ook vanaf je telefoon gebruikt." },
@@ -54,10 +58,10 @@ const tx = {
   mailH: { en: "News from this month", nl: "Nieuws van deze maand" }, mailP: { en: "Our new shop opens on Saturday", nl: "Onze nieuwe winkel opent zaterdag" },
   to: { en: "To 1,240 subscribers", nl: "Naar 1.240 abonnees" },
 };
-const topics = [
+const topics: { id: string; icon: string; h: { en: string; nl: string }; p: { en: string; nl: string }; pp?: { en: string; nl: string } }[] = [
   { id: "websites", icon: "globe", h: { en: "Websites and web apps", nl: "Websites en web apps" }, p: { en: "Designed for you, built by us and running on our own servers.", nl: "Ontworpen voor jou, gebouwd door ons en draaiend op onze eigen servers." } },
   { id: "clara", icon: "screen", h: { en: "Clara", nl: "Clara" }, p: { en: "Manage your site, your broadcast and your newsletters yourself.", nl: "Beheer zelf je site, je uitzending en je nieuwsbrieven." } },
-  { id: "werkdag", icon: "cloud", h: { en: "Your workday", nl: "Je werkdag" }, p: { en: "Microsoft 365, e-mail signatures and Claude, set up and managed.", nl: "Microsoft 365, mailhandtekeningen en Claude, ingericht en beheerd." } },
+  { id: "werkdag", icon: "cloud", h: { en: "Your workday", nl: "Je werkdag" }, p: { en: "Microsoft 365, e-mail signatures and Claude, set up and managed.", nl: "Microsoft 365, mailhandtekeningen en Claude, ingericht en beheerd." }, pp: { en: "Microsoft 365 and Claude, set up and managed.", nl: "Microsoft 365 en Claude, ingericht en beheerd." } },
   { id: "ai", icon: "chat", h: { en: "AI at Koodh", nl: "AI bij Koodh" }, p: { en: "What we think of AI and what we use it for.", nl: "Wat we van AI vinden en waarvoor we het gebruiken." } },
   { id: "samen", icon: "spark", h: { en: "All together", nl: "Alles samen" }, p: { en: "Combinations that work together, and what they cost you.", nl: "Combinaties die samenwerken, en wat ze je kosten." } },
 ];
@@ -85,7 +89,7 @@ export default async function Home({ params }: LangProps) {
 
       <nav className="wrap overview" aria-label={tx.ovL[lang]}>
         <ul>
-          {topics.map((t) => <li key={t.id} data-in><a href={`${href(lang)}#${t.id}`}><Icon name={t.icon} /><h3>{t.h[lang]}</h3><p>{t.p[lang]}</p></a></li>)}
+          {topics.map((t) => <li key={t.id} data-in><a href={`${href(lang)}#${t.id}`}><Icon name={t.icon} /><h3>{t.h[lang]}</h3><p><Dual biz={t.p[lang]} priv={t.pp?.[lang]} /></p></a></li>)}
         </ul>
       </nav>
 
@@ -143,18 +147,18 @@ export default async function Home({ params }: LangProps) {
       </section>
 
       <header className="wrap topic" id="werkdag">
-        <h2>{tx.tDay[lang]}</h2><p>{tx.tDayP[lang]}</p><Link className="topic-a" href={href(lang, "/services")}>{tx.tDayA[lang]}<Icon name="arrow" /></Link>
+        <h2>{tx.tDay[lang]}</h2><p><Dual biz={tx.tDayP[lang]} priv={tx.tDayPp[lang]} /></p><Link className="topic-a" href={href(lang, "/services")}>{tx.tDayA[lang]}<Icon name="arrow" /></Link>
       </header>
       <section className="frame panel">
         <Image src={photos.datacenter} alt="" fill sizes="100vw" className="bg" />
-        <Split text={tx.servH[lang]} />
+        <Dual biz={<Split text={tx.servH[lang]} />} priv={<Split text={tx.servHp[lang]} />} />
         <ul className="glass">
           {services.filter((s) => s.slug !== "websites").map((s) => (
-            <li key={s.slug}><Link href={href(lang, `/services/${s.slug}`)}>
+            <li key={s.slug} className={s.bizOnly ? "biz-only-li" : undefined}><Link href={href(lang, `/services/${s.slug}`)}>
               <Icon name={icons[s.slug]} />
-              <h3>{s.name[lang]}</h3>
-              <p>{s.title[lang]}</p>
-              <span className="from">{startsAt(s, lang)}<Icon name="arrow" /></span>
+              <h3><PName p={s} lang={lang} /></h3>
+              <p><PTitle p={s} lang={lang} /></p>
+              <span className="from"><PFrom p={s} lang={lang} /><Icon name="arrow" /></span>
             </Link></li>
           ))}
         </ul>
@@ -171,7 +175,7 @@ export default async function Home({ params }: LangProps) {
       <section className="wrap combos-home">
         <ul>
           {combos.map((c) => (
-            <li key={c.id} data-in>
+            <li key={c.id} data-in className={c.bizOnly ? "biz-only-li" : undefined}>
               <h3>{c.name[lang]}</h3>
               <p>{c.why[lang]}</p>
               <CalcButton lang={lang} className="btn btn-small" preset={c.preset} label={tx.calcThis[lang]} />

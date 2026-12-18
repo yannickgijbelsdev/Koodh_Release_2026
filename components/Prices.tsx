@@ -1,6 +1,15 @@
 import type { Lang, T } from "@/lib/i18n";
 import { billed, money, monthly, unit } from "@/lib/prices";
 import type { Inc, Offer } from "@/lib/site";
+import { Dual } from "./Dual";
+
+/** "per gebruiker, per maand" for businesses, "per maand" for a private customer who buys for one person. */
+export function UnitText({ u, lang }: { u: Parameters<typeof unit>[0]; lang: Lang }) {
+  if (u === "userMonth" || u === "userQuarter") return <Dual biz={unit(u, lang)} priv={unit(u === "userMonth" ? "month" : "quarter", lang)} />;
+  return <>{unit(u, lang)}</>;
+}
+const cls = (o: Offer) => (o.bizOnly ? "biz-only-li" : undefined);
+const Note = ({ o, lang }: { o: Offer; lang: Lang }) => <Dual biz={o.note[lang]} priv={o.notePriv?.[lang]} />;
 
 const tx = {
   from: { en: "From", nl: "Vanaf" },
@@ -13,13 +22,13 @@ export function PriceCards({ offers, lang }: { offers: Offer[]; lang: Lang }) {
   return (
     <ul className="pcards">
       {offers.map((o) => (
-        <li key={o.name.en} data-in>
+        <li key={o.name.en} data-in className={cls(o)}>
           <h3>{o.name[lang]}</h3>
           {anyFrom && <p className="from-l">{o.from ? tx.from[lang] : "\u00a0"}</p>}
           <p className="amount"><span>{money(monthly(o).amount, lang)}</span></p>
-          <p className="per">{unit(monthly(o).unit, lang)}</p>
+          <p className="per"><UnitText u={monthly(o).unit} lang={lang} /></p>
           {billed(o, lang) && <p className="billed">{billed(o, lang)}</p>}
-          {o.note[lang] && <p className="what">{o.note[lang]}</p>}
+          {o.note[lang] && <p className="what"><Note o={o} lang={lang} /></p>}
           {o.includes && <Includes items={o.includes} lang={lang} />}
         </li>
       ))}
@@ -34,9 +43,9 @@ export function PriceExtras({ offers, lang, title }: { offers: Offer[]; lang: La
       <h3>{(title ?? tx.extras)[lang]}</h3>
       <ul>
         {offers.map((o) => (
-          <li key={o.name.en}>
-            <span>{o.name[lang]}{o.note[lang] && <em>{o.note[lang]}</em>}{o.includes && <Includes items={o.includes} lang={lang} />}</span>
-            <b>{o.from && `${tx.from[lang]} `}{o.quote ? (lang === "nl" ? "Prijs op maat" : "Tailored price") : <>{money(monthly(o).amount, lang)} <small>{unit(monthly(o).unit, lang)}</small>{billed(o, lang) && <i>{billed(o, lang)}</i>}</>}</b>
+          <li key={o.name.en} className={cls(o)}>
+            <span>{o.name[lang]}{o.note[lang] && <em><Note o={o} lang={lang} /></em>}{o.includes && <Includes items={o.includes} lang={lang} />}</span>
+            <b>{o.from && `${tx.from[lang]} `}{o.quote ? (lang === "nl" ? "Prijs op maat" : "Tailored price") : <>{money(monthly(o).amount, lang)} <small><UnitText u={monthly(o).unit} lang={lang} /></small>{billed(o, lang) && <i>{billed(o, lang)}</i>}</>}</b>
           </li>
         ))}
       </ul>

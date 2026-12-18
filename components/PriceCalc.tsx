@@ -66,6 +66,7 @@ const tx = {
   pClaudeM365: { en: "Claude can link to your Microsoft 365: mail, calendar and files", nl: "Claude kan koppelen met je Microsoft 365: mail, agenda en bestanden" },
   pSig: { en: "The same signature for every colleague, with your banner", nl: "Dezelfde handtekening voor elke collega, met je banner" },
   pUnique: { en: "A unique design, no template", nl: "Uniek ontwerp, geen sjabloon" },
+  pMonth: { en: "/ mo", nl: "/ mnd" },
   pUser: { en: "per user / mo", nl: "per gebruiker / mnd" },
   s0: { en: "Do you already have a website?", nl: "Heb je al een website?" },
   have: { en: "I already have a website", nl: "Ik heb al een website" },
@@ -179,10 +180,17 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
     setM365(q.m365 ?? "none"); setM365Users(q.m365Users ?? 1); setClaude(q.claude ?? "none"); setClaudeSeats(q.claudeSeats ?? 1);
     setXink(q.xink ?? 0); setAdds(q.adds ?? []); setShowClara((q.adds ?? []).length > 0 || (q.has !== "none" && (q.clara ?? true))); setShop(false); setLangs(0); setPages(0); setFeats(0); setSupport(false);
   };
+  // A private customer buys for one person: no team plans, no team counts, no signatures for a team
+  const priv = mode !== "business";
+  const claudeList = priv ? claudes.filter((x) => x.min === 1) : claudes;
+  const cId = priv && (claude === "team" || claude === "teamp") ? "pro" : claude;
+  const users = priv ? 1 : m365Users;
+  const xinkN = priv ? 0 : xink;
+  const comboList = priv ? combos.filter((c) => !c.bizOnly) : combos;
   const M = m365s.find((x) => x.id === m365);
-  const C = claudes.find((x) => x.id === claude);
-  const seats = C ? Math.max(C.min, claudeSeats) : 0;
-  const xinkMonth = xink > 0 ? p.xink10 / 3 + Math.max(0, xink - 10) * (p.xinkExtra / 3) : 0;
+  const C = claudes.find((x) => x.id === cId);
+  const seats = C ? (priv ? 1 : Math.max(C.min, claudeSeats)) : 0;
+  const xinkMonth = xinkN > 0 ? p.xink10 / 3 + Math.max(0, xinkN - 10) * (p.xinkExtra / 3) : 0;
   const addsMonth = claraAdds.filter((a) => adds.includes(a.id)).reduce((t, a) => t + a.price / 3, 0);
   const keep = has === "have" && pkg === "keep";
   const claraFree = host === "x";
@@ -193,10 +201,10 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
     const once = site ? P.price + (shop && pkg !== "sig" ? p.siteShop : 0) + langs * p.siteLanguage + pages * p.sitePage + feats * p.siteFeature : 0;
     const fromOnce = site && (!!P.from || pages > 0 || feats > 0);
     const siteMonth = site ? H.month + (clara && !claraFree ? p.claraContent / 3 : 0) + (support && !P.support ? p.supportWebsite / 3 : 0) : 0;
-    const month = siteMonth + addsMonth + (M ? (M.price / 3) * m365Users : 0) + (C ? (C.price / 3) * seats : 0) + xinkMonth;
+    const month = siteMonth + addsMonth + (M ? (M.price / 3) * users : 0) + (C ? (C.price / 3) * seats : 0) + xinkMonth;
     const year = site && domain ? p.domainBe : 0;
     return { once, fromOnce, month, fromMonth: site && !!H.from, year };
-  }, [site, P, H, keep, pkg, shop, langs, pages, feats, clara, claraFree, support, domain, addsMonth, M, m365Users, C, seats, xinkMonth]);
+  }, [site, P, H, keep, pkg, shop, langs, pages, feats, clara, claraFree, support, domain, addsMonth, M, users, C, seats, xinkMonth]);
 
   const m = (n: number) => money(Math.round(n * 100) / 100, lang);
   const claudeMonth = Math.round((p.claudePro / 3) * 100) / 100;
@@ -216,7 +224,7 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
     site && M && tx.pMail[lang],
     site && C && tx.pClaudeSite[lang],
     M && C && tx.pClaudeM365[lang],
-    M && xink > 0 && tx.pSig[lang],
+    M && xinkN > 0 && tx.pSig[lang],
   ].filter(Boolean) as string[];
   const summary = [
     ...(site ? [
@@ -226,7 +234,7 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
       (clara || claraFree) && "Clara Content", support && tx.support[lang], domain ? tx.dBuy[lang] : tx.dOwn[lang],
     ] : []),
     ...claraAdds.filter((a) => adds.includes(a.id)).map((a) => a.name),
-    M && `Microsoft 365 ${M.name} × ${m365Users}`, xink > 0 && `${lang === "nl" ? "Mailhandtekeningen" : "E-mail signatures"} × ${xink}`, C && `${C.name} × ${seats}`,
+    M && `Microsoft 365 ${M.name} × ${users}`, xinkN > 0 && `${lang === "nl" ? "Mailhandtekeningen" : "E-mail signatures"} × ${xinkN}`, C && `${C.name} × ${seats}`,
   ].filter(Boolean).join(", ");
   const biz = mode === "business";
   const v = (n: number) => m(biz ? n : n * 1.21);
@@ -242,7 +250,7 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
             <fieldset>
               <legend>{tx.combosH[lang]}</legend>
               <div className="calc-combos">
-                {combos.map((c) => <button type="button" key={c.id} className={combo === c.id ? "on" : undefined} onClick={() => apply(c)}><b>{c.name[lang]}</b><small>{c.why[lang].split(".")[0]}.</small></button>)}
+                {comboList.map((c) => <button type="button" key={c.id} className={combo === c.id ? "on" : undefined} onClick={() => apply(c)}><b>{c.name[lang]}</b><small>{c.why[lang].split(".")[0]}.</small></button>)}
               </div>
             </fieldset>
             <fieldset>
@@ -252,8 +260,8 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
                   { k: "site", t: tx.wSite[lang], on: site, set: () => { setCombo(""); setHas(site ? "none" : "new"); if (pkg === "keep") setPkg("pro"); } },
                   { k: "clara", t: tx.wClara[lang], on: showClara, set: () => { setCombo(""); if (showClara) { setAdds([]); setClara(false); } else if (site) setClara(true); setShowClara(!showClara); } },
                   { k: "m365", t: tx.wM365[lang], on: m365 !== "none", set: () => { setCombo(""); setM365(m365 !== "none" ? "none" : "std"); } },
-                  { k: "sig", t: tx.wSig[lang], on: xink > 0, set: () => { setCombo(""); setXink(xink > 0 ? 0 : 10); } },
-                  { k: "claude", t: tx.wClaude[lang], on: claude !== "none", set: () => { setCombo(""); setClaude(claude !== "none" ? "none" : "team"); setClaudeSeats(Math.max(2, claudeSeats)); } },
+                  ...(priv ? [] : [{ k: "sig", t: tx.wSig[lang], on: xink > 0, set: () => { setCombo(""); setXink(xink > 0 ? 0 : 10); } }]),
+                  { k: "claude", t: tx.wClaude[lang], on: claude !== "none", set: () => { setCombo(""); setClaude(claude !== "none" ? "none" : priv ? "pro" : "team"); if (!priv) setClaudeSeats(Math.max(2, claudeSeats)); } },
                 ].map((c) => <button type="button" key={c.k} aria-pressed={c.on} onClick={c.set}>{c.on ? "✓ " : "+ "}{c.t}</button>)}
               </div>
             </fieldset>
@@ -333,14 +341,14 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
                   {m365s.map((x) => (
                     <label key={x.id} className={m365 === x.id ? "on" : undefined}>
                       <input type="radio" name="m365" checked={m365 === x.id} onChange={() => setM365(x.id)} />
-                      <b>{x.name}</b><small>{x.sub[lang]}</small><span>{m(x.price / 3)} <small>{tx.pUser[lang]}</small></span>
+                      <b>{x.name}</b><small>{x.sub[lang]}</small><span>{m(x.price / 3)} <small>{priv ? tx.pMonth[lang] : tx.pUser[lang]}</small></span>
                     </label>
                   ))}
                 </div>
-                <div className="row"><span>{tx.users[lang]}</span><Stepper value={m365Users} set={(n) => setM365Users(Math.max(1, n))} label={tx.users[lang]} /><em /></div>
+                {!priv && <div className="row"><span>{tx.users[lang]}</span><Stepper value={m365Users} set={(n) => setM365Users(Math.max(1, n))} label={tx.users[lang]} /><em /></div>}
               </fieldset>
             )}
-            {xink > 0 && (
+            {xinkN > 0 && (
               <fieldset>
                 <legend>{tx.sigH[lang]}</legend>
                 <div className="row"><span>{tx.users[lang]}</span><Stepper value={xink} set={(n) => setXink(Math.max(10, n))} label={tx.users[lang]} /><em>{m(p.xink10 / 3)} / {lang === "nl" ? "mnd" : "mo"} {lang === "nl" ? "voor 10" : "for 10"}, +{m(p.xinkExtra / 3)}</em></div>
@@ -351,14 +359,14 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
               <fieldset>
                 <legend>{tx.claudeH[lang]}</legend>
                 <div className="calc-cards pk4">
-                  {claudes.map((x) => (
-                    <label key={x.id} className={claude === x.id ? "on" : undefined}>
-                      <input type="radio" name="claude" checked={claude === x.id} onChange={() => setClaude(x.id)} />
-                      <b>{x.name}</b><small>{x.sub[lang]}</small><span>{m(x.price / 3)} <small>{tx.pUser[lang]}</small></span>
+                  {claudeList.map((x) => (
+                    <label key={x.id} className={cId === x.id ? "on" : undefined}>
+                      <input type="radio" name="claude" checked={cId === x.id} onChange={() => setClaude(x.id)} />
+                      <b>{x.name}</b><small>{x.sub[lang]}</small><span>{m(x.price / 3)} <small>{priv ? tx.pMonth[lang] : tx.pUser[lang]}</small></span>
                     </label>
                   ))}
                 </div>
-                <div className="row"><span>{tx.seats[lang]}</span><Stepper value={seats} set={(n) => setClaudeSeats(Math.max(C?.min ?? 1, n))} label={tx.seats[lang]} /><em /></div>
+                {!priv && <div className="row"><span>{tx.seats[lang]}</span><Stepper value={seats} set={(n) => setClaudeSeats(Math.max(C?.min ?? 1, n))} label={tx.seats[lang]} /><em /></div>}
               </fieldset>
             )}
           </div>

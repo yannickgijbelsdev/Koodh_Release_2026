@@ -4,7 +4,7 @@ export type Preset = {
   m365?: string; m365Users?: number; claude?: string; claudeSeats?: number; xink?: number; adds?: string[];
 };
 type T2 = { en: string; nl: string };
-export const combos: { id: string; name: T2; why: T2; preset: Preset }[] = [
+export const combos: { id: string; name: T2; why: T2; preset: Preset; bizOnly?: boolean }[] = [
   {
     id: "full", name: { en: "The full experience", nl: "De volledige ervaring" },
     why: {
@@ -36,5 +36,6 @@ export const combos: { id: string; name: T2; why: T2; preset: Preset }[] = [
       nl: "Microsoft 365 voor je team, één e-mailhandtekening voor iedereen en Claude om werk uit handen te nemen.",
     },
     preset: { has: "none", m365: "std", m365Users: 10, claude: "team", claudeSeats: 3, xink: 10, adds: [] },
+    bizOnly: true,
   },
 ];

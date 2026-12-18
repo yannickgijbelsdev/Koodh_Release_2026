@@ -730,3 +730,10 @@ html[data-mode="business"] .hdr-biz { display: inline-block; }
 .ai-phone figcaption { text-align: center; margin-top: 12px; }
 @media (max-width: 900px) { .ai { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .ai-points { grid-template-columns: 1fr; } }
+/* Business or private versions of the same content */
+.biz-only, .priv-only { display: contents; }
+html:not([data-mode="business"]) .biz-only, html[data-mode="business"] .priv-only { display: none !important; }
+.priv-note { display: grid; gap: 16px; justify-items: start; padding: 28px; border-radius: 22px; background: #fff; max-width: 720px; }
+.priv-note p { font-size: 17px; line-height: 1.55; }
+html:not([data-mode="business"]) .biz-only-li { display: none !important; }
+.priv-line { display: block; color: var(--soft); font-size: 15px; line-height: 1.55; padding: 4px 0 8px; }

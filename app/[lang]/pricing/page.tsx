@@ -7,6 +7,9 @@ import PageBg from "@/components/PageBg";
 import { Includes, PriceExtras } from "@/components/Prices";
 import CalcButton from "@/components/CalcButton";
 import { ModeSwitch } from "@/components/Mode";
+import { Dual } from "@/components/Dual";
+import { PName } from "@/components/PageBits";
+import { UnitText } from "@/components/Prices";
 import Sla from "@/components/Sla";
 import Split from "@/components/Split";
 import { getLang, meta, type LangProps } from "@/lib/page";
@@ -34,10 +37,10 @@ export default async function Pricing({ params }: LangProps) {
           <ul className="plist">
             {g.items.map((p) => (
               <li key={p.slug} data-in>
-                <h3><Link href={href(lang, `/${g.dir}/${p.slug}`)}>{g.dir === "clara" ? <ClaraLogo product={claraWord(p.slug)} /> : p.name[lang]}</Link></h3>
+                <h3><Link href={href(lang, `/${g.dir}/${p.slug}`)}>{g.dir === "clara" ? <ClaraLogo product={claraWord(p.slug)} /> : <PName p={p} lang={lang} />}</Link></h3>
                 <div>
-                  <ul className="prow">{p.offers.map((o) => <li key={o.name.en}><span>{o.name[lang]}<em>{o.note[lang]}</em>{o.includes && <Includes items={o.includes} lang={lang} />}</span><b>{o.from && (lang === "nl" ? "Vanaf " : "From ")}{o.quote ? (lang === "nl" ? "Prijs op maat" : "Tailored price") : <>{money(monthly(o).amount, lang)} <small>{unit(monthly(o).unit, lang)}</small>{billed(o, lang) && <i>{billed(o, lang)}</i>}</>}</b></li>)}</ul>
-                  {p.extras && <PriceExtras offers={p.extras} lang={lang} title={p.extrasTitle} />}
+                  {p.bizOnly && <p className="priv-only"><span className="priv-line">{p.bizOnly[lang]}</span></p>}<ul className={p.bizOnly ? "prow biz-only-li" : "prow"}>{p.offers.map((o) => <li key={o.name.en} className={o.bizOnly ? "biz-only-li" : undefined}><span>{o.name[lang]}<em><Dual biz={o.note[lang]} priv={o.notePriv?.[lang]} /></em>{o.includes && <Includes items={o.includes} lang={lang} />}</span><b>{o.from && (lang === "nl" ? "Vanaf " : "From ")}{o.quote ? (lang === "nl" ? "Prijs op maat" : "Tailored price") : <>{money(monthly(o).amount, lang)} <small><UnitText u={monthly(o).unit} lang={lang} /></small>{billed(o, lang) && <i>{billed(o, lang)}</i>}</>}</b></li>)}</ul>
+                  {p.extras && !p.bizOnly && <PriceExtras offers={p.extras} lang={lang} title={p.extrasTitle} />}
                 </div>
               </li>
             ))}
