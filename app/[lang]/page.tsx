@@ -4,7 +4,7 @@ import Link from "next/link";
 import ClaraRange from "@/components/ClaraRange";
 import ContactForm from "@/components/ContactForm";
 import Stack from "@/components/Stack";
-import Racks3D from "@/components/Racks3D";
+import Hosting from "@/components/Hosting";
 import Icon from "@/components/Icon";
 import Split from "@/components/Split";
 import { href } from "@/lib/i18n";
@@ -20,11 +20,9 @@ const tx = {
   forgetP: { en: "Manage your website with Clara. Radio stations and broadcasters plan their shows and rundowns in it, and you send newsletters and campaigns from the same place. You take only the Claras you need.", nl: "Met Clara beheer je je website. Radiozenders en broadcasters plannen er hun programma’s en draaiboeken in, en je verstuurt er nieuwsbrieven en campagnes mee. Je neemt alleen de Clara’s die je nodig hebt." },
   range: { en: "The Claras", nl: "De verschillende Clara’s" },
   servH: { en: "The rest of your workday", nl: "De rest van je werkdag" },
-  srvH: { en: "Every site we make runs on our own servers", nl: "Elke site die we maken draait op onze eigen servers" },
-  srvP: { en: "They stand in the Netherlands, with a reserve copy in Belgium. Part of the data we also store with Hetzner in Germany, so your site and files load fast anywhere in the world. If something breaks, we fix it.", nl: "Ze staan in Nederland, met een reservekopie in België. Een deel van de data bewaren we ook bij Hetzner in Duitsland, zodat je site en je bestanden overal ter wereld snel laden. Gaat er iets mis, dan lossen wij het op." },
+  srvH: { en: "Your site runs in Europe, and loads fast everywhere", nl: "Je site draait in Europa, en laadt overal snel" },
+  srvP: { en: "Your site runs on our own servers in the Netherlands, with a reserve copy in Belgium. Images, videos and audio are stored with Hetzner in Germany, so they load fast anywhere in the world. If something breaks, we fix it.", nl: "Je site draait op onze eigen servers in Nederland, met een reservekopie in België. Afbeeldingen, video’s en audio staan bij Hetzner in Duitsland, zodat ze overal ter wereld snel laden. Gaat er iets mis, dan lossen wij het op." },
   srvA: { en: "Websites and hosting", nl: "Websites en hosting" },
-  nl: { en: "Netherlands", nl: "Nederland" }, be: { en: "Belgium", nl: "België" }, de: { en: "Germany · Hetzner", nl: "Duitsland · Hetzner" }, fast: { en: "Fast worldwide", nl: "Snel wereldwijd" },
-  main: { en: "Where your site runs", nl: "Hier draait je site" }, reserve: { en: "Reserve copy", nl: "Reservekopie" },
   work: { en: "Sites people use every day", nl: "Sites die mensen elke dag gebruiken" },
   allWork: { en: "All work", nl: "Al ons werk" },
   tell: { en: "Tell us what you need", nl: "Vertel ons wat je nodig hebt" },
@@ -102,11 +100,7 @@ export default async function Home({ params }: LangProps) {
 
       <section className="wrap servers">
         <div><Split text={tx.srvH[lang]} /><p className="lead">{tx.srvP[lang]}</p><Link className="btn" href={href(lang, "/services/websites")}>{tx.srvA[lang]}<span className="btn-ic"><Icon name="arrow" /></span></Link></div>
-        <div className="servers-3d"><Racks3D />
-          <p className="pin p1"><strong>{tx.nl[lang]}</strong><span>{tx.main[lang]}</span></p>
-          <p className="pin p2"><strong>{tx.be[lang]}</strong><span>{tx.reserve[lang]}</span></p>
-          <p className="pin p3"><strong>{tx.de[lang]}</strong><span>{tx.fast[lang]}</span></p>
-        </div>
+        <Hosting lang={lang} />
       </section>
 
       <Stack lang={lang} />
