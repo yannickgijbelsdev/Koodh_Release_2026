@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
+import { ModeSwitch, VatSync } from "./Mode";
 import { href, type Lang } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -39,13 +40,15 @@ export default function Header({ lang }: { lang: Lang }) {
   return (
     <header className="hdr">
       <div className="wrap hdr-in">
-        <Link href={href(lang)} className="hdr-logo" aria-label={ui.home[lang]}><Logo /></Link>
+        <Link href={href(lang)} className="hdr-logo" aria-label={ui.home[lang]}><Logo /><span className="hdr-biz" aria-hidden="true">Business</span></Link>
         <button className="hdr-menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? ui.close[lang] : ui.menu[lang]}</button>
         <nav id="nav" className={open ? "hdr-nav is-open" : "hdr-nav"} aria-label={ui.menu[lang]}>
           {nav.map((n) => <Link key={n.to} href={href(lang, n.to)} aria-current={here.startsWith(n.to) ? "page" : undefined}>{n.label}</Link>)}
+          <ModeSwitch lang={lang} note={false} className="mode-hdr" />
           <Link href={href(lang, "/contact")} className="btn btn-small">{ui.contact[lang]}</Link>
         </nav>
         <LangSwitch lang={lang} />
+        <VatSync />
       </div>
     </header>
   );

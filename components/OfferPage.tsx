@@ -6,6 +6,7 @@ import FramesDemo from "./FramesDemo";
 import SignatureDemo from "./SignatureDemo";
 import PageBg from "./PageBg";
 import CalcButton from "./CalcButton";
+import { ModeSwitch } from "./Mode";
 import type { Preset } from "./PriceCalc";
 import { PriceCards, PriceExtras } from "./Prices";
 import Split from "./Split";
@@ -55,7 +56,7 @@ export default function OfferPage({ p, dir, lang }: { p: Page; dir: "clara" | "s
       {p.steps && <section className="wrap split"><Split text={tx.how[lang]} /><ol className="steps">{p.steps.map((s) => <li key={s.en} data-in>{s[lang]}</li>)}</ol></section>}
       <section className="cost">
         <div className="wrap">
-          <Split text={tx.price[lang]} />
+          <div className="mode-bar"><Split text={tx.price[lang]} /><ModeSwitch lang={lang} /></div>
           <PriceCards offers={p.offers} lang={lang} />
           {p.extras && <PriceExtras offers={p.extras} lang={lang} title={p.extrasTitle} />}
           <div className="cost-end">

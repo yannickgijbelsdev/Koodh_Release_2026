@@ -4,6 +4,9 @@ import { useMemo, useState } from "react";
 import { href, type Lang } from "@/lib/i18n";
 import { money, prices as p } from "@/lib/prices";
 import { claras } from "@/lib/site";
+import { combos, type Preset } from "@/lib/combos";
+export type { Preset };
+import { ModeSwitch, useMode } from "./Mode";
 
 type Pkg = { id: string; name: string; price: number; from?: boolean; support?: { en: string; nl: string } };
 const pkgs: Pkg[] = [
@@ -42,6 +45,8 @@ const tx = {
   wSig: { en: "E-mail signatures", nl: "Mailhandtekeningen" },
   wClaude: { en: "Claude", nl: "Claude" },
   claraH: { en: "Which Clara do you need?", nl: "Welke Clara heb je nodig?" },
+  ztFree: { en: "Needs ZeroTier: free for private use, up to 10 devices.", nl: "Vereist ZeroTier: gratis voor privégebruik, tot 10 toestellen." },
+  ztBiz: { en: "Needs ZeroTier Essential for businesses: from $18 per month, paid to ZeroTier.", nl: "Vereist ZeroTier Essential voor bedrijven: vanaf $18 per maand, te betalen aan ZeroTier." },
   contentNoSite: { en: "Only with a website by Koodh.", nl: "Alleen bij een website van Koodh." },
   contentFree: { en: "Free with Koodh Extreme Tweak.", nl: "Gratis bij Koodh Extreme Tweak." },
   contentHint: { en: "Free if you pick Koodh Extreme Tweak.", nl: "Gratis als je Koodh Extreme Tweak kiest." },
@@ -143,48 +148,10 @@ const claraAdds = [
   { id: "monitor", name: "Clara Monitor", price: p.claraMonitor },
 ];
 
-export type Preset = {
-  has?: "new" | "have" | "none"; pkg?: string; host?: string; clara?: boolean;
-  m365?: string; m365Users?: number; claude?: string; claudeSeats?: number; xink?: number; adds?: string[];
-};
-type T2 = { en: string; nl: string };
-export const combos: { id: string; name: T2; why: T2; preset: Preset }[] = [
-  {
-    id: "full", name: { en: "The full experience", nl: "De volledige ervaring" },
-    why: {
-      en: "A website, Clara, Microsoft 365 and Claude working together. Microsoft 365 sends your site’s mails to your customers, linked to your website and secure. Claude makes quick changes to your website when you ask, and links your Microsoft 365 to your other tools.",
-      nl: "Een website, Clara, Microsoft 365 en Claude die samenwerken. Microsoft 365 verstuurt de mails van je site naar je klanten, gekoppeld aan je website en veilig. Claude past snel iets aan op je website als je dat vraagt, en maakt koppelingen tussen je Microsoft 365 en je andere programma’s.",
-    },
-    preset: { has: "new", pkg: "plus", host: "go", clara: true, m365: "std", m365Users: 5, claude: "team", claudeSeats: 5, xink: 0, adds: ["campaigns"] },
-  },
-  {
-    id: "radio", name: { en: "Radio and broadcast", nl: "Radio en broadcast" },
-    why: {
-      en: "Your station’s website with Clara Radio for the schedule and rundowns, and Clara Frames for graphics in your livestream.",
-      nl: "De website van je zender met Clara Radio voor programmering en draaiboeken, en Clara Frames voor graphics in je livestream.",
-    },
-    preset: { has: "new", pkg: "pro", host: "go", clara: true, m365: "none", claude: "none", xink: 0, adds: ["radio", "frames"] },
-  },
-  {
-    id: "start", name: { en: "Online fast", nl: "Snel online" },
-    why: {
-      en: "A one-pager with your own e-mail address through Microsoft 365. Small to start, easy to grow.",
-      nl: "Een onepager met je eigen e-mailadres via Microsoft 365. Klein om te starten, makkelijk om uit te breiden.",
-    },
-    preset: { has: "new", pkg: "one", host: "lite", clara: true, m365: "basic", m365Users: 1, claude: "none", xink: 0, adds: [] },
-  },
-  {
-    id: "office", name: { en: "Office without a new website", nl: "Kantoor, zonder nieuwe website" },
-    why: {
-      en: "Microsoft 365 for your team, one e-mail signature for everyone, and Claude to take work off your hands.",
-      nl: "Microsoft 365 voor je team, één e-mailhandtekening voor iedereen en Claude om werk uit handen te nemen.",
-    },
-    preset: { has: "none", m365: "std", m365Users: 10, claude: "team", claudeSeats: 3, xink: 10, adds: [] },
-  },
-];
 
 /** Click-together price estimate: website, hosting, Clara, Microsoft 365, signatures and Claude, or a ready-made combination. */
 export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Preset }) {
+  const mode = useMode();
   const [has, setHas] = useState<"new" | "have" | "none">(preset?.has ?? "new");
   const [pkg, setPkg] = useState(preset?.pkg ?? "pro");
   const [host, setHost] = useState(preset?.host ?? "go");
@@ -261,12 +228,15 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
     ...claraAdds.filter((a) => adds.includes(a.id)).map((a) => a.name),
     M && `Microsoft 365 ${M.name} × ${m365Users}`, xink > 0 && `${lang === "nl" ? "Mailhandtekeningen" : "E-mail signatures"} × ${xink}`, C && `${C.name} × ${seats}`,
   ].filter(Boolean).join(", ");
-  const msg = (lang === "nl" ? "Ik wil graag een offerte voor: " : "I’d like a quote for: ") + summary + ` (${tx.once[lang].toLowerCase()} ${r.fromOnce ? tx.from[lang] + " " : ""}${m(r.once)}, ${tx.month[lang].toLowerCase()} ${m(r.month)}).`;
+  const biz = mode === "business";
+  const v = (n: number) => m(biz ? n : n * 1.21);
+  const who = lang === "nl" ? (biz ? "Als bedrijf, prijzen excl. btw" : "Als particulier, prijzen incl. btw") : biz ? "As a business, prices excl. VAT" : "As a private person, prices incl. VAT";
+  const msg = (lang === "nl" ? "Ik wil graag een offerte voor: " : "I’d like a quote for: ") + summary + ` (${tx.once[lang].toLowerCase()} ${r.fromOnce ? tx.from[lang] + " " : ""}${v(r.once)}, ${tx.month[lang].toLowerCase()} ${v(r.month)}). ${who}.`;
 
   return (
     <section className="calc">
       <div className="wrap">
-        <div className="calc-head"><h2>{tx.h[lang]}</h2><p>{tx.lead[lang]}</p></div>
+        <div className="calc-head"><h2>{tx.h[lang]}</h2><div><p>{tx.lead[lang]}</p><ModeSwitch lang={lang} /></div></div>
         <div className="calc-grid">
           <div className="calc-opts">
             <fieldset>
@@ -352,7 +322,7 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
                 <legend>{tx.claraH[lang]}</legend>
                 <label className={`row clara-row${site ? "" : " off"}`}><input type="checkbox" checked={site && (clara || claraFree)} disabled={!site || claraFree} onChange={(e) => setClara(e.target.checked)} /><span>Clara Content<small>{claraText("Clara Content")[lang]}. {!site ? tx.contentNoSite[lang] : claraFree ? tx.contentFree[lang] : tx.contentHint[lang]}</small></span><em>{!site ? "–" : claraFree ? tx.free[lang] : `${m(p.claraContent / 3)} / ${lang === "nl" ? "mnd" : "mo"}`}</em></label>
                 {claraAdds.map((a) => (
-                  <label className="row clara-row" key={a.id}><input type="checkbox" checked={adds.includes(a.id)} onChange={(e) => setAdds(e.target.checked ? [...adds, a.id] : adds.filter((x) => x !== a.id))} /><span>{a.name}<small>{claraText(a.name)[lang]}</small></span><em>{m(a.price / 3)} / {lang === "nl" ? "mnd" : "mo"}</em></label>
+                  <label className="row clara-row" key={a.id}><input type="checkbox" checked={adds.includes(a.id)} onChange={(e) => setAdds(e.target.checked ? [...adds, a.id] : adds.filter((x) => x !== a.id))} /><span>{a.name}<small>{claraText(a.name)[lang]}{a.id === "monitor" && <> {mode === "business" ? tx.ztBiz[lang] : tx.ztFree[lang]}</>}</small></span><em>{m(a.price / 3)} / {lang === "nl" ? "mnd" : "mo"}</em></label>
                 ))}
               </fieldset>
             )}

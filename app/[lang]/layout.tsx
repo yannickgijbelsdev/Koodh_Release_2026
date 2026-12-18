@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
 import JsonLd from "@/components/JsonLd";
+import { modeScript } from "@/components/Mode";
 import { href, isLang, langs } from "@/lib/i18n";
 import { products, services, site } from "@/lib/site";
 import { ui } from "@/lib/ui";
@@ -38,7 +39,7 @@ export default async function Layout({ children, params }: P & { children: React
     <html lang={lang} suppressHydrationWarning>
       <body>
         {/* Set before the first paint, so content is only hidden for a reveal when scripts run */}
-        <script dangerouslySetInnerHTML={{ __html: "matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('js');" + modeScript }} />
         <a href="#main" className="skip">{ui.skip[lang]}</a>
         <JsonLd data={{
           "@context": "https://schema.org", "@type": "ProfessionalService", "@id": `${site.url}/#org`,

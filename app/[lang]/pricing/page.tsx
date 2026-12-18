@@ -6,6 +6,7 @@ import { href } from "@/lib/i18n";
 import PageBg from "@/components/PageBg";
 import { Includes, PriceExtras } from "@/components/Prices";
 import CalcButton from "@/components/CalcButton";
+import { ModeSwitch } from "@/components/Mode";
 import Sla from "@/components/Sla";
 import Split from "@/components/Split";
 import { getLang, meta, type LangProps } from "@/lib/page";
@@ -26,10 +27,10 @@ export default async function Pricing({ params }: LangProps) {
   const groups = [{ h: "Clara", dir: "clara", items: products }, { h: ui.services[lang], dir: "services", items: services }];
   return (
     <>
-      <section className="hero"><PageBg src={photos.code} /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p><CalcButton lang={lang} /></div></section>
+      <section className="hero"><PageBg src={photos.code} /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p><div className="hero-btns"><CalcButton lang={lang} /><ModeSwitch lang={lang} /></div></div></section>
       {groups.map((g) => (
         <section className="wrap split" key={g.dir}>
-          <Split text={g.h} />
+          <div><Split text={g.h} /><ModeSwitch lang={lang} className="mode-side" /></div>
           <ul className="plist">
             {g.items.map((p) => (
               <li key={p.slug} data-in>

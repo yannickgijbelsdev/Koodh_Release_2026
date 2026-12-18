@@ -96,7 +96,7 @@ export const products: Page[] = [
       { name: { en: "Clara Radio", nl: "Clara Radio" }, amount: p.claraRadio, unit: "quarter", note: { en: "Show schedule, RDS and video endpoints", nl: "Programmaplanning, RDS en video-endpoints" } },
     ],
     extras: [
-      { name: { en: "Clara Monitor", nl: "Clara Monitor" }, amount: p.claraMonitor, unit: "quarter", note: { en: "Keep an eye on your ZeroTier network and devices", nl: "Volg je ZeroTier-netwerk en verbonden toestellen" } },
+      { name: { en: "Clara Monitor", nl: "Clara Monitor" }, amount: p.claraMonitor, unit: "quarter", includes: [{ en: "Needs a ZeroTier network. Free for private, non-commercial use (10 devices, one network). Businesses need ZeroTier Essential, from $18 per month, paid to ZeroTier", nl: "Vereist een ZeroTier-netwerk. Gratis voor privé, niet-commercieel gebruik (10 toestellen, één netwerk). Bedrijven hebben ZeroTier Essential nodig, vanaf $18 per maand, te betalen aan ZeroTier", k: "term" }], note: { en: "Keep an eye on your ZeroTier network and devices", nl: "Volg je ZeroTier-netwerk en verbonden toestellen" } },
     ],
     cta: { en: "See Clara with your own station", nl: "Bekijk Clara met je eigen zender" },
     points: [
@@ -330,8 +330,8 @@ export const services: Page[] = [
     name: { en: "Claude for your team", nl: "Claude voor je team" },
     title: { en: "Claude for your team, connected to the tools you already use.", nl: "Claude voor je team, gekoppeld aan de programma’s die je al gebruikt." },
     lead: {
-      en: "We connect Claude to a tool you already use, so it can look things up or prepare work for you. We did the same for Clara.",
-      nl: "We koppelen Claude aan een programma dat je al gebruikt, zodat het dingen kan opzoeken of werk kan voorbereiden. Voor Clara deden we hetzelfde.",
+      en: "We use AI where it makes your site safer and your day easier: pen testing, AI-ready websites and well-secured connections you can also use from the Claude app on your phone. We did the same for Clara.",
+      nl: "We zetten AI in waar het je site veiliger en je dag makkelijker maakt: pentesten, AI-ready websites en goed beveiligde koppelingen die je ook vanuit de Claude-app op je telefoon gebruikt. Voor Clara deden we hetzelfde.",
     },
     seo: { en: "Connect Claude to your own tools", nl: "Claude koppelen aan je eigen programma’s" },
     seoText: {
@@ -348,9 +348,10 @@ export const services: Page[] = [
     ],
     cta: { en: "Plan a 20-minute call", nl: "Plan een gesprek van 20 minuten" },
     points: [
-      { title: { en: "Finding", nl: "Opzoeken" }, text: { en: "“Which invoices are still open from last month?”", nl: "“Welke facturen van vorige maand staan nog open?”" } },
-      { title: { en: "Preparing", nl: "Voorbereiden" }, text: { en: "“Make a draft quote for this customer.”", nl: "“Maak een conceptofferte voor deze klant.”" } },
-      { title: { en: "Publishing", nl: "Publiceren" }, text: { en: "“Turn these notes into a news item and save it as a draft.”", nl: "“Maak van deze notities een nieuwsbericht en zet het klaar als concept.”" } },
+      { title: { en: "Penetration testing", nl: "Pentesten" }, text: { en: "We use AI to search your website or app for weak spots, so we close them before anyone misuses them.", nl: "We laten AI je website of app afzoeken naar zwakke plekken, zodat we ze dichten voor iemand ze misbruikt." } },
+      { title: { en: "Built AI-ready", nl: "AI-ready gebouwd" }, text: { en: "Your site is built so Claude and search engines read it well, with an MCP connection when you want one.", nl: "Je site is zo gebouwd dat Claude en zoekmachines hem goed lezen, met een MCP-koppeling als je dat wilt." } },
+      { title: { en: "Well-secured connections", nl: "Goed beveiligde koppelingen" }, text: { en: "Our MCP connectors only reach what they need, sign in with your own account and are simple to use.", nl: "Onze MCP-koppelingen kunnen alleen aan wat nodig is, melden aan met je eigen account en zijn eenvoudig in gebruik." } },
+      { title: { en: "On the go", nl: "Onderweg" }, text: { en: "Away from your PC? In the Claude app on your phone: “Put the news about Saturday on the site as a draft.”", nl: "Even niet achter je pc? In de Claude-app op je telefoon: “Zet het nieuws over zaterdag als concept op de site.”" } },
     ],
     steps: [
       { en: "We call for 20 minutes and pick one task that comes back every week. You know how many hours it takes before we start.", nl: "We bellen 20 minuten en kiezen één taak die elke week terugkomt. Je weet hoeveel uur het vraagt voordat we beginnen." },
