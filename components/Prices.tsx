@@ -9,12 +9,14 @@ const tx = {
 
 /** The main prices of one page: name, amount, what it is billed per, what you get. */
 export function PriceCards({ offers, lang }: { offers: Offer[]; lang: Lang }) {
+  const anyFrom = offers.some((o) => o.from);
   return (
     <ul className="pcards">
       {offers.map((o) => (
         <li key={o.name.en} data-in>
           <h3>{o.name[lang]}</h3>
-          <p className="amount"><span>{o.from && <small>{tx.from[lang]} </small>}{money(monthly(o).amount, lang)}</span></p>
+          {anyFrom && <p className="from-l">{o.from ? tx.from[lang] : "\u00a0"}</p>}
+          <p className="amount"><span>{money(monthly(o).amount, lang)}</span></p>
           <p className="per">{unit(monthly(o).unit, lang)}</p>
           {billed(o, lang) && <p className="billed">{billed(o, lang)}</p>}
           {o.note[lang] && <p className="what">{o.note[lang]}</p>}

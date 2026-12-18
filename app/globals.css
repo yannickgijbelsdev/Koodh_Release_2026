@@ -560,3 +560,4 @@ button { cursor: pointer; }
 .pcards .incl li { color: rgba(255, 255, 255, .88); }
 .pcards .incl li::before { color: var(--sky); }
 .prow .incl li { color: var(--soft); font-weight: 400; } .prow .incl li::before { color: var(--blue); }
+.pcards .from-l { margin-top: 18px; margin-bottom: -14px; font-size: 14px; color: var(--sky); }

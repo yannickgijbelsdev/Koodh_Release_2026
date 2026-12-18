@@ -15,6 +15,7 @@ export const prices = {
   // Websites, one-off
   siteNonProfit: 350,
   siteBusiness: 1950,
+  sitePlus: 3500,
   siteAllIn: 5500,
   sitePage: 50,
   siteFeature: 100,

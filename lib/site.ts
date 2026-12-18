@@ -174,21 +174,30 @@ export const services: Page[] = [
       nl: `Websites en webshops op maat, vanaf nul ontworpen en gebouwd door Koodh, vanaf € ${p.siteNonProfit}. Met hosting, updates en back-ups.`,
     },
     offers: [
-      { name: { en: "Website Non-Profit", nl: "Website Non-Profit" }, amount: p.siteNonProfit, unit: "once", note: { en: `A basic site for clubs and non-profits with a few standard pages: home, about and contact with a form. Every extra page is development work, at ${money(p.customHour, "en")} per hour. Proof of non-profit status required`, nl: `Een basiswebsite voor verenigingen en vzw’s met enkele standaardpagina’s: home, over ons en contact met formulier. Elke extra pagina is ontwikkelwerk, aan ${money(p.customHour, "nl")} per uur. Een bewijs van non-profit is vereist` } },
-      { name: { en: "Website Business", nl: "Website Business" }, amount: p.siteBusiness, unit: "once", note: { en: "Home, about, team, contact with a form and search, with the option to add a simple webshop", nl: "Home, over ons, team, contact met formulier en een zoekfunctie, met de mogelijkheid om er een eenvoudige webshop bij te nemen" } },
+      { name: { en: "Koodh Club", nl: "Koodh Club" }, amount: p.siteNonProfit, unit: "once", note: { en: `Website for clubs and non-profits: a basic site with a few standard pages: home, about and contact with a form. Every extra page is development work, at ${money(p.customHour, "en")} per hour. Proof of non-profit status required`, nl: `Website voor verenigingen en vzw’s: een basissite met enkele standaardpagina’s: home, over ons en contact met formulier. Elke extra pagina is ontwikkelwerk, aan ${money(p.customHour, "nl")} per uur. Een bewijs van non-profit is vereist` } },
+      { name: { en: "Koodh Pro", nl: "Koodh Pro" }, amount: p.siteBusiness, unit: "once", note: { en: "Business website: home, about, team, contact with a form and search, with the option to add a simple webshop", nl: "Bedrijfswebsite: home, over ons, team, contact met formulier en een zoekfunctie, met de mogelijkheid om er een eenvoudige webshop bij te nemen" } },
       {
-        name: { en: "Website All-in", nl: "Website All-in" }, amount: p.siteAllIn, unit: "once", from: true,
-        note: { en: "Everything in Website Business, designed to measure, with up to 15 pages and 3 custom features. More pages or features are billed as custom development. Plus:", nl: "Alles van de Website Business, op maat ontworpen, met tot 15 pagina’s en 3 functies op maat. Meer pagina’s of functies rekenen we als maatwerk. Daarbovenop:" },
+        name: { en: "Koodh Plus", nl: "Koodh Plus" }, amount: p.sitePlus, unit: "once",
+        note: { en: "Everything in Koodh Pro, on our standard pages. Plus:", nl: "Alles van Koodh Pro, op onze standaardpagina’s. Daarbovenop:" },
         includes: [
           { en: `Website support contract included for the first year, then ${money(p.supportWebsite / 3, "en")} per month`, nl: `Supportcontract website het eerste jaar inbegrepen, daarna ${money(p.supportWebsite / 3, "nl")} per maand` },
-          { en: "A Claude MCP connection to your website: change things on the go by asking Claude. Requires a Claude subscription", nl: "Een MCP-koppeling met Claude: pas onderweg dingen aan op je website door het aan Claude te vragen. Vereist wel een Claude-abonnement" },
-          { en: "Higher priority: your e-mails go to the front of the queue", nl: "Hogere prioriteit: je mails komen automatisch vooraan in de rij" },
+          { en: "A Claude MCP connection to your website. Requires a Claude subscription", nl: "Een MCP-koppeling met Claude voor je website. Vereist wel een Claude-abonnement" },
+          { en: "Higher priority for your e-mails", nl: "Hogere prioriteit bij je mails" },
+        ],
+      },
+      {
+        name: { en: "Koodh Signature", nl: "Koodh Signature" }, amount: p.siteAllIn, unit: "once", from: true,
+        note: { en: "Our top package, for a site that looks like nobody else’s. More pages or features are billed as custom development.", nl: "Ons topaanbod, voor een site die op niemand anders lijkt. Meer pagina’s of functies rekenen we als maatwerk." },
+        includes: [
+          { en: "Fully designed to measure, no template", nl: "Volledig op maat ontworpen, geen sjabloon" },
+          { en: "Up to 15 pages and 3 custom features", nl: "Tot 15 pagina’s en 3 functies op maat" },
+          { en: `Everything in Koodh Plus: website support for the first year (then ${money(p.supportWebsite / 3, "en")} per month), the Claude MCP connection and higher priority`, nl: `Alles van Koodh Plus: het eerste jaar supportcontract website (daarna ${money(p.supportWebsite / 3, "nl")} per maand), de MCP-koppeling met Claude en hogere prioriteit` },
         ],
       },
     ],
     extrasTitle: { en: "Hosting and extras", nl: "Hosting en extra’s" },
     extras: [
-      { name: { en: "Hosting Basic", nl: "Hosting Basic" }, amount: p.hostingBasic, unit: "quarter", note: { en: "On our own servers in Veghel, with a copy in Belgium and uploads from Germany", nl: "Op onze eigen servers in Veghel, met een kopie in België en uploads vanuit Duitsland" } },
+      { name: { en: "Koodh Lite", nl: "Koodh Lite" }, amount: p.hostingBasic, unit: "quarter", note: { en: "On our own servers in Veghel, with a copy in Belgium and uploads from Germany", nl: "Op onze eigen servers in Veghel, met een kopie in België en uploads vanuit Duitsland" } },
       { name: { en: "Koodh to Go", nl: "Koodh to Go" }, amount: p.hostingStandard, unit: "quarter", note: { en: "A server that keeps your website fast. It does not scale with the number of visitors", nl: "Een server die ervoor zorgt dat je website snel laadt. Hij schaalt niet mee met het aantal bezoekers" } },
       { name: { en: "Koodh Extreme Tweak", nl: "Koodh Extreme Tweak" }, amount: p.hostingPerformance, unit: "quarter", from: true, note: { en: "Scales with what your website needs", nl: "Schaalt mee met wat je website nodig heeft" } },
       { name: { en: "Webshop module", nl: "Webshopmodule" }, amount: p.siteShop, unit: "once", note: { en: "", nl: "" } },
