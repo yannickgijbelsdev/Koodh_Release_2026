@@ -1,6 +1,7 @@
 import type { Lang } from "@/lib/i18n";
 import { money, prices as p, unit } from "@/lib/prices";
 import { sla } from "@/lib/sla";
+import SlaHow from "./SlaHow";
 
 const tx = {
   h: { en: "Our SLA: what you can count on", nl: "Onze SLA: waar je op kunt rekenen" },
@@ -14,7 +15,7 @@ const tx = {
   ],
   reach: { en: "Support by e-mail", nl: "Support via mail" },
   whatH: { en: "What is in it", nl: "Wat zit erin" },
-  howH: { en: "How it works when something breaks", nl: "Zo werkt het bij een storing" },
+  howH: { en: "What we do when something breaks", nl: "Wat we doen bij een storing" },
   contracts: [
     {
       name: { en: "Hosting support contract", nl: "Supportcontract hosting" },
@@ -35,17 +36,6 @@ const tx = {
         { en: "Priority for questions and problems", nl: "Voorrang bij vragen of problemen" },
       ],
     },
-  ],
-  steps: [
-    { en: "Our monitoring sees it, or you mail us.", nl: "Onze monitoring ziet het, of je mailt ons." },
-    { en: "If your site is down, Belgium takes over with the reserve copy.", nl: "Ligt je site plat, dan neemt België het over met de reservekopie." },
-    { en: `We are on it ${sla.incident.en}.`, nl: `We zijn er ${sla.incident.nl} mee bezig.` },
-    { en: "We fix the Netherlands, and your site runs from Veghel again.", nl: "We zetten Nederland weer recht, en je site draait weer vanuit Veghel." },
-  ],
-  extraH: { en: "Without a contract", nl: "Zonder contract" },
-  extra: [
-    { name: { en: "Remote support", nl: "Ondersteuning op afstand" }, amount: p.remoteHour },
-    { name: { en: "Urgent visit on site", nl: "Spoedinterventie op locatie" }, amount: p.onsiteHour },
   ],
 };
 
@@ -70,12 +60,8 @@ export default function Sla({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ul>
-            <p className="sla-extra"><span>{tx.extraH[lang]}:</span> {tx.extra.map((e, n) => <span key={e.name.en}>{n > 0 && " · "}{e.name[lang]} {money(e.amount, lang)} {unit("hour", lang)}</span>)}</p>
           </div>
-          <div>
-            <h3>{tx.howH[lang]}</h3>
-            <ol className="sla-steps">{tx.steps.map((s) => <li key={s.en}>{s[lang]}</li>)}</ol>
-          </div>
+          <SlaHow lang={lang} title={tx.howH[lang]} />
         </div>
       </div>
     </section>
