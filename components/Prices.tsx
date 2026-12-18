@@ -1,4 +1,4 @@
-import type { Lang } from "@/lib/i18n";
+import type { Lang, T } from "@/lib/i18n";
 import { money, unit } from "@/lib/prices";
 import type { Offer } from "@/lib/site";
 
@@ -24,10 +24,10 @@ export function PriceCards({ offers, lang }: { offers: Offer[]; lang: Lang }) {
 }
 
 /** Smaller add-ons as a two-column list: name left, price right. */
-export function PriceExtras({ offers, lang }: { offers: Offer[]; lang: Lang }) {
+export function PriceExtras({ offers, lang, title }: { offers: Offer[]; lang: Lang; title?: T }) {
   return (
     <div className="pextras">
-      <h3>{tx.extras[lang]}</h3>
+      <h3>{(title ?? tx.extras)[lang]}</h3>
       <ul>
         {offers.map((o) => (
           <li key={o.name.en}>

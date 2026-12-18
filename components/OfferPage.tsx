@@ -42,10 +42,9 @@ export default function OfferPage({ p, dir, lang }: { p: Page; dir: "clara" | "s
         <div className="wrap">
           <Split text={tx.price[lang]} />
           <PriceCards offers={p.offers} lang={lang} />
-          {p.extras && <PriceExtras offers={p.extras} lang={lang} />}
+          {p.extras && <PriceExtras offers={p.extras} lang={lang} title={p.extrasTitle} />}
           <div className="cost-end">
             <Link className="btn" href={contact}>{p.cta[lang]}</Link>
-            <p className="small">{ui.vat[lang]}</p>
           </div>
         </div>
       </section>

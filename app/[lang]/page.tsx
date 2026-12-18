@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ClaraRange from "@/components/ClaraRange";
 import ContactForm from "@/components/ContactForm";
+import Stack from "@/components/Stack";
 import Racks3D from "@/components/Racks3D";
 import Icon from "@/components/Icon";
 import Split from "@/components/Split";
@@ -12,7 +13,7 @@ import { cases, products, services, site, startsAt } from "@/lib/site";
 import { ui } from "@/lib/ui";
 
 const tx = {
-  kicker: { en: "Websites and our own software, Clara, for radio stations, live events, businesses and private clients.", nl: "Websites en eigen software, Clara, voor radiozenders, live-evenementen, bedrijven en particulieren." },
+  kicker: { en: "Websites, web apps and our own software, for businesses and private clients.", nl: "Websites, web apps en eigen software, voor bedrijven en particulieren." },
   h: { en: "Web apps built for your business, or just for you", nl: "Web apps op maat van je bedrijf, of gewoon voor jou" },
   cta: { en: "Discover Clara", nl: "Ontdek Clara" },
   forget: { en: "One Clara for your website, your broadcast and your newsletters", nl: "Eén Clara voor je website, je uitzending en je nieuwsbrieven" },
@@ -49,7 +50,7 @@ export default async function Home({ params }: LangProps) {
         <Image src="/img/work/grk-studio.jpg" alt="" fill priority sizes="100vw" className="bg" />
         <div className="hero-pattern" aria-hidden="true" />
         <div className="hero-copy">
-          <p className="kicker"><Icon name="spark" />{tx.kicker[lang]}</p>
+          <p className="kicker">{tx.kicker[lang]}</p>
           <Split as="h1" now text={tx.h[lang]} />
           <Link className="btn btn-light" href={href(lang, "/clara")}>{tx.cta[lang]}<span className="btn-ic"><Icon name="arrow" /></span></Link>
         </div>
@@ -82,6 +83,8 @@ export default async function Home({ params }: LangProps) {
         <h3 className="crange-h">{tx.range[lang]}</h3>
         <ClaraRange lang={lang} />
       </section>
+
+      <Stack lang={lang} />
 
       <section className="frame panel">
         <Image src="/img/work/servers.jpg" alt="" fill sizes="100vw" className="bg" />

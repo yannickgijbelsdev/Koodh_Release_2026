@@ -32,14 +32,14 @@ export default async function Pricing({ params }: LangProps) {
                 <h3><Link href={href(lang, `/${g.dir}/${p.slug}`)}>{p.name[lang]}</Link></h3>
                 <div>
                   <ul className="prow">{p.offers.map((o) => <li key={o.name.en}><span>{o.name[lang]}<em>{o.note[lang]}</em></span><b>{o.from && (lang === "nl" ? "Vanaf " : "From ")}{money(o.amount, lang)} <small>{unit(o.unit, lang)}</small></b></li>)}</ul>
-                  {p.extras && <PriceExtras offers={p.extras} lang={lang} />}
+                  {p.extras && <PriceExtras offers={p.extras} lang={lang} title={p.extrasTitle} />}
                 </div>
               </li>
             ))}
           </ul>
         </section>
       ))}
-      <section className="wrap end"><p>{ui.vat[lang]}</p><Link className="btn" href={href(lang, "/contact")}>{tx.ask[lang]}</Link></section>
+      <section className="wrap end"><Link className="btn" href={href(lang, "/contact")}>{tx.ask[lang]}</Link></section>
     </>
   );
 }

@@ -14,7 +14,6 @@ export const ui = {
   contact: { en: "Contact", nl: "Contact" },
   signIn: { en: "Sign in to Clara", nl: "Inloggen op Clara" },
   example: { en: "Example content", nl: "Voorbeeldinhoud" },
-  vat: { en: "Prices exclude VAT where it applies.", nl: "Prijzen zijn exclusief btw, indien van toepassing." },
   readStory: { en: "Read the story", nl: "Lees het verhaal" },
   visit: { en: "Visit the site", nl: "Bekijk de site" },
 } satisfies Record<string, T>;

@@ -413,3 +413,24 @@ button { cursor: pointer; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .demo, .d-run, .d-third { transform: none !important; }
 }
+
+/* ---------- What we build with: four layers on one line ---------- */
+.stack { position: relative; display: grid; gap: 12px; }
+.stack-line { position: absolute; z-index: 2; left: 41px; top: 40px; bottom: 40px; width: 2px; background: linear-gradient(var(--sky), var(--blue)); border-radius: 2px; }
+.stack-line i { position: absolute; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 0 4px rgba(91, 124, 255, .2), 0 0 18px var(--glow); opacity: 0; }
+.stack.in .stack-line i { animation: packet 4.8s var(--ease) infinite; }
+.stack.in .stack-line i:nth-child(2) { animation-delay: 1.6s; animation-direction: reverse; background: #fff; box-shadow: 0 0 0 4px rgba(62, 91, 184, .25), 0 0 14px var(--blue); }
+.stack.in .stack-line i:nth-child(3) { animation-delay: 3.2s; }
+@keyframes packet { 0% { top: 0; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+.layer { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding: 22px 26px 22px 16px; border-radius: 22px; background: #fff; transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--n) * .12s); }
+.js .stack:not(.in) .layer { opacity: 0; transform: translateX(-24px) translateY(12px); }
+.node { position: relative; z-index: 3; justify-self: center; margin-top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--blue); }
+.stack.in .node { animation: ping 4.8s ease-out infinite; animation-delay: calc(var(--n) * 1.2s + .4s); }
+@keyframes ping { 0%, 12% { box-shadow: 0 0 0 0 rgba(91, 124, 255, .55); background: var(--glow); } 30% { box-shadow: 0 0 0 14px rgba(91, 124, 255, 0); background: #fff; } 100% { box-shadow: 0 0 0 0 rgba(91, 124, 255, 0); } }
+.layer .role { font-size: 13px; font-weight: 500; color: var(--blue); }
+.layer .tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 8px; }
+.layer .tools b { padding: 5px 12px; border-radius: 999px; background: var(--bg); font-size: 15px; font-weight: 600; transition: background .4s, color .4s; }
+.layer:hover .tools b { background: var(--deep); color: #fff; }
+.layer .what { color: var(--soft); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .stack.in .stack-line i, .stack.in .node { animation: none; } }
+.stack-sec .lead { margin-top: 18px; }

@@ -30,6 +30,7 @@ export type Page = {
   offers: Offer[];
   /** Smaller add-ons, listed under the main prices. */
   extras?: Offer[];
+  extrasTitle?: T;
   cta: T;
   points: { title: T; text: T }[];
   steps?: T[];
@@ -176,9 +177,12 @@ export const services: Page[] = [
       { name: { en: "Website Non-Profit", nl: "Website Non-Profit" }, amount: p.siteNonProfit, unit: "once", note: { en: "For clubs and non-profits: home, about and a contact page with a form", nl: "Voor verenigingen en vzw’s: home, over ons en een contactpagina met formulier" } },
       { name: { en: "Website Business", nl: "Website Business" }, amount: p.siteBusiness, unit: "once", note: { en: "Home, about, team, contact with a form, and search", nl: "Home, over ons, team, contact met formulier en een zoekfunctie" } },
       { name: { en: "Website All-in", nl: "Website All-in" }, amount: p.siteAllIn, unit: "once", note: { en: "Fully custom, with no limit on pages or features", nl: "Volledig op maat, zonder limiet op pagina’s of functies" } },
-      { name: { en: "Hosting", nl: "Hosting" }, amount: p.hostingBasic, unit: "quarter", from: true, note: { en: `In the Netherlands and Belgium. Standard €${p.hostingStandard}, Performance €${p.hostingPerformance}`, nl: `In Nederland en België. Standard € ${p.hostingStandard}, Performance € ${p.hostingPerformance}` } },
     ],
+    extrasTitle: { en: "Hosting and extras", nl: "Hosting en extra’s" },
     extras: [
+      { name: { en: "Hosting Basic", nl: "Hosting Basic" }, amount: p.hostingBasic, unit: "quarter", note: { en: "On our servers in the Netherlands and Belgium", nl: "Op onze servers in Nederland en België" } },
+      { name: { en: "Hosting Standard", nl: "Hosting Standard" }, amount: p.hostingStandard, unit: "quarter", note: { en: "", nl: "" } },
+      { name: { en: "Hosting Performance", nl: "Hosting Performance" }, amount: p.hostingPerformance, unit: "quarter", note: { en: "", nl: "" } },
       { name: { en: "Webshop module", nl: "Webshopmodule" }, amount: p.siteShop, unit: "once", note: { en: "", nl: "" } },
       { name: { en: "Extra language", nl: "Extra taal" }, amount: p.siteLanguage, unit: "once", note: { en: "", nl: "" } },
       { name: { en: "News or blog module", nl: "Nieuws- of blogmodule" }, amount: p.siteNews, unit: "once", note: { en: "", nl: "" } },
