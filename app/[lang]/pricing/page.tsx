@@ -4,7 +4,7 @@ import Link from "next/link";
 import ClaraLogo, { claraWord } from "@/components/ClaraLogo";
 import { href } from "@/lib/i18n";
 import PageBg from "@/components/PageBg";
-import { PriceExtras } from "@/components/Prices";
+import { Includes, PriceExtras } from "@/components/Prices";
 import Sla from "@/components/Sla";
 import Split from "@/components/Split";
 import { getLang, meta, type LangProps } from "@/lib/page";
@@ -34,7 +34,7 @@ export default async function Pricing({ params }: LangProps) {
               <li key={p.slug} data-in>
                 <h3><Link href={href(lang, `/${g.dir}/${p.slug}`)}>{g.dir === "clara" ? <ClaraLogo product={claraWord(p.slug)} /> : p.name[lang]}</Link></h3>
                 <div>
-                  <ul className="prow">{p.offers.map((o) => <li key={o.name.en}><span>{o.name[lang]}<em>{o.note[lang]}</em>{o.includes && <ul className="incl">{o.includes.map((i) => <li key={i.en}>{i[lang]}</li>)}</ul>}</span><b>{o.from && (lang === "nl" ? "Vanaf " : "From ")}{o.quote ? (lang === "nl" ? "Prijs op maat" : "Tailored price") : <>{money(monthly(o).amount, lang)} <small>{unit(monthly(o).unit, lang)}</small>{billed(o, lang) && <i>{billed(o, lang)}</i>}</>}</b></li>)}</ul>
+                  <ul className="prow">{p.offers.map((o) => <li key={o.name.en}><span>{o.name[lang]}<em>{o.note[lang]}</em>{o.includes && <Includes items={o.includes} lang={lang} />}</span><b>{o.from && (lang === "nl" ? "Vanaf " : "From ")}{o.quote ? (lang === "nl" ? "Prijs op maat" : "Tailored price") : <>{money(monthly(o).amount, lang)} <small>{unit(monthly(o).unit, lang)}</small>{billed(o, lang) && <i>{billed(o, lang)}</i>}</>}</b></li>)}</ul>
                   {p.extras && <PriceExtras offers={p.extras} lang={lang} title={p.extrasTitle} />}
                 </div>
               </li>

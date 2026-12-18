@@ -18,7 +18,9 @@ export const site = {
   } as T,
 };
 
-export type Offer = { name: T; amount: number; unit: Unit; from?: boolean; note: T; includes?: T[]; quote?: boolean };
+/** One line in a package: included (default), not included ("no") or for a limited time / later ("term"). */
+export type Inc = T & { k?: "no" | "term" };
+export type Offer = { name: T; amount: number; unit: Unit; from?: boolean; note: T; includes?: Inc[]; quote?: boolean };
 export type Page = {
   slug: string;
   topic: string;
@@ -174,15 +176,34 @@ export const services: Page[] = [
       nl: `Websites en webshops op maat, vanaf nul ontworpen en gebouwd door Koodh, vanaf € ${p.siteNonProfit}. Met hosting, updates en back-ups.`,
     },
     offers: [
-      { name: { en: "Koodh Club", nl: "Koodh Club" }, amount: p.siteNonProfit, unit: "once", note: { en: `Website for clubs and non-profits: a basic site with a few standard pages: home, about and contact with a form. Every extra page is development work, at ${money(p.customHour, "en")} per hour. Proof of non-profit status required. No standard support, and none at the weekend`, nl: `Website voor verenigingen en vzw’s: een basissite met enkele standaardpagina’s: home, over ons en contact met formulier. Elke extra pagina is ontwikkelwerk, aan ${money(p.customHour, "nl")} per uur. Een bewijs van non-profit is vereist. Geen standaard support, en niet in het weekend` } },
-      { name: { en: "Koodh Pro", nl: "Koodh Pro" }, amount: p.siteBusiness, unit: "once", note: { en: "Business website: home, about, team, contact with a form and search, with the option to add a simple webshop. Includes support on working days, not at the weekend", nl: "Bedrijfswebsite: home, over ons, team, contact met formulier en een zoekfunctie, met de mogelijkheid om er een eenvoudige webshop bij te nemen. Met support op werkdagen, niet in het weekend" } },
+      {
+        name: { en: "Koodh Club", nl: "Koodh Club" }, amount: p.siteNonProfit, unit: "once",
+        note: { en: "Website for clubs and non-profits. Proof of non-profit status required.", nl: "Website voor verenigingen en vzw’s. Een bewijs van non-profit is vereist." },
+        includes: [
+          { en: "A few standard pages: home, about and contact with a form", nl: "Enkele standaardpagina’s: home, over ons en contact met formulier" },
+          { en: `Extra pages as development work, at ${money(p.customHour, "en")} per hour`, nl: `Extra pagina’s als ontwikkelwerk, aan ${money(p.customHour, "nl")} per uur`, k: "term" },
+          { en: "No standard support", nl: "Geen standaard support", k: "no" },
+          { en: "No support at the weekend", nl: "Geen support in het weekend", k: "no" },
+        ],
+      },
+      {
+        name: { en: "Koodh Pro", nl: "Koodh Pro" }, amount: p.siteBusiness, unit: "once",
+        note: { en: "Business website for companies and self-employed people.", nl: "Bedrijfswebsite voor bedrijven en zelfstandigen." },
+        includes: [
+          { en: "Home, about, team, contact with a form and search", nl: "Home, over ons, team, contact met formulier en zoekfunctie" },
+          { en: "Support on working days", nl: "Support op werkdagen" },
+          { en: "A simple webshop can be added later", nl: "Later uit te breiden met een eenvoudige webshop", k: "term" },
+          { en: "No support at the weekend", nl: "Geen support in het weekend", k: "no" },
+        ],
+      },
       {
         name: { en: "Koodh Plus", nl: "Koodh Plus" }, amount: p.sitePlus, unit: "once",
         note: { en: "Everything in Koodh Pro, on our standard pages. Plus:", nl: "Alles van Koodh Pro, op onze standaardpagina’s. Daarbovenop:" },
         includes: [
-          { en: `Website support contract included for the first year, also at the weekend, then ${money(p.supportWebsite / 3, "en")} per month`, nl: `Supportcontract website het eerste jaar inbegrepen, ook in het weekend, daarna ${money(p.supportWebsite / 3, "nl")} per maand` },
+          { en: "Support also at the weekend", nl: "Support ook in het weekend" },
           { en: "A Claude MCP connection to your website. Requires a Claude subscription", nl: "Een MCP-koppeling met Claude voor je website. Vereist wel een Claude-abonnement" },
           { en: "Higher priority for your e-mails", nl: "Hogere prioriteit bij je mails" },
+          { en: `Website support contract for the first year, then ${money(p.supportWebsite / 3, "en")} per month`, nl: `Supportcontract website het eerste jaar inbegrepen, daarna ${money(p.supportWebsite / 3, "nl")} per maand`, k: "term" },
         ],
       },
       {
@@ -191,16 +212,25 @@ export const services: Page[] = [
         includes: [
           { en: "Fully designed to measure, no template", nl: "Volledig op maat ontworpen, geen sjabloon" },
           { en: "Up to 15 pages and 3 custom features", nl: "Tot 15 pagina’s en 3 functies op maat" },
-          { en: `3 years of website support included, also at the weekend (then ${money(p.supportWebsite / 3, "en")} per month)`, nl: `3 jaar supportcontract website inbegrepen, ook in het weekend (daarna ${money(p.supportWebsite / 3, "nl")} per maand)` },
-          { en: "The Claude MCP connection and higher priority, as in Koodh Plus", nl: "De MCP-koppeling met Claude en hogere prioriteit, zoals bij Koodh Plus" },
+          { en: "Support also at the weekend, Claude MCP connection and higher priority", nl: "Support ook in het weekend, MCP-koppeling met Claude en hogere prioriteit" },
+          { en: `Website support contract for 3 years, then ${money(p.supportWebsite / 3, "en")} per month`, nl: `3 jaar supportcontract website inbegrepen, daarna ${money(p.supportWebsite / 3, "nl")} per maand`, k: "term" },
         ],
       },
     ],
     extrasTitle: { en: "Hosting and extras", nl: "Hosting en extra’s" },
     extras: [
-      { name: { en: "Koodh Lite", nl: "Koodh Lite" }, amount: p.hostingBasic, unit: "quarter", note: { en: "Hosting for a smaller site on our own servers in Veghel. You get an SSL certificate we renew automatically, a reserve copy in Belgium in case something goes wrong, and your images, videos and audio loading from Germany", nl: "Hosting voor een kleinere site op onze eigen servers in Veghel. Je krijgt een SSL-certificaat dat we automatisch verlengen, een reservekopie in België voor als er iets misloopt, en je afbeeldingen, video’s en audio laden vanuit Duitsland" } },
-      { name: { en: "Koodh to Go", nl: "Koodh to Go" }, amount: p.hostingStandard, unit: "quarter", note: { en: "A server that keeps your website fast. It does not scale with the number of visitors", nl: "Een server die ervoor zorgt dat je website snel laadt. Hij schaalt niet mee met het aantal bezoekers" } },
-      { name: { en: "Koodh Extreme Tweak", nl: "Koodh Extreme Tweak" }, amount: p.hostingPerformance, unit: "quarter", from: true, note: { en: "Scales with what your website needs", nl: "Schaalt mee met wat je website nodig heeft" } },
+      { name: { en: "Koodh Lite", nl: "Koodh Lite" }, amount: p.hostingBasic, unit: "quarter", note: { en: "Hosting for a smaller site on our own servers in Veghel", nl: "Hosting voor een kleinere site op onze eigen servers in Veghel" }, includes: [
+        { en: "A backup every day", nl: "Elke dag een back-up" }, { en: "SSL certificate, renewed automatically", nl: "SSL-certificaat, automatisch verlengd" }, { en: "Reserve copy in Belgium", nl: "Reservekopie in België" }, { en: "Images, videos and audio load from Germany", nl: "Afbeeldingen, video’s en audio laden vanuit Duitsland" },
+        { en: "Does not scale with the number of visitors", nl: "Schaalt niet mee met het aantal bezoekers", k: "no" },
+      ] },
+      { name: { en: "Koodh to Go", nl: "Koodh to Go" }, amount: p.hostingStandard, unit: "quarter", note: { en: "A server that keeps your website fast", nl: "Een server die ervoor zorgt dat je website snel laadt" }, includes: [
+        { en: "A backup every hour", nl: "Elk uur een back-up" }, { en: "SSL certificate, renewed automatically", nl: "SSL-certificaat, automatisch verlengd" }, { en: "Reserve copy in Belgium", nl: "Reservekopie in België" }, { en: "Images, videos and audio load from Germany", nl: "Afbeeldingen, video’s en audio laden vanuit Duitsland" },
+        { en: "Does not scale with the number of visitors", nl: "Schaalt niet mee met het aantal bezoekers", k: "no" },
+      ] },
+      { name: { en: "Koodh Extreme Tweak", nl: "Koodh Extreme Tweak" }, amount: p.hostingPerformance, unit: "quarter", from: true, note: { en: "For busy sites: the price follows what your website needs", nl: "Voor drukke sites: de prijs volgt wat je website nodig heeft" }, includes: [
+        { en: "Scales with the number of visitors", nl: "Schaalt mee met het aantal bezoekers" },
+        { en: "A backup every hour", nl: "Elk uur een back-up" }, { en: "SSL certificate, renewed automatically", nl: "SSL-certificaat, automatisch verlengd" }, { en: "Reserve copy in Belgium", nl: "Reservekopie in België" }, { en: "Images, videos and audio load from Germany", nl: "Afbeeldingen, video’s en audio laden vanuit Duitsland" },
+      ] },
       { name: { en: "Webshop module", nl: "Webshopmodule" }, amount: p.siteShop, unit: "once", note: { en: "", nl: "" } },
       { name: { en: "Extra language", nl: "Extra taal" }, amount: p.siteLanguage, unit: "once", note: { en: "", nl: "" } },
       { name: { en: "News or blog module", nl: "Nieuws- of blogmodule" }, amount: p.siteNews, unit: "once", note: { en: "", nl: "" } },
