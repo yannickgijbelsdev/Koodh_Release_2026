@@ -30,7 +30,6 @@ export const prices = {
   supportWebsite: 120,
   supportHosting: 105,
   monitoring: 12,
-  onsiteHour: 110,
   domainBe: 15,
   // Microsoft 365, per user per quarter
   m365Basic: 20.03,

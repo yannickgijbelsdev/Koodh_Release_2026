@@ -44,8 +44,8 @@ const cases: Case[] = [
 
 const tx = {
   note: {
-    en: `No support contract? We still help, remotely at ${money(p.remoteHour, "en")} per hour or on site at ${money(p.onsiteHour, "en")} per hour.`,
-    nl: `Geen supportcontract? We helpen je toch, op afstand aan ${money(p.remoteHour, "nl")} per uur of ter plaatse aan ${money(p.onsiteHour, "nl")} per uur.`,
+    en: `No support contract? We still help, remotely at ${money(p.remoteHour, "en")} per hour.`,
+    nl: `Geen supportcontract? We helpen je toch, op afstand aan ${money(p.remoteHour, "nl")} per uur.`,
   },
 };
 
