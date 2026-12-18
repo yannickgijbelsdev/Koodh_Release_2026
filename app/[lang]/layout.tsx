@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/newsreader";
+import "@fontsource-variable/open-sans";
 import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
