@@ -190,8 +190,8 @@ export const services: Page[] = [
     extrasTitle: { en: "Hosting and extras", nl: "Hosting en extra’s" },
     extras: [
       { name: { en: "Hosting Basic", nl: "Hosting Basic" }, amount: p.hostingBasic, unit: "quarter", note: { en: "On our own servers in Veghel, with a copy in Belgium and uploads from Germany", nl: "Op onze eigen servers in Veghel, met een kopie in België en uploads vanuit Duitsland" } },
-      { name: { en: "Hosting Standard", nl: "Hosting Standard" }, amount: p.hostingStandard, unit: "quarter", note: { en: "", nl: "" } },
-      { name: { en: "Hosting Performance", nl: "Hosting Performance" }, amount: p.hostingPerformance, unit: "quarter", note: { en: "", nl: "" } },
+      { name: { en: "Koodh to Go", nl: "Koodh to Go" }, amount: p.hostingStandard, unit: "quarter", note: { en: "A server for your website", nl: "Een server voor je website" } },
+      { name: { en: "Koodh Extreme Tweak", nl: "Koodh Extreme Tweak" }, amount: p.hostingPerformance, unit: "quarter", from: true, note: { en: "Scales with what your website needs", nl: "Schaalt mee met wat je website nodig heeft" } },
       { name: { en: "Webshop module", nl: "Webshopmodule" }, amount: p.siteShop, unit: "once", note: { en: "", nl: "" } },
       { name: { en: "Extra language", nl: "Extra taal" }, amount: p.siteLanguage, unit: "once", note: { en: "", nl: "" } },
       { name: { en: "News or blog module", nl: "Nieuws- of blogmodule" }, amount: p.siteNews, unit: "once", note: { en: "", nl: "" } },
