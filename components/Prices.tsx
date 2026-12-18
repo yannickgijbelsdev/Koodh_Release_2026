@@ -36,7 +36,7 @@ export function PriceExtras({ offers, lang, title }: { offers: Offer[]; lang: La
         {offers.map((o) => (
           <li key={o.name.en}>
             <span>{o.name[lang]}{o.note[lang] && <em>{o.note[lang]}</em>}</span>
-            <b>{o.from && `${tx.from[lang]} `}{money(monthly(o).amount, lang)} <small>{unit(monthly(o).unit, lang)}</small>{billed(o, lang) && <i>{billed(o, lang)}</i>}</b>
+            <b>{o.from && `${tx.from[lang]} `}{o.quote ? (lang === "nl" ? "Prijs op maat" : "Tailored price") : <>{money(monthly(o).amount, lang)} <small>{unit(monthly(o).unit, lang)}</small>{billed(o, lang) && <i>{billed(o, lang)}</i>}</>}</b>
           </li>
         ))}
       </ul>

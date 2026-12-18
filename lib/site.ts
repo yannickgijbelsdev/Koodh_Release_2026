@@ -18,7 +18,7 @@ export const site = {
   } as T,
 };
 
-export type Offer = { name: T; amount: number; unit: Unit; from?: boolean; note: T; includes?: T[] };
+export type Offer = { name: T; amount: number; unit: Unit; from?: boolean; note: T; includes?: T[]; quote?: boolean };
 export type Page = {
   slug: string;
   topic: string;
@@ -208,6 +208,7 @@ export const services: Page[] = [
       { name: { en: "Extra feature that needs custom development", nl: "Extra functie die maatwerk vereist" }, amount: p.siteFeature, unit: "once", from: true, note: { en: "", nl: "" } },
       { name: { en: "Website support contract", nl: "Supportcontract website" }, amount: p.supportWebsite, unit: "quarter", note: { en: "One fixed amount instead of loose hours: updates and technical maintenance are covered, small text and photo changes are included, and your questions go first", nl: "Eén vast bedrag in plaats van losse uren: updates en technisch onderhoud zitten erin, kleine aanpassingen aan tekst en foto’s zijn inbegrepen en je vragen krijgen voorrang" } },
       { name: { en: "Changes", nl: "Aanpassingen" }, amount: p.siteHour, unit: "hour", note: { en: "Changes to your existing site: new texts and photos, moving or restyling a section, swapping a menu item or fixing a small error. New features count as custom development", nl: "Wijzigingen aan je bestaande site: nieuwe teksten en foto’s, een sectie verplaatsen of anders vormgeven, een menu-item aanpassen of een kleine fout oplossen. Nieuwe functies vallen onder maatwerk" } },
+      { name: { en: "Moving your website elsewhere", nl: "Je website verhuizen" }, amount: 0, unit: "once", quote: true, note: { en: "It is possible, at an extra cost. We know your website best and can scale it where needed, so moving it is real work. You always get a price tailored to what you need", nl: "Dat kan, maar we rekenen er een extra kost voor aan. Wij kennen je website het best en kunnen hem schalen waar nodig, dus verhuizen is echt werk. Je krijgt altijd een prijs op maat van wat je nodig hebt" } },
       { name: { en: ".be, .nl or .eu domain", nl: "Domeinnaam .be, .nl of .eu" }, amount: p.domainBe, unit: "year", note: { en: "Every domain comes with a free SSL certificate, which we always renew automatically", nl: "Bij elk domein zit gratis een SSL-certificaat, dat we altijd automatisch verlengen" } },
     ],
     cta: { en: "Tell us about your project", nl: "Vertel ons over je project" },
