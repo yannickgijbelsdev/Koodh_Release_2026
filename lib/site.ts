@@ -39,6 +39,15 @@ export type Page = {
 /** The first price of a page, for cards: "Vanaf € 750 eenmalig". */
 export const startsAt = (pg: Page, lang: Lang) => short({ ...pg.offers[0], from: pg.offers.length > 1 || pg.offers[0].from }, lang);
 
+/** Every Clara you can add, as in Odoo. `page` links to its own page, otherwise to the prices. */
+export const claras: { name: string; text: T; amount: number; page?: string }[] = [
+  { name: "Clara Content", amount: p.claraContent, text: { en: "Manage your website: news, pages and photos, through WordPress or the Clara API", nl: "Beheer je website: nieuws, pagina’s en foto’s, via WordPress of de Clara API" } },
+  { name: "Clara Radio", amount: p.claraRadio, page: "radio", text: { en: "For radio and broadcast: show schedule, rundowns, RDS and video endpoints", nl: "Voor radio en broadcast: programmering, draaiboeken, RDS en video-endpoints" } },
+  { name: "Clara Frames", amount: p.claraFrames, page: "frames", text: { en: "Lower thirds, placards and a news ticker in your livestream, through vMix", nl: "Naambalken, pancartes en een nieuwsticker in je livestream, via vMix" } },
+  { name: "Clara Campaigns", amount: p.claraCampaigns, page: "campaigns", text: { en: "Send newsletters and marketing campaigns", nl: "Verstuur nieuwsbrieven en marketingcampagnes" } },
+  { name: "Clara Monitor", amount: p.claraMonitor, text: { en: "Keep an eye on your ZeroTier network and devices", nl: "Volg je ZeroTier-netwerk en verbonden toestellen" } },
+];
+
 /** The three Clara products, one page each: /clara/[slug] */
 export const products: Page[] = [
   {

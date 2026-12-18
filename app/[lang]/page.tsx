@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import ClaraRange from "@/components/ClaraRange";
 import ContactForm from "@/components/ContactForm";
 import Racks3D from "@/components/Racks3D";
 import Icon from "@/components/Icon";
@@ -14,8 +15,9 @@ const tx = {
   kicker: { en: "Websites and our own software, Clara, for radio stations, live events, businesses and private clients.", nl: "Websites en eigen software, Clara, voor radiozenders, live-evenementen, bedrijven en particulieren." },
   h: { en: "Web apps built for your business, or just for you", nl: "Web apps op maat van je bedrijf, of gewoon voor jou" },
   cta: { en: "Discover Clara", nl: "Ontdek Clara" },
-  forget: { en: "Forget five separate programs", nl: "Vergeet vijf losse programma’s" },
-  forgetP: { en: "Clara brings your news, schedule, livestream graphics and newsletters together. You learn one tool, and we look after it.", nl: "Clara brengt je nieuws, programmering, livestreamgraphics en nieuwsbrieven samen. Je leert één programma, en wij zorgen ervoor." },
+  forget: { en: "One Clara for your website, your broadcast and your newsletters", nl: "Eén Clara voor je website, je uitzending en je nieuwsbrieven" },
+  forgetP: { en: "Manage your website with Clara. Radio stations and broadcasters plan their shows and rundowns in it, and you send newsletters and campaigns from the same place. You take only the Claras you need.", nl: "Met Clara beheer je je website. Radiozenders en broadcasters plannen er hun programma’s en draaiboeken in, en je verstuurt er nieuwsbrieven en campagnes mee. Je neemt alleen de Clara’s die je nodig hebt." },
+  range: { en: "The Claras", nl: "De verschillende Clara’s" },
   servH: { en: "The rest of your workday", nl: "De rest van je werkdag" },
   srvH: { en: "Every site we make runs on our own servers", nl: "Elke site die we maken draait op onze eigen servers" },
   srvP: { en: "They stand in the Netherlands, with a reserve copy in Belgium. If something breaks, we fix it.", nl: "Ze staan in Nederland, met een reservekopie in België. Gaat er iets mis, dan lossen wij het op." },
@@ -74,6 +76,8 @@ export default async function Home({ params }: LangProps) {
           </Link></li>
         </ul>
         <p className="small">{ui.example[lang]}</p>
+        <h3 className="crange-h">{tx.range[lang]}</h3>
+        <ClaraRange lang={lang} />
       </section>
 
       <section className="frame panel">
