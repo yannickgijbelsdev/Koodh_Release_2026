@@ -1,7 +1,9 @@
+import { photos } from "@/lib/photos";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ClaraRange from "@/components/ClaraRange";
+import ClaraLogo, { claraWord } from "@/components/ClaraLogo";
 import ContactForm from "@/components/ContactForm";
 import Stack from "@/components/Stack";
 import Hosting from "@/components/Hosting";
@@ -45,7 +47,7 @@ export default async function Home({ params }: LangProps) {
   return (
     <>
       <section className="frame hero-home">
-        <Image src="/img/work/grk-studio.jpg" alt="" fill priority sizes="100vw" className="bg" />
+        <Image src={photos.home} alt="" fill priority sizes="100vw" className="bg" />
         <div className="hero-pattern" aria-hidden="true" />
         <div className="hero-copy">
           <p className="kicker">{tx.kicker[lang]}</p>
@@ -59,22 +61,22 @@ export default async function Home({ params }: LangProps) {
         <p className="lead">{tx.forgetP[lang]}</p>
         <ul className="tiles">
           <li data-in><Link href={href(lang, "/clara/content")}>
-            <div className="tile t-blue"><Image src="/img/work/dbnt-studio.jpg" alt="" fill sizes="400px" className="blur" />
+            <div className="tile t-blue"><Image src={photos.code} alt="" fill sizes="400px" className="blur" />
               <div className="w-card w-list">{tx.pages.map((r, n) => <p key={n} className={n === 1 ? "on" : undefined}><span className="w-ic"><Icon name={["globe", "spark", "chat", "cloud"][n]} /></span>{r[lang]}<b>{tx.states[n][lang]}</b></p>)}</div>
             </div>
-            <h3>{content.name[lang]}</h3><p>{content.lead[lang]}</p><span className="from">{startsAt(content, lang)}</span>
+            <h3><ClaraLogo product="Content" /></h3><p>{content.lead[lang]}</p><span className="from">{startsAt(content, lang)}</span>
           </Link></li>
           <li data-in><Link href={href(lang, "/clara/frames")}>
-            <div className="tile t-warm"><Image src="/img/work/studio-wonderland.jpg" alt="" fill sizes="400px" className="blur" />
+            <div className="tile t-warm"><Image src={photos.live} alt="" fill sizes="400px" className="blur" />
               <div className="w-third"><strong>{tx.guest[lang]}</strong><span>{tx.role[lang]}</span></div>
             </div>
-            <h3>{frames.name[lang]}</h3><p>{frames.lead[lang]}</p><span className="from">{startsAt(frames, lang)}</span>
+            <h3><ClaraLogo product="Frames" /></h3><p>{frames.lead[lang]}</p><span className="from">{startsAt(frames, lang)}</span>
           </Link></li>
           <li data-in><Link href={href(lang, "/clara/campaigns")}>
-            <div className="tile t-sky"><Image src="/img/work/sinterklaas-genk.jpg" alt="" fill sizes="400px" className="blur" />
+            <div className="tile t-sky"><Image src={photos.desk} alt="" fill sizes="400px" className="blur" />
               <div className="w-card w-mail"><p className="w-to">{tx.to[lang]}</p><strong>{tx.mailH[lang]}</strong><span>{tx.mailP[lang]}</span><i /><i /></div>
             </div>
-            <h3>{campaigns.name[lang]}</h3><p>{campaigns.lead[lang]}</p><span className="from">{startsAt(campaigns, lang)}</span>
+            <h3><ClaraLogo product="Campaigns" /></h3><p>{campaigns.lead[lang]}</p><span className="from">{startsAt(campaigns, lang)}</span>
           </Link></li>
         </ul>
         <p className="small">{ui.example[lang]}</p>
@@ -84,7 +86,7 @@ export default async function Home({ params }: LangProps) {
 
 
       <section className="frame panel">
-        <Image src="/img/work/servers.jpg" alt="" fill sizes="100vw" className="bg" />
+        <Image src={photos.datacenter} alt="" fill sizes="100vw" className="bg" />
         <Split text={tx.servH[lang]} />
         <ul className="glass">
           {services.map((s) => (

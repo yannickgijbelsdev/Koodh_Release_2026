@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ClaraLogo, { claraWord } from "./ClaraLogo";
 import { href, type Lang } from "@/lib/i18n";
 import { money, unit } from "@/lib/prices";
 import { claras } from "@/lib/site";
@@ -10,9 +11,9 @@ export default function ClaraRange({ lang }: { lang: Lang }) {
       {claras.map((c) => (
         <li key={c.name} data-in>
           <Link href={href(lang, c.page ? `/clara/${c.page}` : "/pricing")}>
-            <h3>{c.name}</h3>
+            <h3><ClaraLogo product={claraWord(c.name)} /></h3>
             <p>{c.text[lang]}</p>
-            <span>{money(c.amount, lang)} <small>{unit("quarter", lang)}</small></span>
+            <span className="cr-price">{money(c.amount, lang)} <small>{unit("quarter", lang)}</small></span>
           </Link>
         </li>
       ))}

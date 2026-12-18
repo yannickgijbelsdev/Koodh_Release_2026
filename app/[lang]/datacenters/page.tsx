@@ -1,3 +1,4 @@
+import { photos } from "@/lib/photos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Hosting from "@/components/Hosting";
@@ -56,7 +57,7 @@ export default async function Datacenters({ params }: LangProps) {
   const lang = await getLang(params);
   return (
     <>
-      <section className="hero"><PageBg src="/img/work/servers.jpg" /><div className="wrap hero-plain"><Split as="h1" now text={tx.title[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
+      <section className="hero"><PageBg src={photos.datacenter} /><div className="wrap hero-plain"><Split as="h1" now text={tx.title[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
       <section className="wrap split">
         <Split text={tx.h[lang]} />
         <ul className="places">

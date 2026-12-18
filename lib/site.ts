@@ -11,7 +11,7 @@ export const site = {
   claraUrl: "https://clr.koodh.com",
   mediaGroupUrl: "https://koodhmediagroup.com",
   founders: ["Chiel van Gansewinkel", "Yannick Gijbels"],
-  tagline: { en: "We build the tools your team works with", nl: "Wij bouwen waar jouw team mee werkt" } as T,
+  tagline: { en: "Software that just works", nl: "Software die gewoon werkt" } as T,
   description: {
     en: "Koodh builds websites and its own software, Clara, for radio stations, live events and businesses. We also set up Microsoft 365, e-mail signatures and Claude.",
     nl: "Koodh bouwt websites en eigen software, Clara, voor radiozenders, live-evenementen en bedrijven. We richten ook Microsoft 365, e-mailhandtekeningen en Claude in.",

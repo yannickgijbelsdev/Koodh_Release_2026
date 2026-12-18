@@ -122,7 +122,7 @@ button { cursor: pointer; }
 .crange a:hover { border-color: var(--sky); transform: translateY(-3px); }
 .crange h3 { font-size: 18px; }
 .crange p { color: var(--soft); font-size: 14px; }
-.crange span { margin-top: auto; padding-top: 8px; color: var(--blue); font-weight: 600; font-size: 15px; }
+.crange .cr-price { margin-top: auto; padding-top: 8px; color: var(--blue); font-weight: 600; font-size: 15px; }
 .crange small { font-weight: 400; color: var(--soft); }
 .js .crange li:not(.in) { opacity: 0; transform: translateY(24px); }
 .crange li { transition: opacity .8s var(--ease), transform .8s var(--ease); }
@@ -260,7 +260,7 @@ button { cursor: pointer; }
 
 /* ---------- Page heroes ---------- */
 .hero { display: grid; align-items: end; min-height: min(640px, 72svh); }
-.hero > .bg { filter: blur(18px) brightness(.55) saturate(1.2); transform: scale(1.2); }
+.hero > .bg { filter: brightness(.5) saturate(.9); transform: scale(1.04); }
 .hero::after { background: radial-gradient(65% 80% at 0% 100%, rgba(91, 124, 255, .6), transparent 70%), linear-gradient(180deg, rgba(13, 20, 51, .45), transparent 40%); }
 .hero-plain { padding-block: 150px clamp(36px, 5vw, 64px); display: grid; justify-items: start; }
 .hero h1 { font-size: clamp(40px, 5.6vw, 84px); letter-spacing: -.025em; max-width: 15ch; }
@@ -496,3 +496,11 @@ button { cursor: pointer; }
 .place dt { font-size: 13px; font-weight: 600; }
 .place dd { margin-top: 2px; font-size: 15px; color: var(--soft); }
 @media (max-width: 700px) { .place { grid-template-columns: 1fr; } }
+
+/* ---------- Clara wordmark ---------- */
+.clogo { display: inline-flex; align-items: center; gap: .42em; line-height: 1; white-space: nowrap; }
+.clogo svg { width: .5em; height: .92em; flex: none; fill: none; stroke: #9fb1f4; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.clogo i { width: 1px; height: 1.05em; background: currentColor; opacity: .25; }
+.clogo b { font-weight: 700; letter-spacing: -.01em; }
+.clogo span { font-weight: 400; opacity: .75; }
+.hero-logo { font-size: 22px; margin-bottom: 18px; } .ftr .clogo { font-size: inherit; }

@@ -1,4 +1,5 @@
 "use client";
+import { photos } from "@/lib/photos";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import PageBg from "./PageBg";
@@ -45,7 +46,7 @@ export default function StationDemo({ lang, children }: { lang: Lang; children: 
 
   return (
     <>
-      <PageBg />
+      <PageBg src={photos.radio} />
       <div className="wrap hero-in">
         <div className="hero-text">
           {children}

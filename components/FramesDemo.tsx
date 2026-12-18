@@ -1,4 +1,5 @@
 "use client";
+import { photos } from "@/lib/photos";
 import Image from "next/image";
 import { useState } from "react";
 import type { Lang } from "@/lib/i18n";
@@ -31,7 +32,7 @@ export default function FramesDemo({ lang }: { lang: Lang }) {
         <p className="small">{ui.example[lang]}</p>
       </div>
       <div className="screen">
-        <Image src="/img/work/grk-studio.jpg" alt={tx.alt[lang]} fill sizes="(max-width: 900px) 100vw, 800px" />
+        <Image src={photos.live} alt={tx.alt[lang]} fill sizes="(max-width: 900px) 100vw, 800px" />
         <div className={on ? "third on" : "third"} aria-hidden={!on}><strong>{name || " "}</strong><span>{role || " "}</span></div>
       </div>
     </section>

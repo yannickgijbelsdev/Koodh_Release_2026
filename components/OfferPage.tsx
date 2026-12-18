@@ -1,4 +1,6 @@
+import { photos } from "@/lib/photos";
 import Link from "next/link";
+import ClaraLogo, { claraWord } from "./ClaraLogo";
 import JsonLd from "./JsonLd";
 import FramesDemo from "./FramesDemo";
 import SignatureDemo from "./SignatureDemo";
@@ -10,7 +12,7 @@ import { href, type Lang } from "@/lib/i18n";
 import { site, type Page } from "@/lib/site";
 import { ui } from "@/lib/ui";
 
-const bg: Record<string, string> = { content: "/img/work/dbnt-studio.jpg", radio: "/img/work/grk-studio.jpg", frames: "/img/work/studio-wonderland.jpg", campaigns: "/img/work/sinterklaas-genk.jpg", websites: "/img/work/dbnt-studio.jpg", "microsoft-365": "/img/work/servers.jpg", "email-signatures": "/img/work/studio-wonderland.jpg", claude: "/img/work/servers.jpg" };
+const bg: Record<string, string> = { content: photos.code, radio: photos.radio, frames: photos.live, campaigns: photos.desk, websites: photos.code, "microsoft-365": photos.desk, "email-signatures": photos.desk, claude: photos.home };
 
 const tx = {
   price: { en: "What it costs", nl: "Wat het kost" },
@@ -24,7 +26,7 @@ const tx = {
 export default function OfferPage({ p, dir, lang }: { p: Page; dir: "clara" | "services"; lang: Lang }) {
   const contact = href(lang, `/contact?topic=${p.topic}`);
   const gets = p.slug === "microsoft-365" ? tx.check : p.slug === "claude" ? tx.ask : tx.gets;
-  const intro = (<><Split as="h1" now text={p.title[lang]} /><p className="lead">{p.lead[lang]}</p></>);
+  const intro = (<>{dir === "clara" && <ClaraLogo product={claraWord(p.slug)} className="hero-logo" />}<Split as="h1" now text={p.title[lang]} /><p className="lead">{p.lead[lang]}</p></>);
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: p.name[lang], description: p.seoText[lang], url: site.url + href(lang, `/${dir}/${p.slug}`), provider: { "@id": `${site.url}/#org` }, areaServed: ["Netherlands", "Belgium"] }} />

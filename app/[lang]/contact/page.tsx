@@ -1,3 +1,4 @@
+import { photos } from "@/lib/photos";
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import PageBg from "@/components/PageBg";
@@ -18,7 +19,7 @@ export default async function Contact({ params }: LangProps) {
   const lang = await getLang(params);
   return (
     <>
-      <section className="hero"><PageBg src="/img/work/sinterklaas-genk.jpg" /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
+      <section className="hero"><PageBg src={photos.desk} /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
       <section className="wrap split">
         <dl className="addr"><dt>{tx.or[lang]}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd><dt>{tx.pay[lang]}</dt><dd><a href={`mailto:${site.paymentsEmail}`}>{site.paymentsEmail}</a></dd></dl>
         <ContactForm lang={lang} />

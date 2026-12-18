@@ -1,3 +1,4 @@
+import { photos } from "@/lib/photos";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,7 +25,7 @@ export default async function News({ params }: LangProps) {
   const news = await getNews();
   return (
     <>
-      <section className="hero"><PageBg src="/img/work/grk-studio.jpg" /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} />{tx.en[lang] && <p className="lead">{tx.en[lang]}</p>}</div></section>
+      <section className="hero"><PageBg src={photos.desk} /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} />{tx.en[lang] && <p className="lead">{tx.en[lang]}</p>}</div></section>
       <section className="wrap">
         {news.length ? (
           <ul className="news">

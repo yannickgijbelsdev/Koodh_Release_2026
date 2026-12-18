@@ -36,7 +36,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [{ protocol: "https", hostname: "nbg1.your-objectstorage.com", pathname: "/koodh-clara/**" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "nbg1.your-objectstorage.com", pathname: "/koodh-clara/**" },
+      { protocol: "https", hostname: "images.unsplash.com" },
+    ],
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

@@ -1,3 +1,4 @@
+import { photos } from "@/lib/photos";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,7 +21,7 @@ export default async function Work({ params }: LangProps) {
   const lang = await getLang(params);
   return (
     <>
-      <section className="hero"><PageBg src="/img/work/studio-wonderland.jpg" /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
+      <section className="hero"><PageBg src={photos.code} /><div className="wrap hero-plain"><Split as="h1" now text={tx.h[lang]} /><p className="lead">{tx.lead[lang]}</p></div></section>
       <div className="cases">
         {cases.map((c) => (
           <article className="case wrap" id={c.slug} key={c.slug}>
