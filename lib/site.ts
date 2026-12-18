@@ -253,6 +253,7 @@ export const services: Page[] = [
       ] },
       { name: { en: "Koodh Extreme Tweak", nl: "Koodh Extreme Tweak" }, amount: p.hostingPerformance, unit: "quarter", from: true, note: { en: "For busy sites: the price follows what your website needs", nl: "Voor drukke sites: de prijs volgt wat je website nodig heeft" }, includes: [
         { en: "Scales with the number of visitors", nl: "Schaalt mee met het aantal bezoekers" },
+        { en: `Clara Content included for free: you save ${money(p.claraContent / 3, "en")} per month, ${money(p.claraContent * 4, "en")} per year`, nl: `Clara Content gratis inbegrepen: je bespaart ${money(p.claraContent / 3, "nl")} per maand, ${money(p.claraContent * 4, "nl")} per jaar` },
         { en: "A backup every hour", nl: "Elk uur een back-up" }, { en: "SSL certificate, renewed automatically", nl: "SSL-certificaat, automatisch verlengd" }, { en: "Reserve copy in Belgium", nl: "Reservekopie in België" }, { en: "Images, videos and audio load from Germany", nl: "Afbeeldingen, video’s en audio laden vanuit Duitsland" },
       ] },
       { name: { en: "Webshop module", nl: "Webshopmodule" }, amount: p.siteShop, unit: "once", note: { en: "", nl: "" } },
