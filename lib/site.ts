@@ -180,6 +180,7 @@ export const services: Page[] = [
         name: { en: "Koodh Club", nl: "Koodh Club" }, amount: p.siteNonProfit, unit: "once",
         note: { en: "Website for clubs and non-profits. Proof of non-profit status required.", nl: "Website voor verenigingen en vzw’s. Een bewijs van non-profit is vereist." },
         includes: [
+          { en: "A unique design, no template", nl: "Uniek ontwerp, geen sjabloon" },
           { en: "A few standard pages: home, about and contact with a form", nl: "Enkele standaardpagina’s: home, over ons en contact met formulier" },
           { en: `Extra pages as development work, at ${money(p.customHour, "en")} per hour`, nl: `Extra pagina’s als ontwikkelwerk, aan ${money(p.customHour, "nl")} per uur`, k: "term" },
           { en: "No standard support", nl: "Geen standaard support", k: "no" },
@@ -190,6 +191,7 @@ export const services: Page[] = [
         name: { en: "Koodh Pro", nl: "Koodh Pro" }, amount: p.siteBusiness, unit: "once",
         note: { en: "Business website for companies and self-employed people.", nl: "Bedrijfswebsite voor bedrijven en zelfstandigen." },
         includes: [
+          { en: "A unique design, no template", nl: "Uniek ontwerp, geen sjabloon" },
           { en: "Home, about, team, contact with a form and search", nl: "Home, over ons, team, contact met formulier en zoekfunctie" },
           { en: "Support on working days", nl: "Support op werkdagen" },
           { en: "A simple webshop can be added later", nl: "Later uit te breiden met een eenvoudige webshop", k: "term" },
@@ -200,6 +202,7 @@ export const services: Page[] = [
         name: { en: "Koodh Plus", nl: "Koodh Plus" }, amount: p.sitePlus, unit: "once",
         note: { en: "Everything in Koodh Pro, on our standard pages. Plus:", nl: "Alles van Koodh Pro, op onze standaardpagina’s. Daarbovenop:" },
         includes: [
+          { en: "A unique design, no template", nl: "Uniek ontwerp, geen sjabloon" },
           { en: "Support also at the weekend", nl: "Support ook in het weekend" },
           { en: "A Claude MCP connection to your website. Requires a Claude subscription", nl: "Een MCP-koppeling met Claude voor je website. Vereist wel een Claude-abonnement" },
           { en: "Higher priority for your e-mails", nl: "Hogere prioriteit bij je mails" },
