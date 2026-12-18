@@ -180,7 +180,7 @@ export const services: Page[] = [
     ],
     extrasTitle: { en: "Hosting and extras", nl: "Hosting en extra’s" },
     extras: [
-      { name: { en: "Hosting Basic", nl: "Hosting Basic" }, amount: p.hostingBasic, unit: "quarter", note: { en: "On our servers in the Netherlands and Belgium", nl: "Op onze servers in Nederland en België" } },
+      { name: { en: "Hosting Basic", nl: "Hosting Basic" }, amount: p.hostingBasic, unit: "quarter", note: { en: "On our servers in the Netherlands and Belgium, with data at Hetzner in Germany", nl: "Op onze servers in Nederland en België, met data bij Hetzner in Duitsland" } },
       { name: { en: "Hosting Standard", nl: "Hosting Standard" }, amount: p.hostingStandard, unit: "quarter", note: { en: "", nl: "" } },
       { name: { en: "Hosting Performance", nl: "Hosting Performance" }, amount: p.hostingPerformance, unit: "quarter", note: { en: "", nl: "" } },
       { name: { en: "Webshop module", nl: "Webshopmodule" }, amount: p.siteShop, unit: "once", note: { en: "", nl: "" } },

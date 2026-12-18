@@ -21,9 +21,9 @@ const tx = {
   range: { en: "The Claras", nl: "De verschillende Clara’s" },
   servH: { en: "The rest of your workday", nl: "De rest van je werkdag" },
   srvH: { en: "Every site we make runs on our own servers", nl: "Elke site die we maken draait op onze eigen servers" },
-  srvP: { en: "They stand in the Netherlands, with a reserve copy in Belgium. If something breaks, we fix it.", nl: "Ze staan in Nederland, met een reservekopie in België. Gaat er iets mis, dan lossen wij het op." },
+  srvP: { en: "They stand in the Netherlands, with a reserve copy in Belgium. Part of the data we also store with Hetzner in Germany, so your site and files load fast anywhere in the world. If something breaks, we fix it.", nl: "Ze staan in Nederland, met een reservekopie in België. Een deel van de data bewaren we ook bij Hetzner in Duitsland, zodat je site en je bestanden overal ter wereld snel laden. Gaat er iets mis, dan lossen wij het op." },
   srvA: { en: "Websites and hosting", nl: "Websites en hosting" },
-  nl: { en: "Netherlands", nl: "Nederland" }, be: { en: "Belgium", nl: "België" },
+  nl: { en: "Netherlands", nl: "Nederland" }, be: { en: "Belgium", nl: "België" }, de: { en: "Germany · Hetzner", nl: "Duitsland · Hetzner" }, fast: { en: "Fast worldwide", nl: "Snel wereldwijd" },
   main: { en: "Where your site runs", nl: "Hier draait je site" }, reserve: { en: "Reserve copy", nl: "Reservekopie" },
   work: { en: "Sites people use every day", nl: "Sites die mensen elke dag gebruiken" },
   allWork: { en: "All work", nl: "Al ons werk" },
@@ -105,6 +105,7 @@ export default async function Home({ params }: LangProps) {
         <div className="servers-3d"><Racks3D />
           <p className="pin p1"><strong>{tx.nl[lang]}</strong><span>{tx.main[lang]}</span></p>
           <p className="pin p2"><strong>{tx.be[lang]}</strong><span>{tx.reserve[lang]}</span></p>
+          <p className="pin p3"><strong>{tx.de[lang]}</strong><span>{tx.fast[lang]}</span></p>
         </div>
       </section>
 
