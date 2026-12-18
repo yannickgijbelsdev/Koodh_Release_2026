@@ -125,7 +125,7 @@ export default function PriceCalc({ lang }: { lang: Lang }) {
   const msg = (lang === "nl" ? "Ik wil graag een offerte voor: " : "I’d like a quote for: ") + summary + ` (${tx.once[lang].toLowerCase()} ${r.fromOnce ? tx.from[lang] + " " : ""}${m(r.once)}, ${tx.month[lang].toLowerCase()} ${m(r.month)}).`;
 
   return (
-    <section className="calc" id="bereken">
+    <section className="calc">
       <div className="wrap">
         <div className="calc-head"><h2>{tx.h[lang]}</h2><p>{tx.lead[lang]}</p></div>
         <div className="calc-grid">
@@ -201,6 +201,10 @@ export default function PriceCalc({ lang }: { lang: Lang }) {
             <Link className="btn" href={href(lang, `/contact?topic=website&msg=${encodeURIComponent(msg)}`)}>{tx.cta[lang]}</Link>
           </aside>
         </div>
+      </div>
+      <div className="calc-bar" aria-hidden="true">
+        <span><small>{tx.once[lang]}</small>{r.fromOnce && `${tx.from[lang]} `}{m(r.once)}</span>
+        <span><small>{tx.month[lang]}</small>{r.fromMonth && `${tx.from[lang]} `}{m(r.month)}</span>
       </div>
     </section>
   );
