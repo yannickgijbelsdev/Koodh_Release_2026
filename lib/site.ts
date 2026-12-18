@@ -177,10 +177,10 @@ export const services: Page[] = [
       { name: { en: "Website Non-Profit", nl: "Website Non-Profit" }, amount: p.siteNonProfit, unit: "once", note: { en: `A basic site for clubs and non-profits with a few standard pages: home, about and contact with a form. Every extra page is development work, at ${money(p.customHour, "en")} per hour. Proof of non-profit status required`, nl: `Een basiswebsite voor verenigingen en vzw’s met enkele standaardpagina’s: home, over ons en contact met formulier. Elke extra pagina is ontwikkelwerk, aan ${money(p.customHour, "nl")} per uur. Een bewijs van non-profit is vereist` } },
       { name: { en: "Website Business", nl: "Website Business" }, amount: p.siteBusiness, unit: "once", note: { en: "Home, about, team, contact with a form and search, with the option to add a simple webshop", nl: "Home, over ons, team, contact met formulier en een zoekfunctie, met de mogelijkheid om er een eenvoudige webshop bij te nemen" } },
       {
-        name: { en: "Website All-in", nl: "Website All-in" }, amount: p.siteAllIn, unit: "once",
-        note: { en: "Everything in Website Business, built fully to measure, with no limit on pages or features. Plus:", nl: "Alles van de Website Business, volledig op maat en zonder limiet op pagina’s of functies. Daarbovenop:" },
+        name: { en: "Website All-in", nl: "Website All-in" }, amount: p.siteAllIn, unit: "once", from: true,
+        note: { en: "Everything in Website Business, designed to measure, with up to 15 pages and 3 custom features. More pages or features are billed as custom development. Plus:", nl: "Alles van de Website Business, op maat ontworpen, met tot 15 pagina’s en 3 functies op maat. Meer pagina’s of functies rekenen we als maatwerk. Daarbovenop:" },
         includes: [
-          { en: `Website support contract included (${money(p.supportWebsite / 3, "en")} per month)`, nl: `Supportcontract website inbegrepen (${money(p.supportWebsite / 3, "nl")} per maand)` },
+          { en: `Website support contract included for the first year, then ${money(p.supportWebsite / 3, "en")} per month`, nl: `Supportcontract website het eerste jaar inbegrepen, daarna ${money(p.supportWebsite / 3, "nl")} per maand` },
           { en: "A Claude MCP connection to your website: change things on the go by asking Claude. Requires a Claude subscription", nl: "Een MCP-koppeling met Claude: pas onderweg dingen aan op je website door het aan Claude te vragen. Vereist wel een Claude-abonnement" },
           { en: "Higher priority: your e-mails go to the front of the queue", nl: "Hogere prioriteit: je mails komen automatisch vooraan in de rij" },
         ],
