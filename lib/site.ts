@@ -175,7 +175,7 @@ export const services: Page[] = [
     },
     offers: [
       { name: { en: "Koodh Club", nl: "Koodh Club" }, amount: p.siteNonProfit, unit: "once", note: { en: `Website for clubs and non-profits: a basic site with a few standard pages: home, about and contact with a form. Every extra page is development work, at ${money(p.customHour, "en")} per hour. Proof of non-profit status required`, nl: `Website voor verenigingen en vzw’s: een basissite met enkele standaardpagina’s: home, over ons en contact met formulier. Elke extra pagina is ontwikkelwerk, aan ${money(p.customHour, "nl")} per uur. Een bewijs van non-profit is vereist` } },
-      { name: { en: "Koodh Pro", nl: "Koodh Pro" }, amount: p.siteBusiness, unit: "once", note: { en: "Business website: home, about, team, contact with a form and search, with the option to add a simple webshop", nl: "Bedrijfswebsite: home, over ons, team, contact met formulier en een zoekfunctie, met de mogelijkheid om er een eenvoudige webshop bij te nemen" } },
+      { name: { en: "Koodh Pro", nl: "Koodh Pro" }, amount: p.siteBusiness, unit: "once", note: { en: "Business website: home, about, team, contact with a form and search, with the option to add a simple webshop. Includes support on working days, not at the weekend", nl: "Bedrijfswebsite: home, over ons, team, contact met formulier en een zoekfunctie, met de mogelijkheid om er een eenvoudige webshop bij te nemen. Met support op werkdagen, niet in het weekend" } },
       {
         name: { en: "Koodh Plus", nl: "Koodh Plus" }, amount: p.sitePlus, unit: "once",
         note: { en: "Everything in Koodh Pro, on our standard pages. Plus:", nl: "Alles van Koodh Pro, op onze standaardpagina’s. Daarbovenop:" },
