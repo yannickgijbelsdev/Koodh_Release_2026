@@ -176,7 +176,7 @@ export const services: Page[] = [
     offers: [
       { name: { en: "Website Non-Profit", nl: "Website Non-Profit" }, amount: p.siteNonProfit, unit: "once", note: { en: "For clubs and non-profits: home, about and a contact page with a form", nl: "Voor verenigingen en vzw’s: home, over ons en een contactpagina met formulier" } },
       { name: { en: "Website Business", nl: "Website Business" }, amount: p.siteBusiness, unit: "once", note: { en: "Home, about, team, contact with a form, and search", nl: "Home, over ons, team, contact met formulier en een zoekfunctie" } },
-      { name: { en: "Website All-in", nl: "Website All-in" }, amount: p.siteAllIn, unit: "once", note: { en: "Fully custom, with no limit on pages or features", nl: "Volledig op maat, zonder limiet op pagina’s of functies" } },
+      { name: { en: "Website All-in", nl: "Website All-in" }, amount: p.siteAllIn, unit: "once", note: { en: "Fully custom, with no limit on pages or features. Hosting and website support contracts included", nl: "Volledig op maat, zonder limiet op pagina’s of functies. Supportcontract hosting en website inbegrepen" } },
     ],
     extrasTitle: { en: "Hosting and extras", nl: "Hosting en extra’s" },
     extras: [

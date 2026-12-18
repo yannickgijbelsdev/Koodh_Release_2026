@@ -541,3 +541,4 @@ button { cursor: pointer; }
 @keyframes step-in { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .sla-steps li { animation: none; } }
 @media (max-width: 620px) { .sla-how .infra-tabs { display: flex; border-radius: 18px; } .sla-how .infra-tabs button { flex: 1 1 auto; } }
+.sla-incl { margin-top: 12px; padding: 14px 18px; border-radius: 16px; background: #eef2fd; color: var(--blue); font-size: 15px; font-weight: 500; }

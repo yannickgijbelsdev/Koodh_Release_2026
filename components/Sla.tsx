@@ -15,6 +15,7 @@ const tx = {
   ],
   reach: { en: "Support by e-mail", nl: "Support via mail" },
   whatH: { en: "What is in it", nl: "Wat zit erin" },
+  incl: { en: "Both contracts are included with a Website All-in or any custom-built website.", nl: "Beide contracten zijn inbegrepen bij een Website All-in of een website die we op maat bouwen." },
   howH: { en: "What we do when something breaks", nl: "Wat we doen bij een storing" },
   contracts: [
     {
@@ -60,6 +61,7 @@ export default function Sla({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ul>
+            <p className="sla-incl">{tx.incl[lang]}</p>
           </div>
           <SlaHow lang={lang} title={tx.howH[lang]} />
         </div>
