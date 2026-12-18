@@ -21,7 +21,6 @@ export const prices = {
   sitePage: 50,
   siteFeature: 100,
   siteLanguage: 395,
-  siteNews: 295,
   siteShop: 1500,
   siteHour: 75,
   // Hosting and domains

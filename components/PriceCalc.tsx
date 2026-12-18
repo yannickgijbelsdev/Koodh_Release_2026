@@ -57,11 +57,10 @@ const tx = {
   s3: { en: "Hosting", nl: "Hosting" },
   s4: { en: "Looking after it", nl: "Beheer en support" },
   shop: { en: "Webshop module", nl: "Webshopmodule" },
-  news: { en: "News or blog module", nl: "Nieuws- of blogmodule" },
   lang: { en: "Extra languages", nl: "Extra talen" },
   pages: { en: "Extra pages", nl: "Extra pagina’s" },
   feats: { en: "Custom features", nl: "Functies op maat" },
-  clara: { en: "Clara Content: manage your site yourself", nl: "Clara Content: je site zelf beheren" },
+  clara: { en: "Clara Content: manage your site and news yourself", nl: "Clara Content: je site en nieuws zelf beheren" },
   support: { en: "Website support contract", nl: "Supportcontract website" },
   once: { en: "One-off", nl: "Eenmalig" },
   month: { en: "Per month", nl: "Per maand" },
@@ -93,7 +92,6 @@ export default function PriceCalc({ lang }: { lang: Lang }) {
   const [pkg, setPkg] = useState("pro");
   const [host, setHost] = useState("go");
   const [shop, setShop] = useState(false);
-  const [news, setNews] = useState(false);
   const [langs, setLangs] = useState(0);
   const [pages, setPages] = useState(0);
   const [feats, setFeats] = useState(0);
@@ -108,17 +106,17 @@ export default function PriceCalc({ lang }: { lang: Lang }) {
   const claraFree = host === "x";
 
   const r = useMemo(() => {
-    const once = P.price + (shop && pkg !== "sig" ? p.siteShop : 0) + (news ? p.siteNews : 0) + langs * p.siteLanguage + pages * p.sitePage + feats * p.siteFeature;
+    const once = P.price + (shop && pkg !== "sig" ? p.siteShop : 0) + langs * p.siteLanguage + pages * p.sitePage + feats * p.siteFeature;
     const fromOnce = !!P.from || pages > 0 || feats > 0;
     const month = H.month + (clara && !claraFree ? p.claraContent / 3 : 0) + (support && !P.support ? p.supportWebsite / 3 : 0);
     const year = domain ? p.domainBe : 0;
     return { once, fromOnce, month, fromMonth: !!H.from, year };
-  }, [P, H, keep, pkg, shop, news, langs, pages, feats, clara, claraFree, support, domain]);
+  }, [P, H, keep, pkg, shop, langs, pages, feats, clara, claraFree, support, domain]);
 
   const m = (n: number) => money(Math.round(n * 100) / 100, lang);
   const summary = [
     has === "have" ? tx.have[lang] : tx.fresh[lang], P.name, H.name,
-    shop && tx.shop[lang], news && tx.news[lang],
+    shop && tx.shop[lang],
     langs > 0 && `${langs}× ${tx.lang[lang]}`, pages > 0 && `${pages}× ${tx.pages[lang]}`, feats > 0 && `${feats}× ${tx.feats[lang]}`,
     clara && "Clara Content", support && tx.support[lang], domain ? tx.dBuy[lang] : tx.dOwn[lang],
   ].filter(Boolean).join(", ");
@@ -161,7 +159,6 @@ export default function PriceCalc({ lang }: { lang: Lang }) {
             <fieldset>
               <legend>{tx.s2[lang]}</legend>
               <label className="row"><input type="checkbox" checked={shop} onChange={(e) => setShop(e.target.checked)} /><span>{tx.shop[lang]}</span><em>{pkg === "sig" ? tx.free[lang] : m(p.siteShop)}</em></label>
-              <label className="row"><input type="checkbox" checked={news} onChange={(e) => setNews(e.target.checked)} /><span>{tx.news[lang]}</span><em>{m(p.siteNews)}</em></label>
               <div className="row"><span>{tx.lang[lang]}</span><Stepper value={langs} set={setLangs} label={tx.lang[lang]} /><em>{m(p.siteLanguage)} {tx.per[lang]}</em></div>
               <div className="row"><span>{tx.pages[lang]}</span><Stepper value={pages} set={setPages} label={tx.pages[lang]} /><em>{tx.from[lang]} {m(p.sitePage)} {tx.per[lang]}</em></div>
               <div className="row"><span>{tx.feats[lang]}</span><Stepper value={feats} set={setFeats} label={tx.feats[lang]} /><em>{tx.from[lang]} {m(p.siteFeature)} {tx.per[lang]}</em></div>
