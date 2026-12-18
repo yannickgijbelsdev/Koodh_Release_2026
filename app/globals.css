@@ -340,7 +340,7 @@ button { cursor: pointer; }
 .cost::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 90% at 100% 0%, rgba(91, 124, 255, .5), transparent 70%); }
 .cost > .wrap { position: relative; padding-block: var(--gap); }
 .cost h2 { font-size: clamp(34px, 3.6vw, 52px); }
-.pcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 28px; }
+.pcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 28px; }
 .pcards > li { display: flex; flex-direction: column; padding: 26px; border-radius: 22px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(6px); }
 .pcards h3 { font-size: 17px; font-weight: 600; }
 .amount { margin-top: 18px; font: 600 clamp(40px, 4.4vw, 60px)/1.05 var(--serif); letter-spacing: -.02em; overflow: clip; padding-bottom: .08em; }
@@ -564,3 +564,7 @@ button { cursor: pointer; }
 .prow .incl li { color: var(--soft); font-weight: 400; } .prow .incl li svg { color: #2e9e5b; } .prow .incl .k-no svg { color: #d6454b; } .prow .incl .k-term svg { color: #c98a1a; }
 .pcards .from-l { margin-top: 18px; margin-bottom: -14px; font-size: 14px; color: var(--sky); }
 .pextras .incl { margin-top: 8px; } .pextras .incl li { font-size: 13.5px; opacity: .85; } .cost .pextras .incl li svg { color: #7fe0a6; } .cost .pextras .incl .k-no svg { color: #ff8a8f; } .plist .pextras .incl li svg { color: #2e9e5b; } .plist .pextras .incl .k-no svg { color: #d6454b; }
+.pcards:has(> li:nth-child(5)) .amount { font-size: clamp(34px, 3.2vw, 46px); } .pcards:has(> li:nth-child(5)) > li { padding: 22px; }
+@media (min-width: 1200px) { .pcards:has(> li:nth-child(5)) { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 761px) and (max-width: 1199px) { .pcards:has(> li:nth-child(5)) { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) and (min-width: 480px) { .pcards:has(> li:nth-child(5)) { grid-template-columns: repeat(2, 1fr); } }

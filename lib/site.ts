@@ -188,6 +188,17 @@ export const services: Page[] = [
         ],
       },
       {
+        name: { en: "Koodh One", nl: "Koodh One" }, amount: p.siteOne, unit: "once",
+        note: { en: "A one-pager for businesses and self-employed people who want to be found online quickly.", nl: "Een onepager voor bedrijven en zelfstandigen die snel online gevonden willen worden." },
+        includes: [
+          { en: "A unique design, no template", nl: "Uniek ontwerp, geen sjabloon" },
+          { en: "One page with who you are, what you do and a contact form", nl: "Eén pagina met wie je bent, wat je doet en een contactformulier" },
+          { en: "Support on working days", nl: "Support op werkdagen" },
+          { en: "Can grow into Koodh Pro later", nl: "Later uit te breiden naar Koodh Pro", k: "term" },
+          { en: "No support at the weekend", nl: "Geen support in het weekend", k: "no" },
+        ],
+      },
+      {
         name: { en: "Koodh Pro", nl: "Koodh Pro" }, amount: p.siteBusiness, unit: "once",
         note: { en: "Business website for companies and self-employed people.", nl: "Bedrijfswebsite voor bedrijven en zelfstandigen." },
         includes: [

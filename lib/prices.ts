@@ -14,6 +14,7 @@ export const prices = {
   claraMonitor: 12,
   // Websites, one-off
   siteNonProfit: 350,
+  siteOne: 850,
   siteBusiness: 1950,
   sitePlus: 3500,
   siteAllIn: 5500,
