@@ -185,6 +185,7 @@ export const services: Page[] = [
           { en: `Extra pages as development work, at ${money(p.customHour, "en")} per hour`, nl: `Extra pagina’s als ontwikkelwerk, aan ${money(p.customHour, "nl")} per uur`, k: "term" },
           { en: "No standard support", nl: "Geen standaard support", k: "no" },
           { en: "No support at the weekend", nl: "Geen support in het weekend", k: "no" },
+          { en: `Clara Content subscription to manage your site yourself: ${money(p.claraContent / 3, "en")} per month or ${money(p.claraContent, "en")} per quarter`, nl: `Clara Content als abonnement om je site zelf te beheren: ${money(p.claraContent / 3, "nl")} per maand of ${money(p.claraContent, "nl")} per kwartaal`, k: "term" },
         ],
       },
       {
@@ -196,6 +197,7 @@ export const services: Page[] = [
           { en: "Support on working days", nl: "Support op werkdagen" },
           { en: "Can grow into Koodh Pro later", nl: "Later uit te breiden naar Koodh Pro", k: "term" },
           { en: "No support at the weekend", nl: "Geen support in het weekend", k: "no" },
+          { en: `Clara Content subscription to manage your site yourself: ${money(p.claraContent / 3, "en")} per month or ${money(p.claraContent, "en")} per quarter`, nl: `Clara Content als abonnement om je site zelf te beheren: ${money(p.claraContent / 3, "nl")} per maand of ${money(p.claraContent, "nl")} per kwartaal`, k: "term" },
         ],
       },
       {
@@ -207,6 +209,7 @@ export const services: Page[] = [
           { en: "Support on working days", nl: "Support op werkdagen" },
           { en: "A simple webshop can be added later", nl: "Later uit te breiden met een eenvoudige webshop", k: "term" },
           { en: "No support at the weekend", nl: "Geen support in het weekend", k: "no" },
+          { en: `Clara Content subscription to manage your site yourself: ${money(p.claraContent / 3, "en")} per month or ${money(p.claraContent, "en")} per quarter`, nl: `Clara Content als abonnement om je site zelf te beheren: ${money(p.claraContent / 3, "nl")} per maand of ${money(p.claraContent, "nl")} per kwartaal`, k: "term" },
         ],
       },
       {
@@ -218,6 +221,7 @@ export const services: Page[] = [
           { en: "A Claude MCP connection to your website. Requires a Claude subscription", nl: "Een MCP-koppeling met Claude voor je website. Vereist wel een Claude-abonnement" },
           { en: "Higher priority for your e-mails", nl: "Hogere prioriteit bij je mails" },
           { en: `Website support contract for the first year, then ${money(p.supportWebsite / 3, "en")} per month`, nl: `Supportcontract website het eerste jaar inbegrepen, daarna ${money(p.supportWebsite / 3, "nl")} per maand`, k: "term" },
+          { en: `Clara Content subscription to manage your site yourself: ${money(p.claraContent / 3, "en")} per month or ${money(p.claraContent, "en")} per quarter`, nl: `Clara Content als abonnement om je site zelf te beheren: ${money(p.claraContent / 3, "nl")} per maand of ${money(p.claraContent, "nl")} per kwartaal`, k: "term" },
         ],
       },
       {
@@ -228,6 +232,7 @@ export const services: Page[] = [
           { en: "Up to 15 pages and 3 custom features", nl: "Tot 15 pagina’s en 3 functies op maat" },
           { en: "Support also at the weekend, Claude MCP connection and higher priority", nl: "Support ook in het weekend, MCP-koppeling met Claude en hogere prioriteit" },
           { en: `Website support contract for 3 years, then ${money(p.supportWebsite / 3, "en")} per month`, nl: `3 jaar supportcontract website inbegrepen, daarna ${money(p.supportWebsite / 3, "nl")} per maand`, k: "term" },
+          { en: `Clara Content subscription to manage your site yourself: ${money(p.claraContent / 3, "en")} per month or ${money(p.claraContent, "en")} per quarter`, nl: `Clara Content als abonnement om je site zelf te beheren: ${money(p.claraContent / 3, "nl")} per maand of ${money(p.claraContent, "nl")} per kwartaal`, k: "term" },
         ],
       },
     ],
