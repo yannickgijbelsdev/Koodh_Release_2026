@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
-import Glass3D from "@/components/Glass3D";
+import Racks3D from "@/components/Racks3D";
 import Icon from "@/components/Icon";
-import OnAir from "@/components/OnAir";
 import Split from "@/components/Split";
 import { href } from "@/lib/i18n";
 import { getLang, meta, type LangProps } from "@/lib/page";
@@ -25,6 +24,8 @@ const tx = {
   srvH: { en: "Every site we make runs on our own servers", nl: "Elke site die we maken draait op onze eigen servers" },
   srvP: { en: "They stand in Veghel, with a reserve in Helchteren. If something breaks, the people who built it fix it.", nl: "Ze staan in Veghel, met een reserve in Helchteren. Gaat er iets mis, dan lossen de mensen die het bouwden het op." },
   srvA: { en: "Websites and hosting", nl: "Websites en hosting" },
+  nl: { en: "Netherlands", nl: "Nederland" }, be: { en: "Belgium", nl: "België" },
+  main: { en: "Where your site runs", nl: "Hier draait je site" }, reserve: { en: "Reserve copy", nl: "Reservekopie" },
   work: { en: "Sites people use every day", nl: "Sites die mensen elke dag gebruiken" },
   allWork: { en: "All work", nl: "Al ons werk" },
   who: { en: "You’ll talk to Chiel or Yannick", nl: "Je spreekt Chiel of Yannick" },
@@ -54,7 +55,6 @@ export default async function Home({ params }: LangProps) {
           <Link className="btn btn-light" href={href(lang, "/clara")}>{tx.cta[lang]}<span className="btn-ic"><Icon name="arrow" /></span></Link>
           <ul className="trust"><li>{tx.t1[lang]}</li><li>{tx.t2[lang]}</li></ul>
         </div>
-        <OnAir lang={lang} />
       </section>
 
       <section className="wrap intro">
@@ -100,7 +100,10 @@ export default async function Home({ params }: LangProps) {
 
       <section className="wrap servers">
         <div><Split text={tx.srvH[lang]} /><p className="lead">{tx.srvP[lang]}</p><Link className="btn" href={href(lang, "/services/websites")}>{tx.srvA[lang]}<span className="btn-ic"><Icon name="arrow" /></span></Link></div>
-        <div className="servers-3d"><Glass3D variant="servers" /><span className="pin p1">Veghel</span><span className="pin p2">Helchteren</span></div>
+        <div className="servers-3d"><Racks3D />
+          <p className="pin p1"><strong>Veghel</strong> {tx.nl[lang]}<span>{tx.main[lang]}</span></p>
+          <p className="pin p2"><strong>Helchteren</strong> {tx.be[lang]}<span>{tx.reserve[lang]}</span></p>
+        </div>
       </section>
 
       <section className="wrap work">
@@ -108,7 +111,7 @@ export default async function Home({ params }: LangProps) {
         <ul className="rail">
           {cases.map((c) => (
             <li key={c.slug} data-in><Link href={href(lang, "/work") + `#${c.slug}`}>
-              <div className="rail-img"><Image src={c.image} alt={c.alt[lang]} fill sizes="(max-width: 700px) 85vw, 420px" /></div>
+              <div className="rail-img"><Image src={c.image} alt={c.alt[lang]} fill sizes="(max-width: 520px) 100vw, (max-width: 1000px) 50vw, 320px" /></div>
               <h3>{c.name}</h3><p>{c.made[lang]}</p>
             </Link></li>
           ))}
