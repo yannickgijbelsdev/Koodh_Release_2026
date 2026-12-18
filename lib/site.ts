@@ -191,7 +191,8 @@ export const services: Page[] = [
         includes: [
           { en: "Fully designed to measure, no template", nl: "Volledig op maat ontworpen, geen sjabloon" },
           { en: "Up to 15 pages and 3 custom features", nl: "Tot 15 pagina’s en 3 functies op maat" },
-          { en: `Everything in Koodh Plus: website support for the first year (then ${money(p.supportWebsite / 3, "en")} per month), the Claude MCP connection and higher priority`, nl: `Alles van Koodh Plus: het eerste jaar supportcontract website (daarna ${money(p.supportWebsite / 3, "nl")} per maand), de MCP-koppeling met Claude en hogere prioriteit` },
+          { en: `3 years of website support included, also at the weekend (then ${money(p.supportWebsite / 3, "en")} per month)`, nl: `3 jaar supportcontract website inbegrepen, ook in het weekend (daarna ${money(p.supportWebsite / 3, "nl")} per maand)` },
+          { en: "The Claude MCP connection and higher priority, as in Koodh Plus", nl: "De MCP-koppeling met Claude en hogere prioriteit, zoals bij Koodh Plus" },
         ],
       },
     ],

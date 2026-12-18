@@ -21,7 +21,7 @@ const tx = {
     { en: `Fixed? You get an invoice for those hours at ${money(p.remoteHour, "en")} per hour.`, nl: `Opgelost? Dan krijg je een factuur voor die uren, aan ${money(p.remoteHour, "nl")} per uur.` },
     { en: "Not fixed? Then you pay nothing for it.", nl: "Niet opgelost? Dan betaal je er niets voor." },
   ],
-  incl: { en: "With Koodh Plus, Koodh Signature or a custom-built website, the website support contract is included for the first year.", nl: "Bij Koodh Plus, Koodh Signature of een website die we op maat bouwen, zit het supportcontract website het eerste jaar erbij." },
+  incl: { en: "Koodh Plus includes the website support contract for the first year. Koodh Signature includes it for 3 years, also at the weekend.", nl: "Bij Koodh Plus zit het supportcontract website het eerste jaar erbij. Bij Koodh Signature drie jaar, ook in het weekend." },
   howH: { en: "What we do when something breaks", nl: "Wat we doen bij een storing" },
   mail: { en: "Support by e-mail", nl: "Support via mail" },
 };
