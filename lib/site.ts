@@ -175,7 +175,7 @@ export const services: Page[] = [
     },
     offers: [
       { name: { en: "Website Non-Profit", nl: "Website Non-Profit" }, amount: p.siteNonProfit, unit: "once", note: { en: `A basic site for clubs and non-profits with a few standard pages: home, about and contact with a form. Every extra page is development work, at ${money(p.customHour, "en")} per hour. Proof of non-profit status required`, nl: `Een basiswebsite voor verenigingen en vzw’s met enkele standaardpagina’s: home, over ons en contact met formulier. Elke extra pagina is ontwikkelwerk, aan ${money(p.customHour, "nl")} per uur. Een bewijs van non-profit is vereist` } },
-      { name: { en: "Website Business", nl: "Website Business" }, amount: p.siteBusiness, unit: "once", note: { en: "Home, about, team, contact with a form, and search", nl: "Home, over ons, team, contact met formulier en een zoekfunctie" } },
+      { name: { en: "Website Business", nl: "Website Business" }, amount: p.siteBusiness, unit: "once", note: { en: "Home, about, team, contact with a form and search, with the option to add a simple webshop", nl: "Home, over ons, team, contact met formulier en een zoekfunctie, met de mogelijkheid om er een eenvoudige webshop bij te nemen" } },
       { name: { en: "Website All-in", nl: "Website All-in" }, amount: p.siteAllIn, unit: "once", note: { en: "Fully custom, with no limit on pages or features. Hosting and website support contracts included", nl: "Volledig op maat, zonder limiet op pagina’s of functies. Supportcontract hosting en website inbegrepen" } },
     ],
     extrasTitle: { en: "Hosting and extras", nl: "Hosting en extra’s" },
