@@ -22,7 +22,7 @@ const tx = {
   from: { en: "From", nl: "Vanaf" },
   servH: { en: "The rest of your workday", nl: "De rest van je werkdag" },
   srvH: { en: "Every site we make runs on our own servers", nl: "Elke site die we maken draait op onze eigen servers" },
-  srvP: { en: "They stand in the Netherlands, with a reserve copy in Belgium. If something breaks, the people who built it fix it.", nl: "Ze staan in Nederland, met een reservekopie in België. Gaat er iets mis, dan lossen de mensen die het bouwden het op." },
+  srvP: { en: "They stand in the Netherlands, with a reserve copy in Belgium. If something breaks, we fix it.", nl: "Ze staan in Nederland, met een reservekopie in België. Gaat er iets mis, dan lossen wij het op." },
   srvA: { en: "Websites and hosting", nl: "Websites en hosting" },
   nl: { en: "Netherlands", nl: "Nederland" }, be: { en: "Belgium", nl: "België" },
   main: { en: "Where your site runs", nl: "Hier draait je site" }, reserve: { en: "Reserve copy", nl: "Reservekopie" },
