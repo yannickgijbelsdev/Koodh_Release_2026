@@ -197,7 +197,7 @@ export const services: Page[] = [
     ],
     extrasTitle: { en: "Hosting and extras", nl: "Hosting en extra’s" },
     extras: [
-      { name: { en: "Koodh Lite", nl: "Koodh Lite" }, amount: p.hostingBasic, unit: "quarter", note: { en: "On our own servers in Veghel, with a copy in Belgium and uploads from Germany", nl: "Op onze eigen servers in Veghel, met een kopie in België en uploads vanuit Duitsland" } },
+      { name: { en: "Koodh Lite", nl: "Koodh Lite" }, amount: p.hostingBasic, unit: "quarter", note: { en: "Hosting for a smaller site on our own servers in Veghel. You get an SSL certificate we renew automatically, a reserve copy in Belgium in case something goes wrong, and your images, videos and audio loading from Germany", nl: "Hosting voor een kleinere site op onze eigen servers in Veghel. Je krijgt een SSL-certificaat dat we automatisch verlengen, een reservekopie in België voor als er iets misloopt, en je afbeeldingen, video’s en audio laden vanuit Duitsland" } },
       { name: { en: "Koodh to Go", nl: "Koodh to Go" }, amount: p.hostingStandard, unit: "quarter", note: { en: "A server that keeps your website fast. It does not scale with the number of visitors", nl: "Een server die ervoor zorgt dat je website snel laadt. Hij schaalt niet mee met het aantal bezoekers" } },
       { name: { en: "Koodh Extreme Tweak", nl: "Koodh Extreme Tweak" }, amount: p.hostingPerformance, unit: "quarter", from: true, note: { en: "Scales with what your website needs", nl: "Schaalt mee met wat je website nodig heeft" } },
       { name: { en: "Webshop module", nl: "Webshopmodule" }, amount: p.siteShop, unit: "once", note: { en: "", nl: "" } },
