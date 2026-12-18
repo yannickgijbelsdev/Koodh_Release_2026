@@ -12,7 +12,7 @@ Every text is written as `{ en: "...", nl: "..." }`, and the build fails if one 
 
 | What | File |
 | --- | --- |
-| Prices | `lib/prices.ts` |
+| Prices (copied from Odoo) | `lib/prices.ts` |
 | Products, services, client work | `lib/site.ts` |
 | Short interface texts | `lib/ui.ts` |
 | Homepage and other page texts | top of each `app/[lang]/.../page.tsx` |

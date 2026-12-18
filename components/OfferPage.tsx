@@ -3,6 +3,7 @@ import JsonLd from "./JsonLd";
 import FramesDemo from "./FramesDemo";
 import SignatureDemo from "./SignatureDemo";
 import PageBg from "./PageBg";
+import { PriceCards, PriceExtras } from "./Prices";
 import Split from "./Split";
 import StationDemo from "./StationDemo";
 import { href, type Lang } from "@/lib/i18n";
@@ -38,10 +39,11 @@ export default function OfferPage({ p, dir, lang }: { p: Page; dir: "clara" | "s
       </section>
       {p.steps && <section className="wrap split"><Split text={tx.how[lang]} /><ol className="steps">{p.steps.map((s) => <li key={s.en} data-in>{s[lang]}</li>)}</ol></section>}
       <section className="cost">
-        <div className="wrap split">
+        <div className="wrap">
           <Split text={tx.price[lang]} />
-          <div>
-            {p.offers.map((o) => <div className="offer" key={o.price.en} data-in><p className="amount"><span>{o.price[lang]}</span></p><p>{o.note[lang]}</p></div>)}
+          <PriceCards offers={p.offers} lang={lang} />
+          {p.extras && <PriceExtras offers={p.extras} lang={lang} />}
+          <div className="cost-end">
             <Link className="btn" href={contact}>{p.cta[lang]}</Link>
             <p className="small">{ui.vat[lang]}</p>
           </div>

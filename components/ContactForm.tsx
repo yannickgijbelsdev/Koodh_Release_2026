@@ -16,7 +16,7 @@ const tx = {
 };
 const starts: Record<string, { en: string; nl: string }> = {
   radio: { en: "I’d like to see Clara with my own station: ", nl: "Ik wil Clara graag bekijken met mijn eigen zender: " },
-  frames: { en: "I’d like to book an event pass for Clara Frames. Our event is on ", nl: "Ik wil graag een evenementpas voor Clara Frames boeken. Ons evenement is op " },
+  frames: { en: "I’d like to start with Clara Frames. We stream with ", nl: "Ik wil graag starten met Clara Frames. We streamen met " },
   campaigns: { en: "I’d like a demo of Clara Campaigns. We send mail to about this many people: ", nl: "Ik wil graag een demo van Clara Campaigns. We mailen ongeveer zoveel mensen: " },
   website: { en: "I’d like to talk about a website for ", nl: "Ik wil het graag hebben over een website voor " },
   "microsoft-365": { en: "I’d like to book the Microsoft 365 check. Our number of mailboxes: ", nl: "Ik wil graag de Microsoft 365-check boeken. Ons aantal mailboxen: " },

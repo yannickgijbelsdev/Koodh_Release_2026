@@ -7,8 +7,7 @@ import Icon from "@/components/Icon";
 import Split from "@/components/Split";
 import { href } from "@/lib/i18n";
 import { getLang, meta, type LangProps } from "@/lib/page";
-import { prices } from "@/lib/prices";
-import { cases, products, services, site } from "@/lib/site";
+import { cases, products, services, site, startsAt } from "@/lib/site";
 import { ui } from "@/lib/ui";
 
 const tx = {
@@ -17,7 +16,6 @@ const tx = {
   cta: { en: "Discover Clara", nl: "Ontdek Clara" },
   forget: { en: "Forget five separate programs", nl: "Vergeet vijf losse programma’s" },
   forgetP: { en: "Clara brings your news, schedule, livestream graphics and newsletters together. You learn one tool, and we look after it.", nl: "Clara brengt je nieuws, programmering, livestreamgraphics en nieuwsbrieven samen. Je leert één programma, en wij zorgen ervoor." },
-  from: { en: "From", nl: "Vanaf" },
   servH: { en: "The rest of your workday", nl: "De rest van je werkdag" },
   srvH: { en: "Every site we make runs on our own servers", nl: "Elke site die we maken draait op onze eigen servers" },
   srvP: { en: "They stand in the Netherlands, with a reserve copy in Belgium. If something breaks, we fix it.", nl: "Ze staan in Nederland, met een reservekopie in België. Gaat er iets mis, dan lossen wij het op." },
@@ -60,19 +58,19 @@ export default async function Home({ params }: LangProps) {
             <div className="tile t-blue"><Image src="/img/work/grk-studio.jpg" alt="" fill sizes="400px" className="blur" />
               <div className="w-card w-list">{tx.rows.map((r, n) => <p key={n} className={n === 2 ? "on" : undefined}><span className="w-ic"><Icon name={["globe", "spark", "chat", "cloud"][n]} /></span>{r[lang]}<b>16:{["00", "04", "11", "20"][n]}</b></p>)}</div>
             </div>
-            <h3>{radio.name[lang]}</h3><p>{radio.lead[lang]}</p><span className="from">{tx.from[lang]} €&nbsp;{prices.radioMonth}</span>
+            <h3>{radio.name[lang]}</h3><p>{radio.lead[lang]}</p><span className="from">{startsAt(radio, lang)}</span>
           </Link></li>
           <li data-in><Link href={href(lang, "/clara/frames")}>
             <div className="tile t-warm"><Image src="/img/work/studio-wonderland.jpg" alt="" fill sizes="400px" className="blur" />
               <div className="w-third"><strong>{tx.guest[lang]}</strong><span>{tx.role[lang]}</span></div>
             </div>
-            <h3>{frames.name[lang]}</h3><p>{frames.lead[lang]}</p><span className="from">€&nbsp;{prices.framesEvent} {lang === "nl" ? "per evenement" : "per event"}</span>
+            <h3>{frames.name[lang]}</h3><p>{frames.lead[lang]}</p><span className="from">{startsAt(frames, lang)}</span>
           </Link></li>
           <li data-in><Link href={href(lang, "/clara/campaigns")}>
             <div className="tile t-sky"><Image src="/img/work/sinterklaas-genk.jpg" alt="" fill sizes="400px" className="blur" />
               <div className="w-card w-mail"><p className="w-to">{tx.to[lang]}</p><strong>{tx.mailH[lang]}</strong><span>{tx.mailP[lang]}</span><i /><i /></div>
             </div>
-            <h3>{campaigns.name[lang]}</h3><p>{campaigns.lead[lang]}</p><span className="from">{campaigns.offers[0].price[lang]}</span>
+            <h3>{campaigns.name[lang]}</h3><p>{campaigns.lead[lang]}</p><span className="from">{startsAt(campaigns, lang)}</span>
           </Link></li>
         </ul>
         <p className="small">{ui.example[lang]}</p>
@@ -87,7 +85,7 @@ export default async function Home({ params }: LangProps) {
               <Icon name={icons[s.slug]} />
               <h3>{s.name[lang]}</h3>
               <p>{s.title[lang]}</p>
-              <span className="from">{s.offers[0].price[lang]}<Icon name="arrow" /></span>
+              <span className="from">{startsAt(s, lang)}<Icon name="arrow" /></span>
             </Link></li>
           ))}
         </ul>

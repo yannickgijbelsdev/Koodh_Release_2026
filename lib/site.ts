@@ -1,5 +1,6 @@
 import type { T } from "./i18n";
-import { prices as p } from "./prices";
+import type { Lang } from "./i18n";
+import { money, prices as p, short, type Unit } from "./prices";
 
 export const site = {
   name: "Koodh",
@@ -17,7 +18,7 @@ export const site = {
   } as T,
 };
 
-export type Offer = { price: T; note: T };
+export type Offer = { name: T; amount: number; unit: Unit; from?: boolean; note: T };
 export type Page = {
   slug: string;
   topic: string;
@@ -27,11 +28,16 @@ export type Page = {
   seo: T;
   seoText: T;
   offers: Offer[];
+  /** Smaller add-ons, listed under the main prices. */
+  extras?: Offer[];
   cta: T;
   points: { title: T; text: T }[];
   steps?: T[];
   demo?: "station" | "frames" | "signature";
 };
+
+/** The first price of a page, for cards: "Vanaf € 750 eenmalig". */
+export const startsAt = (pg: Page, lang: Lang) => short({ ...pg.offers[0], from: pg.offers.length > 1 || pg.offers[0].from }, lang);
 
 /** The three Clara products, one page each: /clara/[slug] */
 export const products: Page[] = [
@@ -46,12 +52,15 @@ export const products: Page[] = [
     },
     seo: { en: "Radio station website, schedule and rundowns", nl: "Website, programmering en draaiboeken voor radiozenders" },
     seoText: {
-      en: `Clara runs your radio station's website, news, show schedule and rundowns from one place. From €${p.radioMonth} per month.`,
-      nl: `Met Clara beheer je de website, het nieuws, de programmering en de draaiboeken van je radiozender op één plek. Vanaf € ${p.radioMonth} per maand.`,
+      en: `Clara runs your radio station's website, news, show schedule and rundowns from one place. Clara Radio costs €${p.claraRadio} per quarter.`,
+      nl: `Met Clara beheer je de website, het nieuws, de programmering en de draaiboeken van je radiozender op één plek. Clara Radio kost € ${p.claraRadio} per kwartaal.`,
     },
     offers: [
-      { price: { en: `€${p.radioMonth} per month`, nl: `€ ${p.radioMonth} per maand` }, note: { en: "Website, news, schedule and rundowns, with hosting and updates", nl: "Website, nieuws, programmering en draaiboeken, met hosting en updates" } },
-      { price: { en: `€${p.radioSetup} once`, nl: `€ ${p.radioSetup} eenmalig` }, note: { en: "Setup in your own house style", nl: "Inrichting in je eigen huisstijl" } },
+      { name: { en: "Clara Radio", nl: "Clara Radio" }, amount: p.claraRadio, unit: "quarter", note: { en: "Show schedule, RDS and video endpoints", nl: "Programmaplanning, RDS en video-endpoints" } },
+      { name: { en: "Clara Content", nl: "Clara Content" }, amount: p.claraContent, unit: "quarter", note: { en: "Publish news to your website, through WordPress or the Clara API", nl: "Nieuws publiceren op je website, via WordPress of de Clara API" } },
+    ],
+    extras: [
+      { name: { en: "Clara Monitor", nl: "Clara Monitor" }, amount: p.claraMonitor, unit: "quarter", note: { en: "Keep an eye on your ZeroTier network and devices", nl: "Volg je ZeroTier-netwerk en verbonden toestellen" } },
     ],
     cta: { en: "See Clara with your own station", nl: "Bekijk Clara met je eigen zender" },
     points: [
@@ -74,14 +83,13 @@ export const products: Page[] = [
     },
     seo: { en: "Livestream graphics and lower thirds", nl: "Livestreamgraphics en naambalken" },
     seoText: {
-      en: `Lower thirds and a live ticker for your livestream, controlled from a browser. €${p.framesEvent} per event.`,
-      nl: `Naambalken en een liveticker voor je livestream, bediend vanuit je browser. € ${p.framesEvent} per evenement.`,
+      en: `Lower thirds, placards and a live ticker for your livestream, linked to vMix. €${p.claraFrames} per quarter.`,
+      nl: `Naambalken, pancartes en een liveticker voor je livestream, gekoppeld aan vMix. € ${p.claraFrames} per kwartaal.`,
     },
     offers: [
-      { price: { en: `€${p.framesEvent} per event`, nl: `€ ${p.framesEvent} per evenement` }, note: { en: "Three days, set up in your house style and tested with you", nl: "Drie dagen, ingericht in je huisstijl en vooraf samen getest" } },
-      { price: { en: `€${p.framesMonth} per month`, nl: `€ ${p.framesMonth} per maand` }, note: { en: "For teams that stream more often", nl: "Voor wie vaker streamt" } },
+      { name: { en: "Clara Frames", nl: "Clara Frames" }, amount: p.claraFrames, unit: "quarter", note: { en: "Lower thirds, placards and a news ticker in vMix", nl: "Naambalken, pancartes en een nieuwsticker in vMix" } },
     ],
-    cta: { en: "Book an event pass", nl: "Boek een evenementpas" },
+    cta: { en: "Start with Clara Frames", nl: "Start met Clara Frames" },
     points: [
       { title: { en: "Lower thirds", nl: "Naambalken" }, text: { en: "Prepare every speaker in advance and bring them up with one click.", nl: "Zet elke spreker vooraf klaar en breng ze met één klik in beeld." } },
       { title: { en: "Placards", nl: "Pancartes" }, text: { en: "Announce what is coming, or what viewers are watching.", nl: "Kondig aan wat er komt, of wat de kijker nu ziet." } },
@@ -100,11 +108,13 @@ export const products: Page[] = [
     },
     seo: { en: "Newsletters and marketing mail", nl: "Nieuwsbrieven en marketingmail" },
     seoText: {
-      en: "Write, send and follow up newsletters and marketing mails with Clara Campaigns, made by Koodh.",
-      nl: "Schrijf, verstuur en volg nieuwsbrieven en marketingmails met Clara Campaigns, gemaakt door Koodh.",
+      en: `Write, send and follow up newsletters and marketing mails with Clara Campaigns, made by Koodh. €${p.claraCampaigns} per quarter.`,
+      nl: `Schrijf, verstuur en volg nieuwsbrieven en marketingmails met Clara Campaigns, gemaakt door Koodh. € ${p.claraCampaigns} per kwartaal.`,
     },
-    offers: [{ price: { en: "Price on request", nl: "Prijs op aanvraag" }, note: { en: "It depends on how many people you write to", nl: "Die hangt af van hoeveel mensen je aanschrijft" } }],
-    cta: { en: "Request a demo", nl: "Vraag een demo aan" },
+    offers: [
+      { name: { en: "Clara Campaigns", nl: "Clara Campaigns" }, amount: p.claraCampaigns, unit: "quarter", note: { en: "Newsletters and marketing campaigns, sent from Clara", nl: "Nieuwsbrieven en marketingcampagnes, verstuurd vanuit Clara" } },
+    ],
+    cta: { en: "Start with Clara Campaigns", nl: "Start met Clara Campaigns" },
     points: [
       { title: { en: "Newsletters", nl: "Nieuwsbrieven" }, text: { en: "Write your newsletter and send it from the same screen.", nl: "Schrijf je nieuwsbrief en verstuur hem vanuit hetzelfde scherm." } },
       { title: { en: "Audiences", nl: "Doelgroepen" }, text: { en: "Keep your contacts in groups, so people get the mail that is meant for them.", nl: "Verdeel je contacten in groepen, zodat iedereen de mail krijgt die voor hem bedoeld is." } },
@@ -126,10 +136,25 @@ export const services: Page[] = [
     },
     seo: { en: "Custom websites and webshops", nl: "Websites en webshops op maat" },
     seoText: {
-      en: "Custom websites, webshops and client portals, designed and built from scratch by Koodh, with hosting, updates and backups.",
-      nl: "Websites, webshops en klantportalen op maat, vanaf nul ontworpen en gebouwd door Koodh, met hosting, updates en back-ups.",
+      en: `Custom websites and webshops, designed and built from scratch by Koodh, from €${p.siteNonProfit}. With hosting, updates and backups.`,
+      nl: `Websites en webshops op maat, vanaf nul ontworpen en gebouwd door Koodh, vanaf € ${p.siteNonProfit}. Met hosting, updates en back-ups.`,
     },
-    offers: [{ price: { en: "Fixed quote", nl: "Vaste offerte" }, note: { en: "You know the price before we start", nl: "Je kent de prijs voordat we beginnen" } }],
+    offers: [
+      { name: { en: "Website Non-Profit", nl: "Website Non-Profit" }, amount: p.siteNonProfit, unit: "once", note: { en: "For clubs and non-profits: home, about and a contact page with a form", nl: "Voor verenigingen en vzw’s: home, over ons en een contactpagina met formulier" } },
+      { name: { en: "Website Business", nl: "Website Business" }, amount: p.siteBusiness, unit: "once", note: { en: "Home, about, team, contact with a form, and search", nl: "Home, over ons, team, contact met formulier en een zoekfunctie" } },
+      { name: { en: "Website All-in", nl: "Website All-in" }, amount: p.siteAllIn, unit: "once", note: { en: "Fully custom, with no limit on pages or features", nl: "Volledig op maat, zonder limiet op pagina’s of functies" } },
+      { name: { en: "Hosting", nl: "Hosting" }, amount: p.hostingBasic, unit: "quarter", from: true, note: { en: `In the Netherlands and Belgium. Standard €${p.hostingStandard}, Performance €${p.hostingPerformance}`, nl: `In Nederland en België. Standard € ${p.hostingStandard}, Performance € ${p.hostingPerformance}` } },
+    ],
+    extras: [
+      { name: { en: "Webshop module", nl: "Webshopmodule" }, amount: p.siteShop, unit: "once", note: { en: "", nl: "" } },
+      { name: { en: "Extra language", nl: "Extra taal" }, amount: p.siteLanguage, unit: "once", note: { en: "", nl: "" } },
+      { name: { en: "News or blog module", nl: "Nieuws- of blogmodule" }, amount: p.siteNews, unit: "once", note: { en: "", nl: "" } },
+      { name: { en: "Extra page", nl: "Extra pagina" }, amount: p.sitePage, unit: "once", note: { en: "", nl: "" } },
+      { name: { en: "Extra form or feature", nl: "Extra formulier of functie" }, amount: p.siteFeature, unit: "once", note: { en: "", nl: "" } },
+      { name: { en: "Website support contract", nl: "Supportcontract website" }, amount: p.supportWebsite, unit: "quarter", note: { en: "", nl: "" } },
+      { name: { en: "Changes", nl: "Aanpassingen" }, amount: p.siteHour, unit: "hour", note: { en: `Or €${p.siteHours10} for 10 hours`, nl: `Of € ${p.siteHours10} voor 10 uur` } },
+      { name: { en: ".be, .nl or .eu domain", nl: "Domeinnaam .be, .nl of .eu" }, amount: p.domainBe, unit: "year", note: { en: "", nl: "" } },
+    ],
     cta: { en: "Tell us about your project", nl: "Vertel ons over je project" },
     points: [
       { title: { en: "Built for you", nl: "Gebouwd voor jou" }, text: { en: "We start with what visitors come to do, and design from there. No ready-made template.", nl: "We beginnen bij wat bezoekers komen doen en ontwerpen van daaruit. Geen standaardsjabloon." } },
@@ -144,19 +169,21 @@ export const services: Page[] = [
     name: { en: "Microsoft 365", nl: "Microsoft 365" },
     title: { en: "Find out what your Microsoft 365 is missing.", nl: "Ontdek wat er aan jullie Microsoft 365 ontbreekt." },
     lead: {
-      en: "We check your setup and write down what is fine, what can wait and what needs fixing now, with a price for each repair.",
-      nl: "We controleren jullie omgeving en schrijven op wat goed is, wat kan wachten en wat nu hersteld moet worden, met een prijs per reparatie.",
+      en: "We check your setup and write down what is fine, what can wait and what needs fixing now, with the time each repair takes.",
+      nl: "We controleren jullie omgeving en schrijven op wat goed is, wat kan wachten en wat nu hersteld moet worden, met de tijd die elke reparatie vraagt.",
     },
     seo: { en: "Microsoft 365 check, migration and management", nl: "Microsoft 365-check, migratie en beheer" },
     seoText: {
-      en: `A Microsoft 365 check for €${p.m365Check}: sign-in, licences, backups, sharing and mail delivery. Koodh also handles migrations and management.`,
-      nl: `Een Microsoft 365-check voor € ${p.m365Check}: aanmelding, licenties, back-ups, deelrechten en mailbezorging. Koodh doet ook migraties en beheer.`,
+      en: `Microsoft 365 licences from ${money(p.m365Basic, "en")} per user per quarter, plus checks, migrations and management by Koodh: sign-in, licences, backups, sharing and mail delivery.`,
+      nl: `Microsoft 365-licenties vanaf ${money(p.m365Basic, "nl")} per gebruiker per kwartaal, en controle, migratie en beheer door Koodh: aanmelding, licenties, back-ups, deelrechten en mailbezorging.`,
     },
     offers: [
-      { price: { en: `€${p.m365Check} for the check`, nl: `€ ${p.m365Check} voor de check` }, note: { en: "Deducted from the bill if we do the repairs", nl: "We trekken het van de rekening af als wij de reparaties doen" } },
-      { price: { en: "Fixed quote", nl: "Vaste offerte" }, note: { en: "For migrations and ongoing management", nl: "Voor migraties en doorlopend beheer" } },
+      { name: { en: "Business Basic", nl: "Business Basic" }, amount: p.m365Basic, unit: "userQuarter", note: { en: "Mail, Teams and OneDrive, in the browser", nl: "Mail, Teams en OneDrive, in de browser" } },
+      { name: { en: "Business Standard", nl: "Business Standard" }, amount: p.m365Standard, unit: "userQuarter", note: { en: "Adds the desktop apps: Word, Excel, Outlook", nl: "Met de desktopapps: Word, Excel, Outlook" } },
+      { name: { en: "Business Premium", nl: "Business Premium" }, amount: p.m365Premium, unit: "userQuarter", note: { en: "Adds device management and extra security", nl: "Met toestelbeheer en extra beveiliging" } },
+      { name: { en: "Check, migration and management", nl: "Check, migratie en beheer" }, amount: p.remoteHour, unit: "hour", note: { en: "Remote support at our hourly rate", nl: "Ondersteuning op afstand aan ons uurtarief" } },
     ],
-    cta: { en: "Book the check", nl: "Boek de check" },
+    cta: { en: "Ask for a check", nl: "Vraag een check aan" },
     points: [
       { title: { en: "Sign-in", nl: "Aanmelden" }, text: { en: "Is two-step sign-in on for everyone, and who has admin rights?", nl: "Staat aanmelden in twee stappen voor iedereen aan, en wie heeft beheerdersrechten?" } },
       { title: { en: "Licences", nl: "Licenties" }, text: { en: "Which licences do you pay for that nobody uses?", nl: "Voor welke licenties betaal je die niemand gebruikt?" } },
@@ -180,8 +207,8 @@ export const services: Page[] = [
       nl: "Eén e-mailhandtekening in jullie huisstijl voor elke collega, met elk kwartaal een nieuwe banner. Ontworpen en uitgerold door Koodh met Xink.",
     },
     offers: [
-      { price: { en: `€${p.signaturesMonth} per month`, nl: `€ ${p.signaturesMonth} per maand` }, note: { en: "Changes and four banners a year, Xink licences not included", nl: "Wijzigingen en vier banners per jaar, exclusief Xink-licenties" } },
-      { price: { en: `€${p.signaturesSetup} once`, nl: `€ ${p.signaturesSetup} eenmalig` }, note: { en: "Design and rollout to every mailbox", nl: "Ontwerp en uitrol naar elke mailbox" } },
+      { name: { en: "Xink for 10 users", nl: "Xink voor 10 gebruikers" }, amount: p.xink10, unit: "quarter", note: { en: "One signature for every colleague, managed in one place", nl: "Eén handtekening voor elke collega, op één plek beheerd" } },
+      { name: { en: "Each extra user", nl: "Elke extra gebruiker" }, amount: p.xinkExtra, unit: "quarter", note: { en: "For teams larger than ten", nl: "Voor teams groter dan tien" } },
     ],
     cta: { en: "Get a free example", nl: "Vraag een gratis voorbeeld" },
     points: [
@@ -195,19 +222,23 @@ export const services: Page[] = [
     slug: "claude",
     topic: "claude",
     name: { en: "Claude for your team", nl: "Claude voor je team" },
-    title: { en: "One day, one task Claude takes off your hands.", nl: "Eén dag, één taak die Claude je uit handen neemt." },
+    title: { en: "Claude for your team, connected to the tools you already use.", nl: "Claude voor je team, gekoppeld aan de programma’s die je al gebruikt." },
     lead: {
       en: "We connect Claude to a tool you already use, so it can look things up or prepare work for you. We did the same for Clara.",
       nl: "We koppelen Claude aan een programma dat je al gebruikt, zodat het dingen kan opzoeken of werk kan voorbereiden. Voor Clara deden we hetzelfde.",
     },
     seo: { en: "Connect Claude to your own tools", nl: "Claude koppelen aan je eigen programma’s" },
     seoText: {
-      en: `Koodh connects Claude to the tools your team uses, with custom MCP connectors. One working connection in a day for €${p.claudeDay}.`,
-      nl: `Koodh koppelt Claude aan de programma’s van je team, met MCP-koppelingen op maat. Eén werkende koppeling in een dag voor € ${p.claudeDay}.`,
+      en: `Koodh supplies Claude licences and connects Claude to the tools your team uses, with custom MCP connectors at €${p.customHour} per hour.`,
+      nl: `Koodh levert Claude-licenties en koppelt Claude aan de programma’s van je team, met MCP-koppelingen op maat aan € ${p.customHour} per uur.`,
     },
     offers: [
-      { price: { en: `€${p.claudeDay} for the day`, nl: `€ ${p.claudeDay} voor de dag` }, note: { en: "One connection, tested and explained to two colleagues", nl: "Eén koppeling, getest en uitgelegd aan twee collega’s" } },
-      { price: { en: `€${p.claudeMonth} per month`, nl: `€ ${p.claudeMonth} per maand` }, note: { en: "Maintenance, only if you want it", nl: "Onderhoud, alleen als je dat wilt" } },
+      { name: { en: "Claude Pro", nl: "Claude Pro" }, amount: p.claudePro, unit: "userQuarter", note: { en: "For one person who uses Claude every day", nl: "Voor één persoon die elke dag met Claude werkt" } },
+      { name: { en: "Claude Team", nl: "Claude Team" }, amount: p.claudeTeam, unit: "userQuarter", note: { en: `Shared projects and central billing. Premium seat ${money(p.claudeTeamPremium, "en")}`, nl: `Gedeelde projecten en één factuur. Premiumlicentie ${money(p.claudeTeamPremium, "nl")}` } },
+      { name: { en: "Connection to your tools", nl: "Koppeling met je programma’s" }, amount: p.customHour, unit: "hour", note: { en: "Built, tested and explained to your team", nl: "Gebouwd, getest en uitgelegd aan je team" } },
+    ],
+    extras: [
+      { name: { en: "Claude Max", nl: "Claude Max" }, amount: p.claudeMax, unit: "userQuarter", note: { en: "For very heavy daily use", nl: "Voor heel intensief dagelijks gebruik" } },
     ],
     cta: { en: "Plan a 20-minute call", nl: "Plan een gesprek van 20 minuten" },
     points: [
@@ -216,7 +247,7 @@ export const services: Page[] = [
       { title: { en: "Publishing", nl: "Publiceren" }, text: { en: "“Turn these notes into a news item and save it as a draft.”", nl: "“Maak van deze notities een nieuwsbericht en zet het klaar als concept.”" } },
     ],
     steps: [
-      { en: "We call for 20 minutes and pick one task that comes back every week. If it won’t fit in a day, we say so.", nl: "We bellen 20 minuten en kiezen één taak die elke week terugkomt. Past die niet in een dag, dan zeggen we dat." },
+      { en: "We call for 20 minutes and pick one task that comes back every week. You know how many hours it takes before we start.", nl: "We bellen 20 minuten en kiezen één taak die elke week terugkomt. Je weet hoeveel uur het vraagt voordat we beginnen." },
       { en: "We build the connection and test it with your own examples.", nl: "We bouwen de koppeling en testen die met jullie eigen voorbeelden." },
       { en: "Two colleagues learn to work with it before we leave.", nl: "Twee collega’s leren ermee werken voordat we weggaan." },
     ],

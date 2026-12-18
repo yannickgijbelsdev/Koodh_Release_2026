@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { href } from "@/lib/i18n";
 import PageBg from "@/components/PageBg";
+import { PriceExtras } from "@/components/Prices";
 import Split from "@/components/Split";
 import { getLang, meta, type LangProps } from "@/lib/page";
 import { products, services } from "@/lib/site";
+import { money, unit } from "@/lib/prices";
 import { ui } from "@/lib/ui";
 
 const tx = {
   h: { en: "What everything costs", nl: "Wat alles kost" },
-  lead: { en: "If your situation is different, you get a fixed quote before we start.", nl: "Is jouw situatie anders, dan krijg je een vaste offerte voordat we beginnen." },
-  seoText: { en: "All prices for Clara, Microsoft 365, e-mail signatures and Claude by Koodh.", nl: "Alle prijzen voor Clara, Microsoft 365, e-mailhandtekeningen en Claude van Koodh." },
+  lead: { en: "These are the prices we invoice. Subscriptions are billed per quarter. Need something else? You get a fixed quote before we start.", nl: "Dit zijn de prijzen die we factureren. Abonnementen rekenen we per kwartaal af. Iets anders nodig? Dan krijg je een vaste offerte voordat we beginnen." },
+  seoText: { en: "All prices for Clara, websites, hosting, Microsoft 365, e-mail signatures and Claude by Koodh.", nl: "Alle prijzen voor Clara, websites, hosting, Microsoft 365, e-mailhandtekeningen en Claude van Koodh." },
   ask: { en: "Ask a question", nl: "Stel een vraag" },
 };
 export async function generateMetadata({ params }: LangProps): Promise<Metadata> { return meta(await getLang(params), "/pricing", ui.pricing, tx.seoText); }
@@ -28,7 +30,10 @@ export default async function Pricing({ params }: LangProps) {
             {g.items.map((p) => (
               <li key={p.slug} data-in>
                 <h3><Link href={href(lang, `/${g.dir}/${p.slug}`)}>{p.name[lang]}</Link></h3>
-                <div>{p.offers.map((o) => <p key={o.price.en}><strong>{o.price[lang]}</strong><span>{o.note[lang]}</span></p>)}</div>
+                <div>
+                  <ul className="prow">{p.offers.map((o) => <li key={o.name.en}><span>{o.name[lang]}<em>{o.note[lang]}</em></span><b>{o.from && (lang === "nl" ? "Vanaf " : "From ")}{money(o.amount, lang)} <small>{unit(o.unit, lang)}</small></b></li>)}</ul>
+                  {p.extras && <PriceExtras offers={p.extras} lang={lang} />}
+                </div>
               </li>
             ))}
           </ul>
