@@ -180,7 +180,6 @@ export const services: Page[] = [
         name: { en: "Website All-in", nl: "Website All-in" }, amount: p.siteAllIn, unit: "once",
         note: { en: "Everything in Website Business, built fully to measure, with no limit on pages or features. Plus:", nl: "Alles van de Website Business, volledig op maat en zonder limiet op pagina’s of functies. Daarbovenop:" },
         includes: [
-          { en: `Hosting support contract included (${money(p.supportHosting / 3, "en")} per month)`, nl: `Supportcontract hosting inbegrepen (${money(p.supportHosting / 3, "nl")} per maand)` },
           { en: `Website support contract included (${money(p.supportWebsite / 3, "en")} per month)`, nl: `Supportcontract website inbegrepen (${money(p.supportWebsite / 3, "nl")} per maand)` },
           { en: "A Claude MCP connection to your website: change things on the go by asking Claude. Requires a Claude subscription", nl: "Een MCP-koppeling met Claude: pas onderweg dingen aan op je website door het aan Claude te vragen. Vereist wel een Claude-abonnement" },
           { en: "Higher priority: your e-mails go to the front of the queue", nl: "Hogere prioriteit: je mails komen automatisch vooraan in de rij" },

@@ -27,7 +27,6 @@ export const prices = {
   hostingStandard: 75,
   hostingPerformance: 180,
   supportWebsite: 180,
-  supportHosting: 150,
   monitoring: 12,
   domainBe: 15,
   // Microsoft 365, per user per quarter
