@@ -84,7 +84,6 @@ export default async function Home({ params }: LangProps) {
         <ClaraRange lang={lang} />
       </section>
 
-      <Stack lang={lang} />
 
       <section className="frame panel">
         <Image src="/img/work/servers.jpg" alt="" fill sizes="100vw" className="bg" />
@@ -108,6 +107,8 @@ export default async function Home({ params }: LangProps) {
           <p className="pin p2"><strong>{tx.be[lang]}</strong><span>{tx.reserve[lang]}</span></p>
         </div>
       </section>
+
+      <Stack lang={lang} />
 
       <section className="wrap work">
         <div className="work-h"><Split text={tx.work[lang]} /><Link href={href(lang, "/work")}>{tx.allWork[lang]}</Link></div>
