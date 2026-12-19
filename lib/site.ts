@@ -297,7 +297,7 @@ export const services: Page[] = [
       { name: { en: "Business Premium", nl: "Business Premium" }, amount: p.m365Premium, unit: "userQuarter", note: { en: "Adds device management and extra security", nl: "Met toestelbeheer en extra beveiliging" } },
       { name: { en: "Check, migration and management", nl: "Check, migratie en beheer" }, amount: p.remoteHour, unit: "hour", note: { en: "Remote support at our hourly rate", nl: "Ondersteuning op afstand aan ons uurtarief" } },
     ],
-    cta: { en: "Ask for a check", nl: "Vraag een check aan" },
+    cta: { en: "Ask for a quote", nl: "Vraag een offerte aan" },
     priv: {
       title: { en: "Find out what your Microsoft 365 is missing.", nl: "Ontdek wat er aan je Microsoft 365 ontbreekt." },
       lead: {
