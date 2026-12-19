@@ -47,6 +47,7 @@ const tx = {
   tClaraA: { en: "All about Clara", nl: "Alles over Clara" },
   tDay: { en: "Your workday", nl: "Je werkdag" },
   tDayP: { en: "Mail, signatures and AI for your team, set up and managed by us.", nl: "Mail, handtekeningen en AI voor je team, door ons ingericht en beheerd." },
+  tDayHp: { en: "Your daily way of working, but just for you", nl: "Je dagelijkse manier van werken, maar dan enkel voor jou" },
   tDayPp: { en: "Your mail and Claude, set up and managed by us.", nl: "Je mail en Claude, door ons ingericht en beheerd." },
   tDayA: { en: "All services", nl: "Alle diensten" },
   tAi: { en: "AI at Koodh", nl: "AI bij Koodh" },
@@ -62,10 +63,10 @@ const tx = {
   mailH: { en: "News from this month", nl: "Nieuws van deze maand" }, mailP: { en: "Our new shop opens on Saturday", nl: "Onze nieuwe winkel opent zaterdag" },
   to: { en: "To 1,240 subscribers", nl: "Naar 1.240 abonnees" },
 };
-const topics: { id: string; icon: string; h: { en: string; nl: string }; p: { en: string; nl: string }; pp?: { en: string; nl: string } }[] = [
+const topics: { id: string; icon: string; h: { en: string; nl: string }; p: { en: string; nl: string }; pp?: { en: string; nl: string }; hp?: { en: string; nl: string } }[] = [
   { id: "websites", icon: "globe", h: { en: "Websites and web apps", nl: "Websites en web apps" }, p: { en: "Designed for you, built by us and running on our own servers.", nl: "Ontworpen voor jou, gebouwd door ons en draaiend op onze eigen servers." } },
   { id: "clara", icon: "screen", h: { en: "Clara", nl: "Clara" }, p: { en: "Manage your site, your broadcast and your newsletters yourself.", nl: "Beheer zelf je site, je uitzending en je nieuwsbrieven." } },
-  { id: "werkdag", icon: "cloud", h: { en: "Your workday", nl: "Je werkdag" }, p: { en: "Microsoft 365, e-mail signatures and Claude, set up and managed.", nl: "Microsoft 365, mailhandtekeningen en Claude, ingericht en beheerd." }, pp: { en: "Microsoft 365 and Claude, set up and managed.", nl: "Microsoft 365 en Claude, ingericht en beheerd." } },
+  { id: "werkdag", icon: "cloud", h: { en: "Your workday", nl: "Je werkdag" }, hp: { en: "Your daily way of working", nl: "Je dagelijkse manier van werken" }, p: { en: "Microsoft 365, e-mail signatures and Claude, set up and managed.", nl: "Microsoft 365, mailhandtekeningen en Claude, ingericht en beheerd." }, pp: { en: "Microsoft 365 and Claude, set up and managed.", nl: "Microsoft 365 en Claude, ingericht en beheerd." } },
   { id: "ai", icon: "chat", h: { en: "AI at Koodh", nl: "AI bij Koodh" }, p: { en: "What we think of AI and what we use it for.", nl: "Wat we van AI vinden en waarvoor we het gebruiken." } },
   { id: "samen", icon: "spark", h: { en: "All together", nl: "Alles samen" }, p: { en: "Combinations that work together, and what they cost you.", nl: "Combinaties die samenwerken, en wat ze je kosten." } },
 ];
@@ -95,7 +96,7 @@ export default async function Home({ params }: LangProps) {
 
       <nav className="wrap overview" aria-label={tx.ovL[lang]}>
         <ul>
-          {topics.map((t) => <li key={t.id} data-in><a href={`${href(lang)}#${t.id}`}><Icon name={t.icon} /><h3>{t.h[lang]}</h3><p><Dual biz={t.p[lang]} priv={t.pp?.[lang]} /></p></a></li>)}
+          {topics.map((t) => <li key={t.id} data-in><a href={`${href(lang)}#${t.id}`}><Icon name={t.icon} /><h3><Dual biz={t.h[lang]} priv={t.hp?.[lang]} /></h3><p><Dual biz={t.p[lang]} priv={t.pp?.[lang]} /></p></a></li>)}
         </ul>
       </nav>
 
@@ -153,7 +154,7 @@ export default async function Home({ params }: LangProps) {
       </section>
 
       <header className="wrap topic" id="werkdag">
-        <h2>{tx.tDay[lang]}</h2><p><Dual biz={tx.tDayP[lang]} priv={tx.tDayPp[lang]} /></p><Link className="topic-a" href={href(lang, "/services")}>{tx.tDayA[lang]}<Icon name="arrow" /></Link>
+        <h2><Dual biz={tx.tDay[lang]} priv={tx.tDayHp[lang]} /></h2><p><Dual biz={tx.tDayP[lang]} priv={tx.tDayPp[lang]} /></p><Link className="topic-a" href={href(lang, "/services")}>{tx.tDayA[lang]}<Icon name="arrow" /></Link>
       </header>
       <section className="frame panel">
         <Image src={photos.datacenter} alt="" fill sizes="100vw" className="bg" />
