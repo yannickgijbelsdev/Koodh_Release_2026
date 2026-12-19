@@ -21,9 +21,13 @@ import { cases, products, services, site, startsAt } from "@/lib/site";
 import { ui } from "@/lib/ui";
 
 const tx = {
-  kicker: { en: "Websites, web apps and our own software, for businesses and private clients.", nl: "Websites, web apps en eigen software, voor bedrijven en particulieren." },
-  h: { en: "Web apps built for your business, or just for you", nl: "Web apps op maat van je bedrijf, of gewoon voor jou" },
-  cta: { en: "Discover Clara", nl: "Ontdek Clara" },
+  kickerB: { en: "Websites, web apps and our own software, for businesses.", nl: "Websites, web apps en eigen software, voor bedrijven." },
+  kickerP: { en: "Websites, web apps and our own software, for private clients.", nl: "Websites, web apps en eigen software, voor particulieren." },
+  hB: { en: "Just that little bit less work.", nl: "Net dat tikkeltje minder werken." },
+  leadB: { en: "We help your business move forward digitally.", nl: "We helpen je bedrijf digitaal verder." },
+  hP: { en: "For you, personally.", nl: "Voor jou, persoonlijk." },
+  leadP: { en: "We support you where needed, to make your everyday life a little easier.", nl: "We ondersteunen je waar nodig, om je dagelijkse leven wat gemakkelijker te maken." },
+  offer: { en: "What do you offer?", nl: "Wat bieden jullie aan?" },
   forget: { en: "One Clara for your website, your broadcast and your newsletters", nl: "Eén Clara voor je website, je uitzending en je nieuwsbrieven" },
   forgetP: { en: "Manage your website with Clara. Radio stations and broadcasters plan their shows and rundowns in it, and you send newsletters and campaigns from the same place. You take only the Claras you need.", nl: "Met Clara beheer je je website. Radiozenders en broadcasters plannen er hun programma’s en draaiboeken in, en je verstuurt er nieuwsbrieven en campagnes mee. Je neemt alleen de Clara’s die je nodig hebt." },
   range: { en: "The Claras", nl: "De verschillende Clara’s" },
@@ -81,9 +85,11 @@ export default async function Home({ params }: LangProps) {
         <Image src={photos.home} alt="" fill priority sizes="100vw" className="bg" />
         <div className="hero-pattern" aria-hidden="true" />
         <div className="hero-copy">
-          <p className="kicker">{tx.kicker[lang]}</p>
-          <Split as="h1" now text={tx.h[lang]} />
-          <div className="hero-btns"><Link className="btn btn-light" href={href(lang, "/clara")}>{tx.cta[lang]}<span className="btn-ic"><Icon name="arrow" /></span></Link><CalcButton lang={lang} className="btn btn-calc" label={lang === "nl" ? "Bereken je prijs" : "Work out your price"} /></div>
+          <Dual
+            biz={<><p className="kicker">{tx.kickerB[lang]}</p><Split as="h1" now text={tx.hB[lang]} /><p className="hero-lead">{tx.leadB[lang]}</p></>}
+            priv={<><p className="kicker">{tx.kickerP[lang]}</p><Split as="h1" now text={tx.hP[lang]} /><p className="hero-lead">{tx.leadP[lang]}</p></>}
+          />
+          <div className="hero-btns"><CalcButton lang={lang} className="btn btn-light" label={tx.offer[lang]} /></div>
         </div>
       </section>
 
