@@ -288,8 +288,8 @@ export const services: Page[] = [
     },
     seo: { en: "Microsoft 365 check, migration and management", nl: "Microsoft 365-check, migratie en beheer" },
     seoText: {
-      en: `Microsoft 365 licences from ${money(Math.round((p.m365Basic / 3) * 100) / 100, "en")} per user per month, plus checks, migrations and management by Koodh: sign-in, licences, backups, sharing and mail delivery.`,
-      nl: `Microsoft 365-licenties vanaf ${money(Math.round((p.m365Basic / 3) * 100) / 100, "nl")} per gebruiker per maand, en controle, migratie en beheer door Koodh: aanmelding, licenties, back-ups, deelrechten en mailbezorging.`,
+      en: `Microsoft 365 licences from ${money(Math.round((p.m365Basic / 3) * 100) / 100, "en")} per user per month, plus checks, migrations and management by Koodh: sign-in, licences, sharing and mail delivery.`,
+      nl: `Microsoft 365-licenties vanaf ${money(Math.round((p.m365Basic / 3) * 100) / 100, "nl")} per gebruiker per maand, en controle, migratie en beheer door Koodh: aanmelding, licenties, deelrechten en mailbezorging.`,
     },
     offers: [
       { name: { en: "Business Basic", nl: "Business Basic" }, amount: p.m365Basic, unit: "userQuarter", note: { en: "Mail, Teams and OneDrive, in the browser", nl: "Mail, Teams en OneDrive, in de browser" } },
@@ -307,7 +307,6 @@ export const services: Page[] = [
       points: [
         { title: { en: "Sign-in", nl: "Aanmelden" }, text: { en: "Is two-step sign-in on, and is your account safe?", nl: "Staat aanmelden in twee stappen aan, en is je account veilig?" } },
         { title: { en: "Licence", nl: "Licentie" }, text: { en: "Do you pay for more than you use?", nl: "Betaal je voor meer dan je gebruikt?" } },
-        { title: { en: "Backups", nl: "Back-ups" }, text: { en: "Can you get a deleted mailbox or folder back?", nl: "Kun je een verwijderde mailbox of map terughalen?" } },
         { title: { en: "Sharing", nl: "Delen" }, text: { en: "Who can open your files?", nl: "Wie kan je bestanden openen?" } },
         { title: { en: "Mail delivery", nl: "Mailbezorging" }, text: { en: "Does your mail arrive, or does it end up in spam?", nl: "Komt je mail aan, of belandt die in de spam?" } },
       ],
@@ -315,7 +314,6 @@ export const services: Page[] = [
     points: [
       { title: { en: "Sign-in", nl: "Aanmelden" }, text: { en: "Is two-step sign-in on for everyone, and who has admin rights?", nl: "Staat aanmelden in twee stappen voor iedereen aan, en wie heeft beheerdersrechten?" } },
       { title: { en: "Licences", nl: "Licenties" }, text: { en: "Which licences do you pay for that nobody uses?", nl: "Voor welke licenties betaal je die niemand gebruikt?" } },
-      { title: { en: "Backups", nl: "Back-ups" }, text: { en: "Can you get a deleted mailbox or folder back?", nl: "Kun je een verwijderde mailbox of map terughalen?" } },
       { title: { en: "Sharing", nl: "Delen" }, text: { en: "Who outside your company can open your files?", nl: "Wie buiten je bedrijf kan jullie bestanden openen?" } },
       { title: { en: "Mail delivery", nl: "Mailbezorging" }, text: { en: "Does your mail arrive, or does it end up in spam?", nl: "Komt jullie mail aan, of belandt die in de spam?" } },
     ],
