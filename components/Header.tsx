@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
-import { ModeSwitch, VatSync } from "./Mode";
+import { ModeSwitch } from "./Mode";
 import { href, type Lang } from "@/lib/i18n";
 import { ui } from "@/lib/ui";
 
@@ -48,7 +48,6 @@ export default function Header({ lang }: { lang: Lang }) {
           <Link href={href(lang, "/contact")} className="btn btn-small">{ui.contact[lang]}</Link>
         </nav>
         <LangSwitch lang={lang} />
-        <VatSync />
       </div>
     </header>
   );

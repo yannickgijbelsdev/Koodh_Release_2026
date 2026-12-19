@@ -236,10 +236,8 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
     ...claraAdds.filter((a) => adds.includes(a.id)).map((a) => a.name),
     M && `Microsoft 365 ${M.name} × ${users}`, xinkN > 0 && `${lang === "nl" ? "Mailhandtekeningen" : "E-mail signatures"} × ${xinkN}`, C && `${C.name} × ${seats}`,
   ].filter(Boolean).join(", ");
-  const biz = mode === "business";
-  const v = (n: number) => m(biz ? n : n * 1.21);
-  const who = lang === "nl" ? (biz ? "Als bedrijf, prijzen excl. btw" : "Als particulier, prijzen incl. btw") : biz ? "As a business, prices excl. VAT" : "As a private person, prices incl. VAT";
-  const msg = (lang === "nl" ? "Ik wil graag een offerte voor: " : "I’d like a quote for: ") + summary + ` (${tx.once[lang].toLowerCase()} ${r.fromOnce ? tx.from[lang] + " " : ""}${v(r.once)}, ${tx.month[lang].toLowerCase()} ${v(r.month)}). ${who}.`;
+  const who = lang === "nl" ? (mode === "business" ? "Als bedrijf." : "Als particulier.") : mode === "business" ? "As a business." : "As a private person.";
+  const msg = (lang === "nl" ? "Ik wil graag een offerte voor: " : "I’d like a quote for: ") + summary + ` (${tx.once[lang].toLowerCase()} ${r.fromOnce ? tx.from[lang] + " " : ""}${m(r.once)}, ${tx.month[lang].toLowerCase()} ${m(r.month)}). ${who}`;
 
   return (
     <section className="calc">
