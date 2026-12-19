@@ -7,6 +7,7 @@ import { claras } from "@/lib/site";
 import { combos, type Preset } from "@/lib/combos";
 export type { Preset };
 import { ModeSwitch, useMode } from "./Mode";
+import QuoteForm from "./QuoteForm";
 
 type Pkg = { id: string; name: string; price: number; from?: boolean; support?: { en: string; nl: string } };
 const pkgs: Pkg[] = [
@@ -226,7 +227,7 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
     M && C && tx.pClaudeM365[lang],
     M && xinkN > 0 && tx.pSig[lang],
   ].filter(Boolean) as string[];
-  const summary = [
+  const summaryList = [
     ...(site ? [
       has === "have" ? tx.have[lang] : tx.fresh[lang], P.name, H.name,
       shop && tx.shop[lang],
@@ -235,7 +236,8 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
     ] : []),
     ...claraAdds.filter((a) => adds.includes(a.id)).map((a) => a.name),
     M && `Microsoft 365 ${M.name} × ${users}`, xinkN > 0 && `${lang === "nl" ? "Mailhandtekeningen" : "E-mail signatures"} × ${xinkN}`, C && `${C.name} × ${seats}`,
-  ].filter(Boolean).join(", ");
+  ].filter(Boolean) as string[];
+  const summary = summaryList.join(", ");
   const who = lang === "nl" ? (mode === "business" ? "Als bedrijf." : "Als particulier.") : mode === "business" ? "As a business." : "As a private person.";
   const msg = (lang === "nl" ? "Ik wil graag een offerte voor: " : "I’d like a quote for: ") + summary + ` (${tx.once[lang].toLowerCase()} ${r.fromOnce ? tx.from[lang] + " " : ""}${m(r.once)}, ${tx.month[lang].toLowerCase()} ${m(r.month)}). ${who}`;
 
@@ -386,7 +388,8 @@ export default function PriceCalc({ lang, preset }: { lang: Lang; preset?: Prese
             </div>
             {perks.length > 0 && <div className="calc-perks"><p className="sh">{tx.perksH[lang]}</p><ul>{perks.map((x) => <li key={x}>{x}</li>)}</ul></div>}
             <p className="calc-note">{tx.note[lang]}</p>
-            <Link className="btn" href={href(lang, `/contact?topic=website&msg=${encodeURIComponent(msg)}`)}>{tx.cta[lang]}</Link>
+            <QuoteForm lang={lang} mode={mode} lines={summaryList} combo={combo ? combos.find((c) => c.id === combo)!.name[lang] : ""}
+              once={`${r.fromOnce ? tx.from[lang] + " " : ""}${m(r.once)}`} month={`${r.fromMonth ? tx.from[lang] + " " : ""}${m(r.month)}`} year={m(r.year)} fallback={msg} />
           </aside>
         </div>
       </div>
