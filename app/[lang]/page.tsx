@@ -43,7 +43,7 @@ const tx = {
   tWebP: { en: "What we made, what we build with and where it runs.", nl: "Wat we maakten, waarmee we bouwen en waar het draait." },
   tWebA: { en: "Website packages", nl: "Websitepakketten" },
   tClara: { en: "Clara", nl: "Clara" },
-  tClaraP: { en: "Our own software to manage your site, broadcast and newsletters.", nl: "Onze eigen software om je site, uitzending en nieuwsbrieven te beheren." },
+  tClaraP: { en: "Our own web app to manage all your websites at Koodh.", nl: "Onze eigen web app waarmee je al je websites binnen Koodh beheert." },
   tClaraA: { en: "All about Clara", nl: "Alles over Clara" },
   tDay: { en: "Your workday", nl: "Je werkdag" },
   tDayP: { en: "Mail, signatures and AI for your team, set up and managed by us.", nl: "Mail, handtekeningen en AI voor je team, door ons ingericht en beheerd." },
