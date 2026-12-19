@@ -26,7 +26,7 @@ const tx = {
   hB: { en: "Just that little bit less work.", nl: "Net dat tikkeltje minder werken." },
   leadB: { en: "We help your business move forward digitally.", nl: "We helpen je bedrijf digitaal verder." },
   hP: { en: "For you, personally.", nl: "Voor jou, persoonlijk." },
-  leadP: { en: "We support you where needed, to make your everyday life a little easier.", nl: "We ondersteunen je waar nodig, om je dagelijkse leven wat gemakkelijker te maken." },
+  leadP: { en: "We support you where needed, to make your everyday life a little easier. Your own website included.", nl: "We ondersteunen je waar nodig, om je dagelijkse leven wat gemakkelijker te maken. Ook met je eigen website." },
   offer: { en: "What do you offer?", nl: "Wat bieden jullie aan?" },
   forget: { en: "One Clara for your website, your broadcast and your newsletters", nl: "Eén Clara voor je website, je uitzending en je nieuwsbrieven" },
   forgetP: { en: "Manage your website with Clara. Radio stations and broadcasters plan their shows and rundowns in it, and you send newsletters and campaigns from the same place. You take only the Claras you need.", nl: "Met Clara beheer je je website. Radiozenders en broadcasters plannen er hun programma’s en draaiboeken in, en je verstuurt er nieuwsbrieven en campagnes mee. Je neemt alleen de Clara’s die je nodig hebt." },
