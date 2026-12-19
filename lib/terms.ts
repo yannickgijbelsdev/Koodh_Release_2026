@@ -12,7 +12,7 @@ export const terms: { h: T; items: T[] }[] = [
   {
     h: { en: "Who we are and what words mean", nl: "Wie we zijn en wat woorden betekenen" },
     items: [
-      { en: `Koodh is registered with the Netherlands Chamber of Commerce (KVK) under number ${site.kvk} and can be reached at ${site.email}.`, nl: `Koodh is ingeschreven bij de Kamer van Koophandel onder nummer ${site.kvk} en is bereikbaar via ${site.email}.` },
+      { en: `Koodh, ${site.address.street}, ${site.address.postalCode} ${site.address.city}, the Netherlands, is registered with the Netherlands Chamber of Commerce (KVK) under number ${site.kvk} and can be reached at ${site.email}.`, nl: `Koodh, ${site.address.street}, ${site.address.postalCode} ${site.address.city}, Nederland, is ingeschreven bij de Kamer van Koophandel onder nummer ${site.kvk} en is bereikbaar via ${site.email}.` },
       { en: "“Customer” means anyone who asks for a quote, places an order or uses a service of Koodh. A “consumer” is a customer who does not act for a business or profession. A “business customer” is every other customer, including associations and foundations.", nl: "‘Klant’ is iedereen die een offerte vraagt, een opdracht geeft of een dienst van Koodh gebruikt. Een ‘consument’ is een klant die niet handelt voor een beroep of bedrijf. Een ‘zakelijke klant’ is elke andere klant, ook verenigingen en stichtingen." },
       { en: "“Services” are everything Koodh delivers: websites, web apps, Clara, hosting, domains, support, Microsoft 365, e-mail signatures, Claude and connections to it, advice and other work.", nl: "‘Diensten’ is alles wat Koodh levert: websites, web apps, Clara, hosting, domeinnamen, support, Microsoft 365, mailhandtekeningen, Claude en koppelingen ermee, advies en ander werk." },
     ],
@@ -189,7 +189,7 @@ export const terms: { h: T; items: T[] }[] = [
     h: { en: "Applicable law and disputes", nl: "Toepasselijk recht en geschillen" },
     items: [
       { en: "Dutch law applies to these terms and all agreements with Koodh. A consumer keeps the protection of the mandatory rules of the country where they live.", nl: "Op deze voorwaarden en alle overeenkomsten met Koodh is Nederlands recht van toepassing. Een consument behoudt de bescherming van de dwingende regels van het land waar die woont." },
-      { en: "Disputes with business customers go to the competent court in the Netherlands. A consumer may also go to the court of their own place of residence.", nl: "Geschillen met zakelijke klanten gaan naar de bevoegde rechter in Nederland. Een consument mag ook naar de rechter van zijn eigen woonplaats." },
+      { en: "Disputes with business customers go to the District Court of Oost-Brabant. A consumer may also go to the court of their own place of residence.", nl: "Geschillen met zakelijke klanten gaan naar de rechtbank Oost-Brabant. Een consument mag ook naar de rechter van zijn eigen woonplaats." },
     ],
   },
   {

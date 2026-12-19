@@ -26,7 +26,7 @@ export default function Footer({ lang }: { lang: Lang }) {
       </div>
       <div className="wrap"><BigLogo /></div>
       <div className="wrap ftr-legal">
-        <span>© {new Date().getFullYear()} Koodh</span><span>KVK {site.kvk}</span><Link href={href(lang, "/terms")}>{lang === "nl" ? "Algemene voorwaarden" : "Terms and conditions"}</Link>
+        <span>© {new Date().getFullYear()} Koodh</span><span>{site.address.street}, {site.address.postalCode} {site.address.city}</span><span>KVK {site.kvk}</span><Link href={href(lang, "/terms")}>{lang === "nl" ? "Algemene voorwaarden" : "Terms and conditions"}</Link>
       </div>
     </footer>
   );

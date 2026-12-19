@@ -8,6 +8,7 @@ export const site = {
   email: "info@koodh.com",
   paymentsEmail: "payments@koodh.com",
   kvk: "42066318",
+  address: { street: "Grootschoterweg 141e", postalCode: "6023 AR", city: "Budel-Schoot", country: "NL" },
   claraUrl: "https://clr.koodh.com",
   mediaGroupUrl: "https://koodhmediagroup.com",
   founders: ["Chiel van Gansewinkel", "Yannick Gijbels"],

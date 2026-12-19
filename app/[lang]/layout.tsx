@@ -44,7 +44,7 @@ export default async function Layout({ children, params }: P & { children: React
         <JsonLd data={{
           "@context": "https://schema.org", "@type": "ProfessionalService", "@id": `${site.url}/#org`,
           name: "Koodh", url: site.url, logo: `${site.url}/icon.png`, image: `${site.url}/og.png`,
-          description: site.description[lang], slogan: site.tagline[lang], email: site.email,
+          description: site.description[lang], address: { "@type": "PostalAddress", streetAddress: site.address.street, postalCode: site.address.postalCode, addressLocality: site.address.city, addressCountry: site.address.country }, slogan: site.tagline[lang], email: site.email,
           identifier: { "@type": "PropertyValue", propertyID: "KVK", value: site.kvk },
           founder: site.founders.map((name) => ({ "@type": "Person", name })),
           areaServed: [{ "@type": "Country", name: "Netherlands" }, { "@type": "Country", name: "Belgium" }],
