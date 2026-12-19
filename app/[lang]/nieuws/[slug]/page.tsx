@@ -8,6 +8,7 @@ import { getArticle, getNews, isSafeImage, isSafeKey, plainText } from "@/lib/cl
 import { href } from "@/lib/i18n";
 import { getLang } from "@/lib/page";
 import { cleanArticleHtml } from "@/lib/sanitize";
+import { EmbedGate } from "@/components/Consent";
 import { site } from "@/lib/site";
 
 export const revalidate = 60;
@@ -45,6 +46,7 @@ export default async function Article({ params }: Props) {
       <header className="hero"><div className="wrap hero-plain"><Split as="h1" now lang="en" text={a.title} />{tx.note[lang] && <p className="lead">{tx.note[lang]}</p>}</div></header>
       {isSafeImage(a.image_url) && <figure className="wrap art-fig"><Image src={a.image_url} alt="" width={1600} height={1000} priority sizes="(max-width: 1240px) 100vw, 1240px" />{caption && <figcaption dangerouslySetInnerHTML={{ __html: caption }} />}</figure>}
       <div className="art-body" lang="en" dangerouslySetInnerHTML={{ __html: cleanArticleHtml(a.body ?? "") }} />
+      <EmbedGate lang={lang} />
       <p className="art-foot"><Link href={href(lang, "/nieuws")}>{tx.back[lang]}</Link></p>
     </article>
   );

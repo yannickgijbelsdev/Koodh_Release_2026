@@ -20,7 +20,7 @@ export function cleanArticleHtml(html: string): string {
       img: ["src", "alt", "title", "width", "height", "loading"],
       audio: ["src", "controls", "preload"],
       source: ["src", "type"],
-      iframe: ["src", "title", "allow", "allowfullscreen", "width", "height"],
+      iframe: ["data-src", "title", "allow", "allowfullscreen", "width", "height", "loading"],
       p: ["class"],
       span: ["class"],
       th: ["colspan", "rowspan"],
@@ -31,6 +31,7 @@ export function cleanArticleHtml(html: string): string {
     allowedSchemesByTag: { img: ["https", "data"] },
     allowedIframeHostnames: EMBED_HOSTS,
     allowProtocolRelative: false,
+    exclusiveFilter: (frame) => frame.tag === "iframe" && !frame.attribs["data-src"],
     transformTags: {
       a: (tag, attribs) => {
         const external = /^https:\/\//i.test(attribs.href ?? "");
@@ -42,6 +43,15 @@ export function cleanArticleHtml(html: string): string {
         };
       },
       img: (tag, attribs) => ({ tagName: "img", attribs: { ...attribs, loading: "lazy" } }),
+      // Videos only load after consent (see components/Consent.tsx): the address moves to data-src
+      iframe: (tag, attribs) => {
+        const { src = "", ...rest } = attribs;
+        let host = "";
+        try { host = new URL(src).hostname; } catch {}
+        const ok = EMBED_HOSTS.includes(host);
+        const safe = ok ? src.replace("://www.youtube.com/", "://www.youtube-nocookie.com/") : "";
+        return { tagName: "iframe", attribs: { ...rest, ...(safe ? { "data-src": safe } : {}), loading: "lazy" } };
+      },
     },
   });
 }

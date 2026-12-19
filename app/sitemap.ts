@@ -6,7 +6,7 @@ import { products, services, site } from "@/lib/site";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ["/", "/clara", ...products.map((p) => `/clara/${p.slug}`), "/services", ...services.map((s) => `/services/${s.slug}`), "/pricing", "/datacenters", "/terms", "/work", "/nieuws", "/contact"];
+  const pages = ["/", "/clara", ...products.map((p) => `/clara/${p.slug}`), "/services", ...services.map((s) => `/services/${s.slug}`), "/pricing", "/datacenters", "/terms", "/sla", "/cookies", "/work", "/nieuws", "/contact"];
   const abs = (l: "en" | "nl", p: string) => site.url + href(l, p);
   return [
     ...pages.flatMap((p) => langs.map((l) => ({ url: abs(l, p), alternates: { languages: { en: abs("en", p), nl: abs("nl", p) } } }))),
