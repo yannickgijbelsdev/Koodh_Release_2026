@@ -752,3 +752,4 @@ html[lang="en"] .terms-list h2::before { content: "Article " counter(art); }
 .terms-list ol { counter-reset: sub; display: grid; gap: 10px; }
 .terms-list ol li { counter-increment: sub; position: relative; padding-left: 44px; color: var(--soft); font-size: 15.5px; line-height: 1.65; }
 .terms-list ol li::before { content: counter(art) "." counter(sub); position: absolute; left: 0; color: var(--ink); font-weight: 600; font-size: 14px; }
+.ftr-note { font-size: 12.5px; opacity: .6; padding-bottom: 28px; }
